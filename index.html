@@ -42,7 +42,7 @@
             <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-400 text-sm"></i>
                 <input type="text" id="searchInput" oninput="renderSchedules()" placeholder="이벤트, 스카우트, 캐릭터 검색..." 
-                    class="w-full pl-9 pr-4 py-2.5 bg-white border border-sky-1000 rounded-xl text-xs placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition shadow-2xs">
+                    class="w-full pl-9 pr-4 py-2.5 bg-white border border-sky-100 rounded-xl text-xs placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition shadow-2xs">
             </div>
 
             <!-- Unit & Member Selectors -->
@@ -76,6 +76,19 @@
                 </button>
                 <button onclick="setFilter('scout')" id="filter-scout" class="filter-btn py-2 px-3 rounded-xl border border-sky-200 bg-white text-sky-800 transition">
                     스카우트
+                </button>
+            </div>
+
+            <!-- Sub Filter for My Schedules (shown only when 'fav' tab is selected) -->
+            <div id="favSubFilterBar" class="hidden items-center gap-1.5 bg-sky-50/90 border border-sky-200/80 rounded-xl p-1.5 text-[11px] font-bold">
+                <button onclick="setFavType('all')" id="fav-type-all" class="fav-type-btn flex-1 py-1.5 rounded-lg bg-sky-600 text-white transition">
+                    내 전체
+                </button>
+                <button onclick="setFavType('event')" id="fav-type-event" class="fav-type-btn flex-1 py-1.5 rounded-lg bg-white text-sky-800 border border-sky-100 transition">
+                    내 이벤트
+                </button>
+                <button onclick="setFavType('scout')" id="fav-type-scout" class="fav-type-btn flex-1 py-1.5 rounded-lg bg-white text-sky-800 border border-sky-100 transition">
+                    내 스카우트
                 </button>
             </div>
 
@@ -157,12 +170,12 @@
         var UNIT_ROSTER = {
             "fine": {
                 label: "fine",
-                keywords: ["피네"],
+                keywords: ["fine", "피네"],
                 members: ["텐쇼인 에이치", "히비키 와타루", "히메미야 토리", "후시미 유즈루"]
             },
             "Trickstar": {
                 label: "Trickstar",
-                keywords: ["트릭스타"],
+                keywords: ["Trickstar", "트릭스타"],
                 members: ["히다카 호쿠토", "아케호시 스바루", "유우키 마코토", "이사라 마오"]
             },
             "流星隊": {
@@ -177,8 +190,8 @@
             },
             "Eden": {
                 label: "에덴",
-                keywords: ["에덴"],
-                members: ["란 나기사", "토모에 히요리", "사에구사 이바라", "사나자미 쥰"]
+                keywords: ["Eden", "에덴"],
+                members: ["란 나기사", "토모에 히요리", "사에구사 이바라", "사자나미 쥰"]
             },
             "Valkyrie": {
                 label: "Valkyrie",
@@ -188,31 +201,31 @@
             "2Wink": {
                 label: "2Wink",
                 keywords: ["2Wink", "트윙크"],
-                members: ["아오이 하나타", "아오이 유우타"]
+                members: ["아오이 히나타", "아오이 유우타"]
             },
             "Crazy:B": {
                 label: "Crazy:B",
-                keywords: ["Crazy:B"],
+                keywords: ["Crazy:B", "크레이지 비", "크비"],
                 members: ["아마기 린네", "HiMERU", "오우카와 코하쿠", "시이나 니키"]
             },
             "UNDEAD": {
                 label: "UNDEAD",
-                keywords: ["언데드"],
+                keywords: ["UNDEAD", "언데드"],
                 members: ["사쿠마 레이", "하카제 카오루", "오오가미 코가", "오토가리 아도니스"]
             },
             "Ra*bits": {
                 label: "Ra*bits",
-                keywords: ["라빗츠"],
+                keywords: ["Ra*bits", "라빗츠"],
                 members: ["마시로 토모야", "니토 나즈나", "텐마 미츠루", "시노 하지메"]
             },
             "홍월": {
                 label: "홍월",
                 keywords: ["홍월"],
-                members: ["하스미 케이토", "키류 쿠로", "칸자키 소마", "", "타키 이부키"]
+                members: ["하스미 케이토", "키류 쿠로", "칸자키 소마", "타키 이부키"]
             },
             "MELLOW DEAR US": {
                 label: "MELLOW DEAR US",
-                keywords: ["멜디"],
+                keywords: ["MELLOW DEAR US", "멜디"],
                 members: ["코지카 쥬이스", "마도카 노조미", "쿠온 마슈", "츠즈라 치토세"]
             },
             "Knights": {
@@ -222,7 +235,7 @@
             },
             "Switch": {
                 label: "Switch",
-                keywords: ["스위치"],
+                keywords: ["Switch", "스위치"],
                 members: ["사카사키 나츠메", "아오바 츠무기", "하루카와 소라"]
             },
             "MaM": {
@@ -233,14 +246,14 @@
             "Special for Princess!": {
                 label: "Special for Princess!",
                 keywords: ["Special for Princess!", "에스프리"],
-                members: ["에스", "칸나", "유메", "라이카"]
+                members: ["사기리 에스", "나츠 칸나", "하나무라 후유메", "호죠 라이카"]
             }
         };
 
         var ALL_MEMBERS = [];
         Object.keys(UNIT_ROSTER).forEach(function(unitKey) {
             UNIT_ROSTER[unitKey].members.forEach(function(member) {
-                if (ALL_MEMBERS.indexOf(member) === -1) {
+                if (member && ALL_MEMBERS.indexOf(member) === -1) {
                     ALL_MEMBERS.push(member);
                 }
             });
@@ -615,6 +628,7 @@
 
         var schedules = [];
         var activeFilter = 'all';
+        var favTypeFilter = 'all'; // 'all' | 'event' | 'scout'
 
         window.addEventListener('DOMContentLoaded', function() {
             loadLocalStorageData();
@@ -766,7 +780,39 @@
                 activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow-2xs');
             }
 
+            var favSubBar = document.getElementById('favSubFilterBar');
+            if (filterType === 'fav') {
+                favSubBar.classList.remove('hidden');
+                favSubBar.classList.add('flex');
+            } else {
+                favSubBar.classList.add('hidden');
+                favSubBar.classList.remove('flex');
+                favTypeFilter = 'all';
+                updateFavTypeButtons();
+            }
+
             renderSchedules();
+        }
+
+        function setFavType(type) {
+            favTypeFilter = type;
+            updateFavTypeButtons();
+            renderSchedules();
+        }
+
+        function updateFavTypeButtons() {
+            var types = ['all', 'event', 'scout'];
+            types.forEach(function(t) {
+                var btn = document.getElementById('fav-type-' + t);
+                if (!btn) return;
+                if (t === favTypeFilter) {
+                    btn.classList.remove('bg-white', 'text-sky-800', 'border', 'border-sky-100');
+                    btn.classList.add('bg-sky-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-sky-600', 'text-white');
+                    btn.classList.add('bg-white', 'text-sky-800', 'border', 'border-sky-100');
+                }
+            });
         }
 
         function renderSchedules() {
@@ -778,7 +824,10 @@
             updateActiveFilterBar(selectedUnit, selectedMember);
 
             var filtered = schedules.filter(function(item) {
-                if (activeFilter === 'fav' && !item.isFav) return false;
+                if (activeFilter === 'fav') {
+                    if (!item.isFav) return false;
+                    if (favTypeFilter !== 'all' && item.type !== favTypeFilter) return false;
+                }
                 if (activeFilter === 'event' && item.type !== 'event') return false;
                 if (activeFilter === 'scout' && item.type !== 'scout') return false;
 
