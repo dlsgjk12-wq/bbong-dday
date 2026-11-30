@@ -49,14 +49,14 @@
             <div class="grid grid-cols-2 gap-2 text-xs">
                 <div class="relative">
                     <select id="unitSelect" onchange="onUnitChange()" class="w-full appearance-none bg-white border border-sky-200 text-sky-900 font-semibold rounded-xl pl-3 pr-7 py-2 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition shadow-2xs">
-                        <option value="all"> 전체 유닛</option>
+                        <option value="all">🎤 전체 유닛</option>
                     </select>
                     <i class="fa-solid fa-chevron-down text-[10px] text-sky-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
 
                 <div class="relative">
                     <select id="memberSelect" onchange="renderSchedules()" class="w-full appearance-none bg-white border border-sky-200 text-sky-900 font-semibold rounded-xl pl-3 pr-7 py-2 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition shadow-2xs">
-                        <option value="all"> 전체 멤버</option>
+                        <option value="all">✨ 전체 멤버</option>
                     </select>
                     <i class="fa-solid fa-chevron-down text-[10px] text-sky-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                 </div>
@@ -170,12 +170,12 @@
         var UNIT_ROSTER = {
             "fine": {
                 label: "fine",
-                keywords: ["fine", "피네"],
+                keywords: ["피네"],
                 members: ["텐쇼인 에이치", "히비키 와타루", "히메미야 토리", "후시미 유즈루"]
             },
             "Trickstar": {
                 label: "Trickstar",
-                keywords: ["Trickstar", "트릭스타"],
+                keywords: ["트릭스타"],
                 members: ["히다카 호쿠토", "아케호시 스바루", "유우키 마코토", "이사라 마오"]
             },
             "流星隊": {
@@ -190,7 +190,7 @@
             },
             "Eden": {
                 label: "에덴",
-                keywords: ["Eden", "에덴"],
+                keywords: ["에덴"],
                 members: ["란 나기사", "토모에 히요리", "사에구사 이바라", "사자나미 쥰"]
             },
             "Valkyrie": {
@@ -205,17 +205,17 @@
             },
             "Crazy:B": {
                 label: "Crazy:B",
-                keywords: ["Crazy:B", "크레이지 비", "크비"],
+                keywords: ["Crazy:B"],
                 members: ["아마기 린네", "HiMERU", "오우카와 코하쿠", "시이나 니키"]
             },
             "UNDEAD": {
                 label: "UNDEAD",
-                keywords: ["UNDEAD", "언데드"],
+                keywords: ["언데드"],
                 members: ["사쿠마 레이", "하카제 카오루", "오오가미 코가", "오토가리 아도니스"]
             },
             "Ra*bits": {
                 label: "Ra*bits",
-                keywords: ["Ra*bits", "라빗츠"],
+                keywords: ["라빗츠"],
                 members: ["마시로 토모야", "니토 나즈나", "텐마 미츠루", "시노 하지메"]
             },
             "홍월": {
@@ -225,7 +225,7 @@
             },
             "MELLOW DEAR US": {
                 label: "MELLOW DEAR US",
-                keywords: ["MELLOW DEAR US", "멜디"],
+                keywords: ["멜디"],
                 members: ["코지카 쥬이스", "마도카 노조미", "쿠온 마슈", "츠즈라 치토세"]
             },
             "Knights": {
@@ -235,7 +235,7 @@
             },
             "Switch": {
                 label: "Switch",
-                keywords: ["Switch", "스위치"],
+                keywords: ["스위치"],
                 members: ["사카사키 나츠메", "아오바 츠무기", "하루카와 소라"]
             },
             "MaM": {
@@ -246,7 +246,7 @@
             "Special for Princess!": {
                 label: "Special for Princess!",
                 keywords: ["Special for Princess!", "에스프리"],
-                members: ["사기리 에스", "나츠 칸나", "하나무라 후유메", "호죠 라이카"]
+                members: ["에스", "칸나", "유메", "라이카"]
             }
         };
 
@@ -723,15 +723,29 @@
 
         function loadLocalStorageData() {
             var savedSchedules = localStorage.getItem('enstar_simple_dday_v6');
+            var favMap = {};
+
+            // 1. 기존에 저장된 데이터에서 하트(isFav: true) 상태만 뽑아내기
             if (savedSchedules) {
                 try {
-                    schedules = JSON.parse(savedSchedules);
-                } catch(e) {
-                    schedules = DEFAULT_PRESETS;
-                }
-            } else {
-                schedules = DEFAULT_PRESETS;
+                    var parsed = JSON.parse(savedSchedules);
+                    for (var i = 0; i < parsed.length; i++) {
+                        if (parsed[i].isFav) {
+                            favMap[parsed[i].id] = true;
+                        }
+                    }
+                } catch(e) {}
             }
+
+            // 2. 항상 최신 DEFAULT_PRESETS 목록을 기준으로 하트 상태만 합치기
+            schedules = DEFAULT_PRESETS.map(function(preset) {
+                return Object.assign({}, preset, {
+                    isFav: !!favMap[preset.id]
+                });
+            });
+
+            // 3. 합쳐진 최신 목록을 다시 저장
+            saveLocalStorageData();
         }
 
         function saveLocalStorageData() {
