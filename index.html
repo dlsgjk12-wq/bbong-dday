@@ -993,24 +993,18 @@
             return null;
         }
 
-        function renderCardThumb(url, labelText, rarity) {
-            var starBadgeClass = rarity === 5
-                ? 'bg-amber-500 text-white'
-                : (rarity === 4 ? 'bg-sky-500 text-white' : 'bg-slate-400 text-white');
-
+        function renderCardThumb(url, labelText) {
             if (url && url.trim() !== '') {
                 return (
-                    '<div class="relative w-12 h-12 rounded-xl overflow-hidden border border-sky-100 bg-sky-50/40 shrink-0">' +
+                    '<div class="w-16 h-16 rounded-xl overflow-hidden border border-sky-100 bg-sky-50/40 shrink-0">' +
                         '<img src="' + url + '" alt="' + labelText + '" class="w-full h-full object-cover" onerror="this.style.display=\'none\';">' +
-                        '<span class="absolute bottom-0.5 right-0.5 text-[8px] font-black px-1 rounded ' + starBadgeClass + '">★' + rarity + '</span>' +
                     '</div>'
                 );
             }
 
             return (
-                '<div class="w-12 h-12 rounded-xl border border-dashed border-sky-200/80 bg-sky-50/50 flex flex-col items-center justify-center shrink-0 text-center px-1">' +
-                    '<span class="text-[9px] font-black px-1.5 py-0.2 rounded mb-0.5 ' + starBadgeClass + '">★' + rarity + '</span>' +
-                    '<span class="text-[9px] font-semibold text-slate-400 leading-none">' + labelText + '</span>' +
+                '<div class="w-16 h-16 rounded-xl border border-dashed border-sky-200/80 bg-sky-50/50 flex items-center justify-center shrink-0 text-center px-1">' +
+                    '<span class="text-[10px] font-semibold text-slate-400 leading-none">' + labelText + '</span>' +
                 '</div>'
             );
         }
@@ -1081,8 +1075,8 @@
                 html +=
                     '<div onclick="openDetailModal(\'' + card.scheduleId + '\')" class="bg-white rounded-2xl p-3 soft-card border border-sky-100 hover:border-sky-300 transition cursor-pointer flex items-center justify-between gap-2.5">' +
                         '<div class="flex items-center space-x-1.5 shrink-0">' +
-                            renderCardThumb(card.imgBefore, '개화전', numRarity) +
-                            renderCardThumb(card.imgAfter, '개화후', numRarity) +
+                            renderCardThumb(card.imgBefore, '개화전') +
+                            renderCardThumb(card.imgAfter, '개화후') +
                         '</div>' +
                         '<div class="min-w-0 flex-1">' +
                             '<div class="flex items-center space-x-1.5">' +
