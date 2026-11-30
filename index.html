@@ -91,6 +91,18 @@
 
         <!-- Unit View Section -->
         <div id="unitViewSection" class="hidden space-y-3">
+            <!-- Unit View Sub-Tab: 유닛 목록 / 내 일정 -->
+            <div class="grid grid-cols-2 gap-1.5 text-xs font-semibold">
+                <button type="button" onclick="setUnitSubTab('browse')" id="unit-tab-browse" class="py-2 rounded-xl border border-sky-200 bg-sky-500 text-white shadow-2xs transition flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-layer-group text-[11px]"></i>
+                    <span>유닛 목록</span>
+                </button>
+                <button type="button" onclick="setUnitSubTab('fav')" id="unit-tab-fav" class="py-2 rounded-xl border border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60 transition flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-heart text-sky-400 text-[10px]"></i>
+                    <span>내 일정</span>
+                </button>
+            </div>
+
             <div id="unitGridContainer" class="grid grid-cols-2 gap-2"></div>
 
             <!-- Slim Unit Filter & Sort Bar -->
@@ -101,10 +113,10 @@
                         <h2 id="selectedUnitTitle" class="text-sm font-extrabold text-sky-950 truncate"></h2>
                     </div>
                     <div class="flex items-center space-x-1.5 shrink-0">
-                        <button type="button" onclick="resetUnitFilters()" class="text-[10px] font-bold text-slate-400 hover:text-sky-700 px-2 py-1 rounded-lg hover:bg-sky-50 transition">
+                        <button type="button" onclick="resetUnitFilters()" id="resetUnitFiltersBtn" class="text-[10px] font-bold text-slate-400 hover:text-sky-700 px-2 py-1 rounded-lg hover:bg-sky-50 transition">
                             초기화
                         </button>
-                        <button type="button" onclick="clearSelectedUnit()" class="text-[11px] font-bold text-sky-700 bg-sky-50 hover:bg-sky-100/80 px-2.5 py-1 rounded-lg transition">
+                        <button type="button" onclick="clearSelectedUnit()" id="backToUnitGridBtn" class="text-[11px] font-bold text-sky-700 bg-sky-50 hover:bg-sky-100/80 px-2.5 py-1 rounded-lg transition">
                             <i class="fa-solid fa-arrow-left mr-1"></i>유닛
                         </button>
                     </div>
@@ -434,7 +446,7 @@
                 type: "event",
                 title: "월드 투어 편 / AREA04 멜디 VS 발키리",
                 mainChar: "카게히라 미카",
-                allChar: "카게히라 미카, 코지카 쥬이스, 미도카 노조미",
+                allChar: "카게히라 미카, 코지카 쥬이스, 마도카 노조미",
                 krDate: "2027-01-02 12:00",
                 endDate: "2027-01-10 22:00",
                 banner: "https://i.ibb.co/vvgxCFWn/event5.webp",
@@ -710,19 +722,19 @@
             { id: "c-22-4", unit: "UNDEAD", member: "사쿠마 레이", rarity: 3, scheduleId: "22", imgBefore: "", imgAfter: "" },
 
             // 유성대
-            { id: "c-36-4", unit: "유성대", member: "나구모 테토라", rarity: 3, scheduleId: "36", imgBefore: "", imgAfter: "" },
-            { id: "c-12-3", unit: "유성대", member: "신카이 카나타", rarity: 3, scheduleId: "12", imgBefore: "", imgAfter: "" },
-            { id: "c-16-1", unit: "유성대", member: "센고쿠 시노부", rarity: 5, scheduleId: "16", imgBefore: "", imgAfter: "" },
-            { id: "c-16-2", unit: "유성대", member: "모리사와 치아키", rarity: 4, scheduleId: "16", imgBefore: "", imgAfter: "" },
-            { id: "c-16-3", unit: "유성대", member: "신카이 카나타", rarity: 3, scheduleId: "16", imgBefore: "", imgAfter: "" },
-            { id: "c-16-4", unit: "유성대", member: "타카미네 미도리", rarity: 3, scheduleId: "16", imgBefore: "", imgAfter: "" },
-            { id: "c-16-5", unit: "유성대", member: "나구모 테토라", rarity: 3, scheduleId: "16", imgBefore: "", imgAfter: "" },
-            { id: "c-29-2", unit: "유성대", member: "신카이 카나타", rarity: 4, scheduleId: "29", imgBefore: "", imgAfter: "" },
-            { id: "c-31-1", unit: "유성대", member: "타카미네 미도리", rarity: 5, scheduleId: "31", imgBefore: "", imgAfter: "" },
-            { id: "c-31-3", unit: "유성대", member: "신카이 카나타", rarity: 3, scheduleId: "31", imgBefore: "", imgAfter: "" },
-            { id: "c-31-4", unit: "유성대", member: "모리사와 치아키", rarity: 3, scheduleId: "31", imgBefore: "", imgAfter: "" },
-            { id: "c-32-2", unit: "유성대", member: "나구모 테토라", rarity: 4, scheduleId: "32", imgBefore: "", imgAfter: "" },
-            { id: "c-32-3", unit: "유성대", member: "센고쿠 시노부", rarity: 3, scheduleId: "32", imgBefore: "", imgAfter: "" },
+            { id: "c-36-4", unit: "유성대", member: "나구모 테토라", rarity: 3, scheduleId: "36", imgBefore: "https://i.ibb.co/zVp3HgPb/Passionate-Sports-Tetora-Nagumo-M-Mini.webp", imgAfter: "https://i.ibb.co/sdfftQ18/Passionate-Sports-Tetora-Nagumo-M-Mini-Bloomed.webp" },
+            { id: "c-12-3", unit: "유성대", member: "신카이 카나타", rarity: 3, scheduleId: "12", imgBefore: "https://i.ibb.co/SDdcL1VQ/Riding-the-Beat-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/Qjmhzdz2/Riding-the-Beat-Kanata-Shinkai-M-Mini-Bloomed.webp" },
+            { id: "c-16-1", unit: "유성대", member: "센고쿠 시노부", rarity: 5, scheduleId: "16", imgBefore: "https://i.ibb.co/0jB5bhMQ/Cleaving-Flash-of-Light-Shinobu-Sengoku-M-Mini.webp", imgAfter: "https://i.ibb.co/Q7X5D2XS/Cleaving-Flash-of-Light-Shinobu-Sengoku-M-Mini-Bloomed.webp" },
+            { id: "c-16-2", unit: "유성대", member: "모리사와 치아키", rarity: 4, scheduleId: "16", imgBefore: "https://i.ibb.co/GQnRcwSQ/Leading-Flash-of-Light-Chiaki-Morisawa-M-Mini.webp", imgAfter: "https://i.ibb.co/LzMkG3r4/Leading-Flash-of-Light-Chiaki-Morisawa-M-Mini-Bloomed.webp" },
+            { id: "c-16-3", unit: "유성대", member: "신카이 카나타", rarity: 4, scheduleId: "16", imgBefore: "https://i.ibb.co/5X5yqLMS/Unleashed-Flash-of-Light-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/5XJw1Wdn/Unleashed-Flash-of-Light-Kanata-Shinkai-M-Mini-Bloomed.webp" },
+            { id: "c-16-4", unit: "유성대", member: "타카미네 미도리", rarity: 3, scheduleId: "16", imgBefore: "https://i.ibb.co/xtxf7Yq0/Painting-Flash-of-Light-Midori-Takamine-M-Mini.webp", imgAfter: "https://i.ibb.co/6c4yrp3Z/Painting-Flash-of-Light-Midori-Takamine-M-Mini-Bloomed.webp" },
+            { id: "c-16-5", unit: "유성대", member: "나구모 테토라", rarity: 3, scheduleId: "16", imgBefore: "https://i.ibb.co/QFSYzxfZ/Piercing-Flash-of-Light-Tetora-Nagumo-M-Mini.webp", imgAfter: "https://i.ibb.co/0yG9z6hm/Piercing-Flash-of-Light-Tetora-Nagumo-M-Mini-Bloomed.webp" },
+            { id: "c-29-2", unit: "유성대", member: "신카이 카나타", rarity: 4, scheduleId: "29", imgBefore: "https://i.ibb.co/1fWTrSY6/The-Blessing-of-Food-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/j9w5QPt9/The-Blessing-of-Food-Kanata-Shinkai-M-Mini-Bloomed.webp" },
+            { id: "c-31-1", unit: "유성대", member: "타카미네 미도리", rarity: 5, scheduleId: "31", imgBefore: "https://i.ibb.co/kTFxQQD/Shooting-Star-s-Motivation-Midori-Takamine-M-Mini.webp", imgAfter: "https://i.ibb.co/R4bbHsZQ/Shooting-Star-s-Motivation-Midori-Takamine-M-Mini-Bloomed.webp" },
+            { id: "c-31-3", unit: "유성대", member: "신카이 카나타", rarity: 3, scheduleId: "31", imgBefore: "https://i.ibb.co/3mQ6Q062/Shooting-Star-s-Miracle-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/kg6Xy9yQ/Shooting-Star-s-Miracle-Kanata-Shinkai-M-Mini-Bloomed.webp" },
+            { id: "c-31-4", unit: "유성대", member: "모리사와 치아키", rarity: 3, scheduleId: "31", imgBefore: "https://i.ibb.co/QvT9s0FL/Shooting-Star-s-Virtue-Chiaki-Morisawa-M-Mini.webp", imgAfter: "https://i.ibb.co/zTXHg03c/Shooting-Star-s-Virtue-Chiaki-Morisawa-M-Mini-Bloomed.webp" },
+            { id: "c-32-2", unit: "유성대", member: "나구모 테토라", rarity: 4, scheduleId: "32", imgBefore: "https://i.ibb.co/1Y7t7byT/Shooting-Star-s-Endeavor-Tetora-Nagumo-M-Mini.webp", imgAfter: "https://i.ibb.co/VcV7RCzX/Shooting-Star-s-Endeavor-Tetora-Nagumo-M-Mini-Bloomed.webp" },
+            { id: "c-32-3", unit: "유성대", member: "센고쿠 시노부", rarity: 3, scheduleId: "32", imgBefore: "https://i.ibb.co/sJmDN8M6/Shooting-Star-s-High-Hopes-Shinobu-Sengoku-M-Mini.webp", imgAfter: "https://i.ibb.co/yFVsPHL3/Shooting-Star-s-High-Hopes-Shinobu-Sengoku-M-Mini-Bloomed.webp" },
 
             // Valkyrie
             { id: "c-9-1", unit: "Valkyrie", member: "이츠키 슈", rarity: 5, scheduleId: "9", imgBefore: "", imgAfter: "" },
@@ -744,12 +756,12 @@
             { id: "c-19-3", unit: "ALKALOID", member: "아야세 마요이", rarity: 3, scheduleId: "19", imgBefore: "", imgAfter: "" },
             { id: "c-20-1", unit: "ALKALOID", member: "시라토리 아이라", rarity: 5, scheduleId: "20", imgBefore: "", imgAfter: "" },
             { id: "c-20-3", unit: "ALKALOID", member: "카제하야 타츠미", rarity: 3, scheduleId: "20", imgBefore: "", imgAfter: "" },
+            { id: "c-23-2", unit: "ALKALOID", member: "아야세 마요이", rarity: 4, scheduleId: "23", imgBefore: "", imgAfter: "" },
 
             // Crazy:B
             { id: "c-11-3", unit: "Crazy:B", member: "시이나 니키", rarity: 3, scheduleId: "11", imgBefore: "", imgAfter: "" },
             { id: "c-17-3", unit: "Crazy:B", member: "오우카와 코하쿠", rarity: 3, scheduleId: "17", imgBefore: "", imgAfter: "" },
             { id: "c-23-1", unit: "Crazy:B", member: "오우카와 코하쿠", rarity: 5, scheduleId: "23", imgBefore: "", imgAfter: "" },
-            { id: "c-23-2", unit: "Crazy:B", member: "아야세 마요이", rarity: 4, scheduleId: "23", imgBefore: "", imgAfter: "" },
             { id: "c-27-1", unit: "Crazy:B", member: "HiMERU", rarity: 5, scheduleId: "27", imgBefore: "", imgAfter: "" },
             { id: "c-30-2", unit: "Crazy:B", member: "시이나 니키", rarity: 4, scheduleId: "30", imgBefore: "", imgAfter: "" },
             { id: "c-30-3", unit: "Crazy:B", member: "아마기 린네", rarity: 3, scheduleId: "30", imgBefore: "", imgAfter: "" },
@@ -807,20 +819,45 @@
         ];
 
         var schedules = [];
+        var unitCardFavMap = {}; // 유닛별 보기 카드 전용 즐겨찾기 맵 { [cardId]: true }
         var activeFilter = 'all';
         var favTypeFilter = 'all'; // 'all' | 'event' | 'scout'
         var viewMode = 'all';
+        var unitSubTab = 'browse'; // 'browse' | 'fav'
         var selectedUnit = null;
         var selectedMembers = [];
         var selectedRarities = [5, 4, 3];
         var unitSortOrder = 'time'; // 'time' | 'rarity'
 
+        function parseScheduleDate(dateStr) {
+            if (!dateStr) return new Date(NaN);
+            var normalized = String(dateStr).trim().replace(' ', 'T');
+            if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(normalized)) {
+                normalized += ':00';
+            }
+            var d = new Date(normalized);
+            if (isNaN(d.getTime())) {
+                d = new Date(dateStr);
+            }
+            return d;
+        }
+
         window.addEventListener('DOMContentLoaded', function() {
-            loadLocalStorageData();
-            syncRarityCheckboxes();
-            syncUnitSortButtons();
-            renderUnitGrid();
-            renderSchedules();
+            try {
+                loadLocalStorageData();
+                syncRarityCheckboxes();
+                syncUnitSortButtons();
+                renderUnitGrid();
+                renderSchedules();
+            } catch (err) {
+                var listContainer = document.getElementById('scheduleList');
+                if (listContainer) {
+                    listContainer.innerHTML =
+                        '<div class="text-center py-10 bg-white rounded-2xl border border-sky-100">' +
+                        '   <p class="text-xs text-slate-500 font-medium">일정을 불러오는 중 문제가 생겼어. 새로고침해 줘!</p>' +
+                        '</div>';
+                }
+            }
         });
 
         function setViewMode(mode) {
@@ -844,10 +881,35 @@
                 allModeControls.classList.add('hidden');
                 scheduleList.classList.add('hidden');
                 unitSection.classList.remove('hidden');
+                syncUnitSubTabButtons();
                 syncUnitViewVisibility();
             }
 
             renderSchedules();
+        }
+
+        function setUnitSubTab(tab) {
+            unitSubTab = (tab === 'fav') ? 'fav' : 'browse';
+            selectedMembers = [];
+            selectedRarities = [5, 4, 3];
+            syncRarityCheckboxes();
+            syncUnitSubTabButtons();
+            syncUnitViewVisibility();
+            renderUnitCards();
+        }
+
+        function syncUnitSubTabButtons() {
+            var browseBtn = document.getElementById('unit-tab-browse');
+            var favBtn = document.getElementById('unit-tab-fav');
+            if (!browseBtn || !favBtn) return;
+
+            if (unitSubTab === 'fav') {
+                favBtn.className = 'py-2 rounded-xl border border-sky-200 bg-sky-500 text-white shadow-2xs transition flex items-center justify-center space-x-1.5';
+                browseBtn.className = 'py-2 rounded-xl border border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60 transition flex items-center justify-center space-x-1.5';
+            } else {
+                browseBtn.className = 'py-2 rounded-xl border border-sky-200 bg-sky-500 text-white shadow-2xs transition flex items-center justify-center space-x-1.5';
+                favBtn.className = 'py-2 rounded-xl border border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60 transition flex items-center justify-center space-x-1.5';
+            }
         }
 
         function setUnitSort(order) {
@@ -888,9 +950,11 @@
 
         function selectUnit(unitKey) {
             if (!UNIT_ROSTER[unitKey]) return;
+            unitSubTab = 'browse';
             selectedUnit = unitKey;
             selectedMembers = [];
             selectedRarities = [5, 4, 3];
+            syncUnitSubTabButtons();
             syncRarityCheckboxes();
             syncUnitViewVisibility();
             renderMemberChips();
@@ -937,6 +1001,24 @@
             var grid = document.getElementById('unitGridContainer');
             var panel = document.getElementById('selectedUnitPanel');
             var cardList = document.getElementById('unitCardList');
+            var memberChips = document.getElementById('memberChipsContainer');
+            var backBtn = document.getElementById('backToUnitGridBtn');
+            var resetBtn = document.getElementById('resetUnitFiltersBtn');
+
+            if (unitSubTab === 'fav') {
+                grid.classList.add('hidden');
+                panel.classList.remove('hidden');
+                cardList.classList.remove('hidden');
+                memberChips.classList.add('hidden');
+                backBtn.classList.add('hidden');
+                if (resetBtn) resetBtn.classList.add('hidden');
+                document.getElementById('selectedUnitTitle').textContent = '유닛별 내 일정';
+                return;
+            }
+
+            memberChips.classList.remove('hidden');
+            backBtn.classList.remove('hidden');
+            if (resetBtn) resetBtn.classList.remove('hidden');
 
             if (selectedUnit && UNIT_ROSTER[selectedUnit]) {
                 grid.classList.add('hidden');
@@ -993,6 +1075,16 @@
             return null;
         }
 
+        function toggleUnitCardFav(cardId) {
+            if (unitCardFavMap[cardId]) {
+                delete unitCardFavMap[cardId];
+            } else {
+                unitCardFavMap[cardId] = true;
+            }
+            saveUnitCardFavs();
+            renderUnitCards();
+        }
+
         function renderCardThumb(url, labelText) {
             if (url && url.trim() !== '') {
                 return (
@@ -1011,26 +1103,32 @@
 
         function renderUnitCards() {
             var cardListEl = document.getElementById('unitCardList');
-            if (!selectedUnit || !UNIT_ROSTER[selectedUnit]) {
+            var isFavTab = (unitSubTab === 'fav');
+
+            if (!isFavTab && (!selectedUnit || !UNIT_ROSTER[selectedUnit])) {
                 cardListEl.innerHTML = '';
                 return;
             }
 
             var filteredCards = UNIT_CARDS.filter(function(card) {
-                if (card.unit !== selectedUnit) return false;
+                if (isFavTab) {
+                    if (!unitCardFavMap[card.id]) return false;
+                } else {
+                    if (card.unit !== selectedUnit) return false;
+                    if (selectedMembers.length > 0 && selectedMembers.indexOf(card.member) === -1) {
+                        return false;
+                    }
+                }
                 var numRarity = Number(card.rarity);
                 if (selectedRarities.indexOf(numRarity) === -1) return false;
-                if (selectedMembers.length > 0 && selectedMembers.indexOf(card.member) === -1) {
-                    return false;
-                }
                 return true;
             });
 
             filteredCards.sort(function(a, b) {
                 var schA = findScheduleById(a.scheduleId);
                 var schB = findScheduleById(b.scheduleId);
-                var timeA = schA ? new Date(schA.krDate).getTime() : 0;
-                var timeB = schB ? new Date(schB.krDate).getTime() : 0;
+                var timeA = schA ? parseScheduleDate(schA.krDate).getTime() : 0;
+                var timeB = schB ? parseScheduleDate(schB.krDate).getTime() : 0;
 
                 if (unitSortOrder === 'rarity') {
                     if (Number(b.rarity) !== Number(a.rarity)) {
@@ -1046,10 +1144,13 @@
             });
 
             if (filteredCards.length === 0) {
+                var emptyText = isFavTab
+                    ? '유닛별 보기에서 하트를 누른 카드 일정이 없습니다.'
+                    : '선택한 멤버·레어도 조건에 맞는 카드가 없습니다.';
                 cardListEl.innerHTML =
                     '<div class="text-center py-8 bg-white rounded-2xl border border-sky-100">' +
                     '   <i class="fa-regular fa-clone text-xl text-sky-200 mb-1.5"></i>' +
-                    '   <p class="text-xs text-slate-400 font-medium">선택한 멤버·레어도 조건에 맞는 카드가 없습니다.</p>' +
+                    '   <p class="text-xs text-slate-400 font-medium">' + emptyText + '</p>' +
                     '</div>';
                 return;
             }
@@ -1064,12 +1165,10 @@
                 var rarityPillClass = numRarity === 5
                     ? 'bg-amber-50 text-amber-800 border border-amber-200/70'
                     : (numRarity === 4 ? 'bg-sky-50 text-sky-800 border border-sky-200/70' : 'bg-slate-50 text-slate-600 border border-slate-200/70');
-                var isFav = sch ? !!sch.isFav : false;
-                var heartIcon = isFav ? 'fa-solid text-sky-500' : 'fa-regular text-slate-300';
-                var favBtnHtml = sch
-                    ? '<button type="button" onclick="event.stopPropagation(); toggleFav(\'' + sch.id + '\')" aria-label="내 일정 저장" class="text-base p-1 text-sky-400 hover:text-sky-600 transition shrink-0">' +
-                          '<i class="' + heartIcon + ' fa-heart"></i>' +
-                      '</button>'
+                var isCardFav = !!unitCardFavMap[card.id];
+                var heartIcon = isCardFav ? 'fa-solid text-sky-500' : 'fa-regular text-slate-300';
+                var unitBadgeHtml = isFavTab
+                    ? '<span class="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-sky-50/80 text-sky-700 border border-sky-100 shrink-0">' + (UNIT_ROSTER[card.unit] ? UNIT_ROSTER[card.unit].label : card.unit) + '</span>'
                     : '';
 
                 html +=
@@ -1082,6 +1181,7 @@
                             '<div class="flex items-center space-x-1.5">' +
                                 '<span class="text-xs font-extrabold text-slate-800 truncate">' + card.member + '</span>' +
                                 '<span class="text-[10px] font-black px-1.5 py-0.2 rounded-md shrink-0 ' + rarityPillClass + '">' + rarityLabel + '</span>' +
+                                unitBadgeHtml +
                             '</div>' +
                             '<p class="text-[11px] font-semibold text-sky-800 truncate mt-0.5">' + schTitle + '</p>' +
                             '<div class="flex items-center space-x-1.5 mt-1">' +
@@ -1090,7 +1190,9 @@
                             '</div>' +
                         '</div>' +
                         '<div class="flex items-center space-x-1 shrink-0">' +
-                            favBtnHtml +
+                            '<button type="button" onclick="event.stopPropagation(); toggleUnitCardFav(\'' + card.id + '\')" aria-label="유닛 내 일정 저장" class="text-base p-1 text-sky-400 hover:text-sky-600 transition shrink-0">' +
+                                '<i class="' + heartIcon + ' fa-heart"></i>' +
+                            '</button>' +
                             '<i class="fa-solid fa-chevron-right text-xs text-sky-200"></i>' +
                         '</div>' +
                     '</div>';
@@ -1100,19 +1202,20 @@
         }
 
         function loadLocalStorageData() {
-            var savedSchedules = localStorage.getItem('enstar_simple_dday_v6');
             var favMap = {};
-
-            if (savedSchedules) {
-                try {
+            try {
+                var savedSchedules = localStorage.getItem('enstar_simple_dday_v6');
+                if (savedSchedules) {
                     var parsed = JSON.parse(savedSchedules);
-                    for (var i = 0; i < parsed.length; i++) {
-                        if (parsed[i].isFav) {
-                            favMap[parsed[i].id] = true;
+                    if (Array.isArray(parsed)) {
+                        for (var i = 0; i < parsed.length; i++) {
+                            if (parsed[i] && parsed[i].isFav) {
+                                favMap[parsed[i].id] = true;
+                            }
                         }
                     }
-                } catch(e) {}
-            }
+                }
+            } catch (e) {}
 
             schedules = DEFAULT_PRESETS.map(function(preset) {
                 return Object.assign({}, preset, {
@@ -1120,21 +1223,47 @@
                 });
             });
 
+            unitCardFavMap = {};
+            try {
+                var savedUnitFavs = localStorage.getItem('enstar_unit_card_favs_v1');
+                if (savedUnitFavs) {
+                    var parsedUnitFavs = JSON.parse(savedUnitFavs);
+                    if (parsedUnitFavs && typeof parsedUnitFavs === 'object' && !Array.isArray(parsedUnitFavs)) {
+                        unitCardFavMap = parsedUnitFavs;
+                    }
+                }
+            } catch (e) {}
+
             saveLocalStorageData();
+            saveUnitCardFavs();
         }
 
         function saveLocalStorageData() {
-            localStorage.setItem('enstar_simple_dday_v6', JSON.stringify(schedules));
+            try {
+                localStorage.setItem('enstar_simple_dday_v6', JSON.stringify(schedules));
+            } catch (e) {}
+        }
+
+        function saveUnitCardFavs() {
+            try {
+                localStorage.setItem('enstar_unit_card_favs_v1', JSON.stringify(unitCardFavMap));
+            } catch (e) {}
         }
 
         function calculateDDay(startDateStr, endDateStr) {
+            var start = parseScheduleDate(startDateStr);
+            if (isNaN(start.getTime())) {
+                return { text: '-', status: 'unknown', badgeClass: 'bg-slate-100 text-slate-400' };
+            }
+
             var today = new Date();
             today.setHours(0, 0, 0, 0);
-            
-            var start = new Date(startDateStr);
             start.setHours(0, 0, 0, 0);
 
-            var end = endDateStr ? new Date(endDateStr) : start;
+            var end = endDateStr ? parseScheduleDate(endDateStr) : new Date(start.getTime());
+            if (isNaN(end.getTime())) {
+                end = new Date(start.getTime());
+            }
             end.setHours(0, 0, 0, 0);
 
             if (today < start) {
@@ -1143,14 +1272,12 @@
                 var badgeClass = 'bg-sky-400/90 text-white';
                 if (diffDays <= 7) badgeClass = 'bg-sky-600 text-white font-black';
                 return { text: 'D-' + diffDays, status: 'future', badgeClass: badgeClass };
-            } 
-            else if (today >= start && today <= end) {
-                var diffTime = end - today;
-                var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                var text = diffDays === 0 ? '오늘 종료' : '진행 중 (D-' + diffDays + ')';
+            } else if (today >= start && today <= end) {
+                var diffTimeEnd = end - today;
+                var diffDaysEnd = Math.ceil(diffTimeEnd / (1000 * 60 * 60 * 24));
+                var text = diffDaysEnd === 0 ? '오늘 종료' : '진행 중 (D-' + diffDaysEnd + ')';
                 return { text: text, status: 'active', badgeClass: 'bg-emerald-500 text-white font-bold' };
-            } 
-            else {
+            } else {
                 return { text: '종료', status: 'past', badgeClass: 'bg-slate-100 text-slate-400' };
             }
         }
@@ -1162,7 +1289,7 @@
                 buttons[i].classList.remove('bg-sky-500', 'text-white', 'border-sky-200', 'shadow-2xs');
                 buttons[i].classList.add('bg-white', 'text-sky-800', 'border-sky-100');
             }
-            
+
             var activeBtn = document.getElementById('filter-' + filterType);
             if (activeBtn) {
                 activeBtn.classList.remove('bg-white', 'text-sky-800', 'border-sky-100');
@@ -1223,11 +1350,11 @@
             });
 
             filtered.sort(function(a, b) {
-                return new Date(a.krDate) - new Date(b.krDate);
+                return parseScheduleDate(a.krDate) - parseScheduleDate(b.krDate);
             });
 
             if (filtered.length === 0) {
-                listContainer.innerHTML = 
+                listContainer.innerHTML =
                     '<div class="text-center py-10 bg-white rounded-2xl border border-sky-100">' +
                     '   <i class="fa-solid fa-calendar-xmark text-2xl text-sky-200 mb-2"></i>' +
                     '   <p class="text-xs text-slate-400 font-medium">표시할 일정이 없습니다.</p>' +
@@ -1246,7 +1373,7 @@
                 var heartIcon = item.isFav ? 'fa-solid text-sky-500' : 'fa-regular text-slate-300';
                 var dateRangeText = item.endDate ? item.krDate + ' ~ ' + item.endDate : item.krDate;
 
-                htmlContent += 
+                htmlContent +=
                     '<div onclick="openDetailModal(\'' + item.id + '\')" class="bg-white rounded-2xl p-3.5 soft-card border border-sky-100 hover:border-sky-300 transition-all cursor-pointer active:scale-[0.99]">' +
                         '<div class="flex justify-between items-center mb-1.5">' +
                             '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md ' + tagColor + '">' +
