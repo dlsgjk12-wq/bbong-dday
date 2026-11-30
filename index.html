@@ -37,12 +37,29 @@
     <main class="max-w-md mx-auto w-full px-4 pt-4 flex-1">
 
         <!-- Search & Filter Controls -->
-        <div class="space-y-3 mb-4">
+        <div class="space-y-2.5 mb-4">
             <!-- Search Bar -->
             <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-400 text-sm"></i>
                 <input type="text" id="searchInput" oninput="renderSchedules()" placeholder="이벤트, 스카우트, 캐릭터 검색..." 
                     class="w-full pl-9 pr-4 py-2.5 bg-white border border-sky-100 rounded-xl text-xs placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition shadow-2xs">
+            </div>
+
+            <!-- Unit & Member Selectors -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="relative">
+                    <select id="unitSelect" onchange="onUnitChange()" class="w-full appearance-none bg-white border border-sky-200 text-sky-900 font-semibold rounded-xl pl-3 pr-7 py-2 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition shadow-2xs">
+                        <option value="all">🎤 전체 유닛</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down text-[10px] text-sky-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+
+                <div class="relative">
+                    <select id="memberSelect" onchange="renderSchedules()" class="w-full appearance-none bg-white border border-sky-200 text-sky-900 font-semibold rounded-xl pl-3 pr-7 py-2 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition shadow-2xs">
+                        <option value="all">✨ 전체 멤버</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down text-[10px] text-sky-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
             </div>
 
             <!-- Tab Filters -->
@@ -61,6 +78,14 @@
                     스카우트
                 </button>
             </div>
+
+            <!-- Active Filter Reset Helper (shown when unit/member filter is active) -->
+            <div id="activeFilterBar" class="hidden items-center justify-between bg-sky-100/70 border border-sky-200/80 rounded-xl px-3 py-1.5 text-[11px] text-sky-900">
+                <span id="activeFilterLabel" class="font-semibold truncate"></span>
+                <button onclick="resetUnitMemberFilter()" class="text-sky-700 hover:text-sky-950 font-bold ml-2 shrink-0">
+                    초기화 <i class="fa-solid fa-rotate-left ml-0.5"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Schedule Card List Container -->
@@ -75,7 +100,7 @@
         <div class="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl transition-all border border-sky-100 animate-in fade-in zoom-in duration-200">
             <!-- Banner Image Section -->
             <div class="relative bg-slate-100 h-40 overflow-hidden" id="detailBannerContainer">
-                <img id="detailBannerImg" src="" alt="일정 배너" class="w-full h-full object-cover">
+                <img id="detailBannerImg" src="" alt="일정 배너" class="w-full h-full object-cover" loading="eager" decoding="async" onerror="this.onerror=null; this.style.display='none';">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"></div>
                 <button onclick="closeModal('detailModal')" class="absolute top-2.5 right-2.5 w-7 h-7 bg-slate-900/40 hover:bg-slate-900/70 text-white rounded-full flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-xs"></i>
@@ -128,6 +153,99 @@
 
     <!-- Script Section -->
     <script>
+        // 유닛 및 멤버 구성 맵
+        var UNIT_ROSTER = {
+            "fine": {
+                label: "fine",
+                keywords: ["피네"],
+                members: ["텐쇼인 에이치", "히비키 와타루", "히메미야 토리", "후시미 유즈루"]
+            },
+            "Trickstar": {
+                label: "Trickstar",
+                keywords: ["트릭스타"],
+                members: ["히다카 호쿠토", "아케호시 스바루", "유우키 마코토", "이사라 마오"]
+            },
+            "流星隊": {
+                label: "유성대",
+                keywords: ["유성대"],
+                members: ["나구모 테토라", "타카미네 미도리", "센고쿠 시노부", "모리사와 치아키", "신카이 카나타"]
+            },
+            "ALKALOID": {
+                label: "ALKALOID",
+                keywords: ["ALKALOID", "알칼"],
+                members: ["아마기 히이로", "시라토리 아이라", "아야세 마요이", "카제하야 타츠미"]
+            },
+            "Eden": {
+                label: "에덴",
+                keywords: ["에덴"],
+                members: ["란 나기사", "토모에 히요리", "사에구사 이바라", "사나자미 쥰"]
+            },
+            "Valkyrie": {
+                label: "Valkyrie",
+                keywords: ["Valkyrie", "발키리"],
+                members: ["이츠키 슈", "카게히라 미카"]
+            },
+            "2Wink": {
+                label: "2Wink",
+                keywords: ["2Wink", "트윙크"],
+                members: ["아오이 하나타", "아오이 유우타"]
+            },
+            "Crazy:B": {
+                label: "Crazy:B",
+                keywords: ["Crazy:B"],
+                members: ["아마기 린네", "HiMERU", "오우카와 코하쿠", "시이나 니키"]
+            },
+            "UNDEAD": {
+                label: "UNDEAD",
+                keywords: ["언데드"],
+                members: ["사쿠마 레이", "하카제 카오루", "오오가미 코가", "오토가리 아도니스"]
+            },
+            "Ra*bits": {
+                label: "Ra*bits",
+                keywords: ["라빗츠"],
+                members: ["마시로 토모야", "니토 나즈나", "텐마 미츠루", "시노 하지메"]
+            },
+            "홍월": {
+                label: "홍월",
+                keywords: ["홍월"],
+                members: ["하스미 케이토", "키류 쿠로", "칸자키 소마", "", "타키 이부키"]
+            },
+            "MELLOW DEAR US": {
+                label: "MELLOW DEAR US",
+                keywords: ["멜디"],
+                members: ["코지카 쥬이스", "마도카 노조미", "쿠온 마슈", "츠즈라 치토세"]
+            },
+            "Knights": {
+                label: "Knights",
+                keywords: ["Knights", "나이츠"],
+                members: ["스오우 츠카사", "츠키나가 레오", "세나 이즈미", "사쿠마 리츠", "나루카미 아라시"]
+            },
+            "Switch": {
+                label: "Switch",
+                keywords: ["스위치"],
+                members: ["사카사키 나츠메", "아오바 츠무기", "하루카와 소라"]
+            },
+            "MaM": {
+                label: "MaM",
+                keywords: ["MaM", "마무"],
+                members: ["미케지마 마다라"]
+            },
+            "Special for Princess!": {
+                label: "Special for Princess!",
+                keywords: ["Special for Princess!", "에스프리"],
+                members: ["에스", "칸나", "유메", "라이카"]
+            }
+        };
+
+        var ALL_MEMBERS = [];
+        Object.keys(UNIT_ROSTER).forEach(function(unitKey) {
+            UNIT_ROSTER[unitKey].members.forEach(function(member) {
+                if (ALL_MEMBERS.indexOf(member) === -1) {
+                    ALL_MEMBERS.push(member);
+                }
+            });
+        });
+
         // krDate: 시작일, endDate: 종료일
         var DEFAULT_PRESETS = [
             {
@@ -500,8 +618,94 @@
 
         window.addEventListener('DOMContentLoaded', function() {
             loadLocalStorageData();
+            initUnitAndMemberFilters();
             renderSchedules();
         });
+
+        function initUnitAndMemberFilters() {
+            var unitSelect = document.getElementById('unitSelect');
+            Object.keys(UNIT_ROSTER).forEach(function(unitKey) {
+                var option = document.createElement('option');
+                option.value = unitKey;
+                option.textContent = UNIT_ROSTER[unitKey].label;
+                unitSelect.appendChild(option);
+            });
+            populateMemberOptions('all');
+        }
+
+        function populateMemberOptions(selectedUnit) {
+            var memberSelect = document.getElementById('memberSelect');
+            memberSelect.innerHTML = '<option value="all">✨ 전체 멤버</option>';
+
+            var candidateMembers = (selectedUnit !== 'all' && UNIT_ROSTER[selectedUnit])
+                ? UNIT_ROSTER[selectedUnit].members
+                : ALL_MEMBERS;
+
+            candidateMembers.forEach(function(member) {
+                var option = document.createElement('option');
+                option.value = member;
+                option.textContent = member;
+                memberSelect.appendChild(option);
+            });
+        }
+
+        function onUnitChange() {
+            var unitVal = document.getElementById('unitSelect').value;
+            populateMemberOptions(unitVal);
+            document.getElementById('memberSelect').value = 'all';
+            renderSchedules();
+        }
+
+        function resetUnitMemberFilter() {
+            document.getElementById('unitSelect').value = 'all';
+            populateMemberOptions('all');
+            document.getElementById('memberSelect').value = 'all';
+            renderSchedules();
+        }
+
+        function matchesUnitAndMember(item, selectedUnit, selectedMember) {
+            var combinedText = ((item.title || '') + ' ' + (item.mainChar || '') + ' ' + (item.allChar || '')).toLowerCase();
+
+            if (selectedMember && selectedMember !== 'all') {
+                return combinedText.indexOf(selectedMember.toLowerCase()) !== -1;
+            }
+
+            if (selectedUnit && selectedUnit !== 'all' && UNIT_ROSTER[selectedUnit]) {
+                var roster = UNIT_ROSTER[selectedUnit];
+                var unitHit = roster.keywords.some(function(kw) {
+                    return combinedText.indexOf(kw.toLowerCase()) !== -1;
+                });
+                if (unitHit) return true;
+
+                return roster.members.some(function(mem) {
+                    return combinedText.indexOf(mem.toLowerCase()) !== -1;
+                });
+            }
+
+            return true;
+        }
+
+        function updateActiveFilterBar(selectedUnit, selectedMember) {
+            var bar = document.getElementById('activeFilterBar');
+            var label = document.getElementById('activeFilterLabel');
+
+            var parts = [];
+            if (selectedUnit && selectedUnit !== 'all' && UNIT_ROSTER[selectedUnit]) {
+                parts.push(UNIT_ROSTER[selectedUnit].label);
+            }
+            if (selectedMember && selectedMember !== 'all') {
+                parts.push(selectedMember);
+            }
+
+            if (parts.length > 0) {
+                label.textContent = '선택됨: ' + parts.join(' · ');
+                bar.classList.remove('hidden');
+                bar.classList.add('flex');
+            } else {
+                bar.classList.add('hidden');
+                bar.classList.remove('flex');
+            }
+        }
 
         function loadLocalStorageData() {
             var savedSchedules = localStorage.getItem('enstar_simple_dday_v6');
@@ -520,7 +724,6 @@
             localStorage.setItem('enstar_simple_dday_v6', JSON.stringify(schedules));
         }
 
-        // 시작일과 종료일을 정확히 계산해서 상태값 구함
         function calculateDDay(startDateStr, endDateStr) {
             var today = new Date();
             today.setHours(0, 0, 0, 0);
@@ -531,7 +734,6 @@
             var end = endDateStr ? new Date(endDateStr) : start;
             end.setHours(0, 0, 0, 0);
 
-            // 1. 시작 전 (오늘 < 시작일)
             if (today < start) {
                 var diffTime = start - today;
                 var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
@@ -539,14 +741,12 @@
                 if (diffDays <= 7) badgeClass = 'bg-blue-600 text-white font-black';
                 return { text: 'D-' + diffDays, status: 'future', badgeClass: badgeClass };
             } 
-            // 2. 진행 중 (시작일 <= 오늘 <= 종료일)
             else if (today >= start && today <= end) {
                 var diffTime = end - today;
                 var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
                 var text = diffDays === 0 ? '오늘 종료' : '진행 중 (D-' + diffDays + ')';
                 return { text: text, status: 'active', badgeClass: 'bg-emerald-500 text-white font-bold' };
             } 
-            // 3. 종료됨 (오늘 > 종료일)
             else {
                 return { text: '종료', status: 'past', badgeClass: 'bg-slate-200 text-slate-500' };
             }
@@ -572,11 +772,17 @@
         function renderSchedules() {
             var listContainer = document.getElementById('scheduleList');
             var searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+            var selectedUnit = document.getElementById('unitSelect').value;
+            var selectedMember = document.getElementById('memberSelect').value;
+
+            updateActiveFilterBar(selectedUnit, selectedMember);
 
             var filtered = schedules.filter(function(item) {
                 if (activeFilter === 'fav' && !item.isFav) return false;
                 if (activeFilter === 'event' && item.type !== 'event') return false;
                 if (activeFilter === 'scout' && item.type !== 'scout') return false;
+
+                if (!matchesUnitAndMember(item, selectedUnit, selectedMember)) return false;
 
                 if (searchQuery) {
                     var matchTitle = item.title.toLowerCase().indexOf(searchQuery) !== -1;
@@ -657,6 +863,7 @@
             var bannerImg = document.getElementById('detailBannerImg');
 
             if (item.banner && item.banner.trim() !== "") {
+                bannerImg.style.display = 'block';
                 bannerImg.src = item.banner;
                 bannerContainer.style.display = 'block';
             } else {
