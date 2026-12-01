@@ -159,64 +159,64 @@
         </div>
 
         <!-- Schedule Card List Container (All View) -->
-        <div id="scheduleList" class="space-y-3">
+        <div id="scheduleList" class="space-y-2.5">
             <!-- Rendered via JavaScript -->
         </div>
 
     </main>
 
-    <!-- Banner & Detail View Modal -->
-    <div id="detailModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4" onclick="closeModalOnBg(event, 'detailModal')">
-        <div class="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-2xl transition-all border border-sky-100">
+    <!-- Memorial-style Banner & Character Illustration Modal -->
+    <div id="detailModal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4" onclick="closeModalOnBg(event, 'detailModal')">
+        <div class="bg-white rounded-2xl w-full max-w-sm max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-sky-100">
             <!-- Banner Image Section -->
-            <div class="relative bg-slate-100 h-40 overflow-hidden" id="detailBannerContainer">
-                <img id="detailBannerImg" src="" alt="일정 배너" class="w-full h-full object-cover" loading="eager" decoding="async" onerror="this.onerror=null; this.style.display='none';">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-transparent to-transparent"></div>
-                <button type="button" onclick="closeModal('detailModal')" class="absolute top-2.5 right-2.5 w-7 h-7 bg-slate-900/40 hover:bg-slate-900/70 text-white rounded-full flex items-center justify-center transition">
+            <div class="relative bg-sky-50/60 w-full aspect-[2/1] shrink-0 overflow-hidden rounded-none flex items-center justify-center" id="detailBannerContainer">
+                <img id="detailBannerImg" src="" alt="일정 배너" class="w-full h-full object-contain rounded-none" loading="eager" decoding="async" onerror="this.onerror=null; this.style.display='none';">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-transparent to-transparent pointer-events-none"></div>
+                <button type="button" onclick="closeModal('detailModal')" class="absolute top-2.5 right-2.5 w-7 h-7 bg-slate-900/45 hover:bg-slate-900/75 text-white rounded-full flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
-                <span id="detailBadge" class="absolute bottom-2.5 left-2.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-md"></span>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-end justify-between gap-2">
+                    <span id="detailBadge" class="text-[11px] px-2.5 py-0.5 rounded-full shadow-sm shrink-0"></span>
+                    <span id="detailKrDate" class="text-[11px] font-semibold text-white/95 drop-shadow-xs truncate"></span>
+                </div>
             </div>
 
             <!-- Detail Information Body -->
-            <div class="p-4 space-y-3">
-                <div>
-                    <h3 id="detailTitle" class="text-base font-extrabold text-slate-800 mt-0.5 leading-snug"></h3>
-                </div>
-
-                <div class="space-y-2 border-t border-sky-100 pt-2.5">
-                    <!-- 5 Star Main Character -->
-                    <div class="bg-amber-50/70 border border-amber-100 rounded-xl p-2.5">
-                        <div class="flex items-center space-x-1 mb-1">
-                            <span class="bg-amber-500 text-white text-[9px] font-black px-1.5 py-0.2 rounded">5★</span>
-                            <span class="text-[11px] font-bold text-amber-900">5성 메인 캐릭터</span>
-                        </div>
-                        <p id="detailMainChar" class="text-xs font-bold text-amber-950 pl-0.5"></p>
+            <div class="p-3.5 overflow-y-auto space-y-2.5 flex-1">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                        <span id="detailTypeBadge" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mb-1"></span>
+                        <h2 id="detailTitle" class="text-sm font-extrabold text-slate-800 leading-snug"></h2>
                     </div>
 
-                    <!-- All Characters -->
-                    <div class="bg-sky-50/60 border border-sky-100 rounded-xl p-2.5">
-                        <div class="flex items-center space-x-1 mb-1">
-                            <i class="fa-solid fa-users text-sky-500 text-[10px]"></i>
-                            <span class="text-[11px] font-bold text-sky-900">전체 등장 캐릭터 (4★ / 3★ 포함)</span>
-                        </div>
-                        <p id="detailAllChar" class="text-xs font-medium text-slate-700 leading-relaxed pl-0.5"></p>
-                    </div>
-
-                    <!-- Schedule Dates -->
-                    <div class="text-xs pt-0.5">
-                        <div class="bg-sky-50/40 p-2.5 rounded-xl border border-sky-100/80 flex items-center justify-between">
-                            <span class="text-xs text-slate-500 font-medium">한섭 예상 기간</span>
-                            <strong id="detailKrDate" class="text-sky-900 font-bold text-xs"></strong>
-                        </div>
+                    <div class="inline-flex rounded-lg border border-sky-200 bg-sky-50/70 p-0.5 shrink-0" role="group" aria-label="일러스트 각후/각전 선택">
+                        <button
+                            type="button"
+                            id="btnBloomAfter"
+                            onclick="setModalBloomMode(true)"
+                            class="px-2 py-0.5 rounded-md text-[11px] font-extrabold transition"
+                        >
+                            on
+                        </button>
+                        <button
+                            type="button"
+                            id="btnBloomBefore"
+                            onclick="setModalBloomMode(false)"
+                            class="px-2 py-0.5 rounded-md text-[11px] font-extrabold transition"
+                        >
+                            off
+                        </button>
                     </div>
                 </div>
 
-                <div class="pt-1">
-                    <button type="button" onclick="closeModal('detailModal')" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs transition">
-                        닫기
-                    </button>
-                </div>
+                <!-- Character Card Photo Grid -->
+                <div id="detailCharGrid" class="grid grid-cols-3 gap-2"></div>
+            </div>
+
+            <div class="p-3 border-t border-sky-50 bg-white shrink-0">
+                <button type="button" onclick="closeModal('detailModal')" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs transition">
+                    닫기
+                </button>
             </div>
         </div>
     </div>
@@ -828,6 +828,8 @@
         var selectedMembers = [];
         var selectedRarities = [5, 4, 3];
         var unitSortOrder = 'time'; // 'time' | 'rarity'
+        var currentModalScheduleId = null;
+        var isModalBloomedView = true;
 
         function parseScheduleDate(dateStr) {
             if (!dateStr) return new Date(NaN);
@@ -840,6 +842,13 @@
                 d = new Date(dateStr);
             }
             return d;
+        }
+
+        function formatDateRangeShort(startStr, endStr) {
+            var s = (startStr || '').slice(0, 10).replace(/-/g, '/');
+            var e = (endStr || '').slice(0, 10).replace(/-/g, '/');
+            if (s && e) return s + ' ~ ' + e;
+            return s || e || '';
         }
 
         window.addEventListener('DOMContentLoaded', function() {
@@ -1186,7 +1195,7 @@
                             '<p class="text-[11px] font-semibold text-sky-800 truncate mt-0.5">' + schTitle + '</p>' +
                             '<div class="flex items-center space-x-1.5 mt-1">' +
                                 '<span class="text-[10px] font-bold px-2 py-0.2 rounded-full ' + dday.badgeClass + '">' + dday.text + '</span>' +
-                                (sch ? '<span class="text-[10px] text-slate-400 truncate">' + sch.krDate.slice(0, 10) + '</span>' : '') +
+                                (sch ? '<span class="text-[10px] text-slate-400 truncate">' + formatDateRangeShort(sch.krDate, sch.endDate) + '</span>' : '') +
                             '</div>' +
                         '</div>' +
                         '<div class="flex items-center space-x-1 shrink-0">' +
@@ -1256,30 +1265,35 @@
                 return { text: '-', status: 'unknown', badgeClass: 'bg-slate-100 text-slate-400' };
             }
 
-            var today = new Date();
-            today.setHours(0, 0, 0, 0);
-            start.setHours(0, 0, 0, 0);
-
             var end = endDateStr ? parseScheduleDate(endDateStr) : new Date(start.getTime());
             if (isNaN(end.getTime())) {
                 end = new Date(start.getTime());
             }
-            end.setHours(0, 0, 0, 0);
 
-            if (today < start) {
-                var diffTime = start - today;
-                var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                var badgeClass = 'bg-sky-400/90 text-white';
-                if (diffDays <= 7) badgeClass = 'bg-sky-600 text-white font-black';
-                return { text: 'D-' + diffDays, status: 'future', badgeClass: badgeClass };
-            } else if (today >= start && today <= end) {
-                var diffTimeEnd = end - today;
-                var diffDaysEnd = Math.ceil(diffTimeEnd / (1000 * 60 * 60 * 24));
+            var now = new Date();
+
+            // 이미 종료 시각이 지난 경우
+            if (now >= end) {
+                return { text: '종료', status: 'past', badgeClass: 'bg-sky-50 text-sky-700 border border-sky-200/70 font-bold' };
+            }
+
+            // 진행 중인 경우 (아직 종료 시각 전)
+            if (now >= start && now < end) {
+                var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+                var endDayStart = new Date(end.getFullYear(), end.getMonth(), end.getDate(), 0, 0, 0, 0);
+                var diffDaysEnd = Math.round((endDayStart - todayStart) / (1000 * 60 * 60 * 24));
                 var text = diffDaysEnd === 0 ? '오늘 종료' : '진행 중 (D-' + diffDaysEnd + ')';
                 return { text: text, status: 'active', badgeClass: 'bg-emerald-500 text-white font-bold' };
-            } else {
-                return { text: '종료', status: 'past', badgeClass: 'bg-slate-100 text-slate-400' };
             }
+
+            // 시작 전인 경우
+            var todayDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+            var startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate(), 0, 0, 0, 0);
+            var diffDays = Math.round((startDay - todayDay) / (1000 * 60 * 60 * 24));
+            if (diffDays <= 0) diffDays = 1;
+            var badgeClass = 'bg-sky-400/90 text-white font-bold';
+            if (diffDays <= 7) badgeClass = 'bg-sky-600 text-white font-black';
+            return { text: 'D-' + diffDays, status: 'future', badgeClass: badgeClass };
         }
 
         function setFilter(filterType) {
@@ -1369,44 +1383,157 @@
                 var isEvent = item.type === 'event';
                 var tagColor = isEvent ? 'bg-sky-50 text-sky-700 border border-sky-200/60' : 'bg-indigo-50/80 text-indigo-700 border border-indigo-200/60';
                 var tagLabel = isEvent ? '이벤트' : '스카우트';
-                var mainCharacter = item.mainChar || '미정';
                 var heartIcon = item.isFav ? 'fa-solid text-sky-500' : 'fa-regular text-slate-300';
-                var dateRangeText = item.endDate ? item.krDate + ' ~ ' + item.endDate : item.krDate;
+                var dateRangeText = formatDateRangeShort(item.krDate, item.endDate);
+                var bannerHtml = (item.banner && item.banner.trim() !== '')
+                    ? '<img src="' + item.banner + '" alt="' + item.title + '" class="w-full h-full object-contain rounded-none" onerror="this.style.display=\'none\';">'
+                    : '<div class="w-full h-full flex items-center justify-center text-[10px] font-bold text-sky-400 bg-sky-50 rounded-none">BANNER</div>';
 
                 htmlContent +=
-                    '<div onclick="openDetailModal(\'' + item.id + '\')" class="bg-white rounded-2xl p-3.5 soft-card border border-sky-100 hover:border-sky-300 transition-all cursor-pointer active:scale-[0.99]">' +
-                        '<div class="flex justify-between items-center mb-1.5">' +
-                            '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md ' + tagColor + '">' +
-                                tagLabel +
-                            '</span>' +
-                            '<div class="flex items-center space-x-2">' +
-                                '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full ' + dday.badgeClass + '">' +
-                                    dday.text +
-                                '</span>' +
-                                '<button type="button" onclick="event.stopPropagation(); toggleFav(\'' + item.id + '\')" class="text-base px-1 text-sky-400 hover:text-sky-600 transition">' +
-                                    '<i class="' + heartIcon + ' fa-heart"></i>' +
-                                '</button>' +
+                    '<div onclick="openDetailModal(\'' + item.id + '\')" class="bg-white rounded-2xl p-2.5 soft-card border border-sky-100 hover:border-sky-300 transition cursor-pointer flex items-center gap-3 active:scale-[0.99]">' +
+                        '<div class="w-32 aspect-[2/1] rounded-none overflow-hidden border border-sky-100 bg-sky-50/50 shrink-0 flex items-center justify-center">' +
+                            bannerHtml +
+                        '</div>' +
+                        '<div class="min-w-0 flex-1">' +
+                            '<div class="flex items-center justify-between gap-1">' +
+                                '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ' + tagColor + '">' + tagLabel + '</span>' +
+                                '<div class="flex items-center gap-1 shrink-0">' +
+                                    '<span class="text-[11px] px-2 py-0.5 rounded-full shrink-0 ' + dday.badgeClass + '">' + dday.text + '</span>' +
+                                    '<button type="button" onclick="event.stopPropagation(); toggleFav(\'' + item.id + '\')" aria-label="내 일정 저장" class="text-sm p-0.5 text-sky-400 hover:text-sky-600 transition shrink-0">' +
+                                        '<i class="' + heartIcon + ' fa-heart"></i>' +
+                                    '</button>' +
+                                '</div>' +
                             '</div>' +
+                            '<h3 class="text-xs font-extrabold text-slate-800 truncate mt-1">' + item.title + '</h3>' +
+                            '<p class="text-[11px] text-slate-500 font-semibold truncate mt-0.5">' + dateRangeText + '</p>' +
                         '</div>' +
-                        '<div class="my-1.5 flex items-center justify-between">' +
-                            '<div class="pr-2 truncate">' +
-                                '<h4 class="text-sm font-bold text-slate-800 truncate">' + item.title + '</h4>' +
-                                '<p class="text-xs text-amber-700 font-medium truncate mt-0.5"><span class="bg-amber-50 text-amber-800 border border-amber-200/60 text-[9px] font-extrabold px-1 py-0.2 rounded mr-1">5★</span>' + mainCharacter + '</p>' +
-                            '</div>' +
-                            '<i class="fa-solid fa-chevron-right text-xs text-sky-200"></i>' +
-                        '</div>' +
-                        '<div class="bg-sky-50/60 rounded-xl px-2.5 py-1.5 mt-2 flex items-center justify-between text-[11px] text-slate-500">' +
-                            '<span>기간: <strong class="text-sky-900">' + dateRangeText + '</strong></span>' +
-                        '</div>' +
+                        '<i class="fa-solid fa-chevron-right text-xs text-sky-200 shrink-0 pr-0.5"></i>' +
                     '</div>';
             }
 
             listContainer.innerHTML = htmlContent;
         }
 
+        function syncModalBloomUI() {
+            var btnAfter = document.getElementById('btnBloomAfter');
+            var btnBefore = document.getElementById('btnBloomBefore');
+            if (!btnAfter || !btnBefore) return;
+
+            if (isModalBloomedView) {
+                btnAfter.className = 'px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-sky-500 text-white shadow-2xs transition';
+                btnBefore.className = 'px-2 py-0.5 rounded-md text-[11px] font-extrabold text-slate-500 hover:text-sky-700 transition';
+            } else {
+                btnAfter.className = 'px-2 py-0.5 rounded-md text-[11px] font-extrabold text-slate-500 hover:text-sky-700 transition';
+                btnBefore.className = 'px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-sky-500 text-white shadow-2xs transition';
+            }
+        }
+
+        function setModalBloomMode(bloomed) {
+            isModalBloomedView = Boolean(bloomed);
+            syncModalBloomUI();
+            if (currentModalScheduleId) {
+                var item = findScheduleById(currentModalScheduleId);
+                if (item) renderModalCharacterPhotos(item);
+            }
+        }
+
+        function getScheduleCharacterPhotos(item) {
+            var matched = UNIT_CARDS.filter(function(card) {
+                return card.scheduleId === item.id;
+            });
+
+            if (matched.length > 0) {
+                matched.sort(function(a, b) {
+                    return Number(b.rarity) - Number(a.rarity);
+                });
+                return matched.map(function(card) {
+                    return {
+                        name: card.member,
+                        rarity: Number(card.rarity || 0),
+                        imgBefore: card.imgBefore || '',
+                        imgAfter: card.imgAfter || ''
+                    };
+                });
+            }
+
+            var rawChars = (item.allChar || item.mainChar || '')
+                .split(',')
+                .map(function(s) { return s.trim(); })
+                .filter(Boolean);
+
+            return rawChars.map(function(name, idx) {
+                var inferredRarity = (name === item.mainChar || idx === 0) ? 5 : 3;
+                return {
+                    name: name,
+                    rarity: inferredRarity,
+                    imgBefore: '',
+                    imgAfter: ''
+                };
+            });
+        }
+
+        function renderModalCharacterPhotos(item) {
+            var grid = document.getElementById('detailCharGrid');
+            if (!grid || !item) return;
+
+            var chars = getScheduleCharacterPhotos(item).slice(0, 6);
+            var placeholderLabel = isModalBloomedView ? '각후 준비중' : '각전 준비중';
+            var html = '';
+
+            for (var i = 0; i < 6; i++) {
+                var ch = chars[i];
+                if (!ch) {
+                    html +=
+                        '<div class="rounded-none border border-dashed border-sky-200/80 bg-sky-50/40 flex flex-col overflow-hidden">' +
+                            '<div class="aspect-[3/4] w-full flex items-center justify-center rounded-none">' +
+                                '<span class="text-[10px] font-semibold text-sky-200">빈칸</span>' +
+                            '</div>' +
+                            '<div class="px-1.5 py-1 text-center">' +
+                                '<p class="text-[11px] font-medium text-slate-300">-</p>' +
+                            '</div>' +
+                        '</div>';
+                    continue;
+                }
+
+                var rarityNum = Number(ch.rarity || 0);
+                var rarityBadge = rarityNum > 0
+                    ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded shrink-0 ' +
+                      (rarityNum === 5
+                        ? 'bg-amber-100 text-amber-900'
+                        : (rarityNum === 4 ? 'bg-sky-100 text-sky-900' : 'bg-slate-100 text-slate-600')) +
+                      '">★' + rarityNum + '</span>'
+                    : '';
+
+                var imgUrl = isModalBloomedView ? (ch.imgAfter || ch.imgBefore || '') : (ch.imgBefore || ch.imgAfter || '');
+                var artHtml = imgUrl
+                    ? '<img src="' + imgUrl + '" alt="' + ch.name + '" class="w-full h-full object-contain rounded-none" onerror="this.style.display=\'none\';">'
+                    : '<div class="w-full h-full flex flex-col items-center justify-center p-1.5 text-center bg-sky-50/60 rounded-none">' +
+                      '   <i class="fa-regular fa-image text-base text-sky-200 mb-1"></i>' +
+                      '   <span class="text-[10px] font-semibold text-slate-400">' + placeholderLabel + '</span>' +
+                      '</div>';
+
+                html +=
+                    '<div class="rounded-none border border-sky-100 bg-white overflow-hidden soft-card flex flex-col">' +
+                        '<div class="aspect-[3/4] w-full bg-sky-50/40 overflow-hidden rounded-none flex items-center justify-center">' +
+                            artHtml +
+                        '</div>' +
+                        '<div class="px-1.5 py-1 flex items-center justify-center gap-1 min-w-0">' +
+                            rarityBadge +
+                            '<p class="text-[11px] font-bold text-slate-800 truncate">' + ch.name + '</p>' +
+                        '</div>' +
+                    '</div>';
+            }
+
+            grid.innerHTML = html;
+        }
+
         function openDetailModal(id) {
             var item = findScheduleById(id);
             if (!item) return;
+
+            currentModalScheduleId = id;
+            isModalBloomedView = true;
+            syncModalBloomUI();
 
             var dday = calculateDDay(item.krDate, item.endDate);
             var bannerContainer = document.getElementById('detailBannerContainer');
@@ -1415,22 +1542,27 @@
             if (item.banner && item.banner.trim() !== "") {
                 bannerImg.style.display = 'block';
                 bannerImg.src = item.banner;
-                bannerContainer.style.display = 'block';
+                bannerContainer.classList.remove('hidden');
             } else {
-                bannerContainer.style.display = 'none';
+                bannerContainer.classList.add('hidden');
             }
+
+            var isEvent = item.type === 'event';
+            var typeBadge = document.getElementById('detailTypeBadge');
+            typeBadge.innerText = isEvent ? '이벤트' : '스카우트';
+            typeBadge.className = 'inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mb-1 ' +
+                (isEvent ? 'bg-sky-50 text-sky-700 border border-sky-200/60' : 'bg-indigo-50/80 text-indigo-700 border border-indigo-200/60');
 
             var dateRangeText = item.endDate ? item.krDate + ' ~ ' + item.endDate : item.krDate;
 
             document.getElementById('detailTitle').innerText = item.title;
             document.getElementById('detailKrDate').innerText = dateRangeText;
-            document.getElementById('detailMainChar').innerText = item.mainChar || '정보 없음';
-            document.getElementById('detailAllChar').innerText = item.allChar || item.mainChar || '정보 없음';
 
             var badge = document.getElementById('detailBadge');
             badge.innerText = dday.text;
-            badge.className = 'absolute bottom-2.5 left-2.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-md ' + dday.badgeClass;
+            badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full shadow-sm shrink-0 ' + dday.badgeClass;
 
+            renderModalCharacterPhotos(item);
             openModal('detailModal');
         }
 
@@ -1450,6 +1582,9 @@
         }
 
         function closeModal(id) {
+            if (id === 'detailModal') {
+                currentModalScheduleId = null;
+            }
             document.getElementById(id).classList.add('hidden');
         }
 
