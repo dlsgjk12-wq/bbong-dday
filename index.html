@@ -674,148 +674,190 @@
             }
         ];
 
-        // 유닛별 보기 카드 데이터 (151턴 ~ 160턴 기준 / imgBefore, imgAfter에 개화전·개화후 URL 입력)
+        // 유닛별 보기 카드 데이터 (배너/일정 단위 정리 / imgBefore, imgAfter에 개화전·개화후 URL 입력)
         var UNIT_CARDS = [
-            // Ra*bits
-            { id: "c-34-1", unit: "Ra*bits", member: "텐마 미츠루", rarity: 5, scheduleId: "34", imgBefore: "https://i.ibb.co/TBYLk04Q/HAOHAO-Fight-Mitsuru-Tenma-M-Mini.webp", imgAfter: "https://i.ibb.co/SDfxMmPB/HAOHAO-Fight-Mitsuru-Tenma-M-Mini-Bloomed.webp" },
-            { id: "c-34-2", unit: "Ra*bits", member: "마시로 토모야", rarity: 4, scheduleId: "34", imgBefore: "https://i.ibb.co/vvcWHrQN/HAOHAO-Step-Tomoya-Mashiro-M-Mini.webp", imgAfter: "https://i.ibb.co/3ymq25zL/HAOHAO-Step-Tomoya-Mashiro-M-Mini-Bloomed.webp" },
-            { id: "c-34-3", unit: "Ra*bits", member: "니토 나즈나", rarity: 3, scheduleId: "34", imgBefore: "https://i.ibb.co/3ynr52mq/HAOHAO-Attack-Nazuna-Nito-M-Mini.webp", imgAfter: "https://i.ibb.co/BKSDqytG/HAOHAO-Attack-Nazuna-Nito-M-Mini-Bloomed.webp" },
-            { id: "c-34-4", unit: "Ra*bits", member: "시노 하지메", rarity: 3, scheduleId: "34", imgBefore: "https://i.ibb.co/Q7pGDqdY/HAOHAO-Jump-Hajime-Shino-M-Mini.webp", imgAfter: "https://i.ibb.co/z9057Vt/HAOHAO-Jump-Hajime-Shino-M-Mini-Bloomed.webp" },
-            { id: "c-7-1", unit: "Ra*bits", member: "시노 하지메", rarity: 5, scheduleId: "7", imgBefore: "https://i.ibb.co/5g0dVnyg/Rabbit-s-Kindness-Hajime-Shino-M-Mini.webp", imgAfter: "https://i.ibb.co/dv34VH6/Rabbit-s-Kindness-Hajime-Shino-M-Mini-Bloomed.webp" },
-            { id: "c-7-2", unit: "Ra*bits", member: "마시로 토모야", rarity: 3, scheduleId: "7", imgBefore: "https://i.ibb.co/S4B3fS6W/Rabbit-s-Meticulousness-Tomoya-Mashiro-M-Mini.webp", imgAfter: "https://i.ibb.co/tMP3Y6Z6/Rabbit-s-Meticulousness-Tomoya-Mashiro-M-Mini-Bloomed.webp" },
+            // [월드 투어 편 / AREA08 에덴 VS 언데드] (scheduleId: "37") - imgBefore, imgAfter에 URL 입력
+            { id: "c-37-1", unit: "Eden", member: "란 나기사", rarity: 5, scheduleId: "37", imgBefore: "", imgAfter: "" },
+            { id: "c-37-2", unit: "UNDEAD", member: "하카제 카오루", rarity: 4, scheduleId: "37", imgBefore: "", imgAfter: "" },
+            { id: "c-37-3", unit: "Eden", member: "사에구사 이바라", rarity: 3, scheduleId: "37", imgBefore: "", imgAfter: "" },
+            { id: "c-37-4", unit: "UNDEAD", member: "사쿠마 레이", rarity: 3, scheduleId: "37", imgBefore: "", imgAfter: "" },
+
+            // [피처 스카우트 이즈미 편 3] (scheduleId: "38") - imgBefore, imgAfter에 URL 입력
+            { id: "c-38-1", unit: "Knights", member: "세나 이즈미", rarity: 5, scheduleId: "38", imgBefore: "", imgAfter: "" },
+            { id: "c-38-2", unit: "Eden", member: "토모에 히요리", rarity: 4, scheduleId: "38", imgBefore: "", imgAfter: "" },
+            { id: "c-38-3", unit: "홍월", member: "타키 이부키", rarity: 3, scheduleId: "38", imgBefore: "", imgAfter: "" },
+
+            // [스카우트! 낙원의 신들과 어둠 속 마군] (scheduleId: "39") - imgBefore, imgAfter에 URL 입력
+            { id: "c-39-1", unit: "UNDEAD", member: "오토가리 아도니스", rarity: 5, scheduleId: "39", imgBefore: "", imgAfter: "" },
+            { id: "c-39-2", unit: "Eden", member: "사자나미 쥰", rarity: 4, scheduleId: "39", imgBefore: "", imgAfter: "" },
+            { id: "c-39-3", unit: "Eden", member: "토모에 히요리", rarity: 3, scheduleId: "39", imgBefore: "", imgAfter: "" },
+            { id: "c-39-4", unit: "UNDEAD", member: "오오가미 코가", rarity: 3, scheduleId: "39", imgBefore: "", imgAfter: "" },
+
+            // [피처 스카우트 슈 편 3] (scheduleId: "9")
+            { id: "c-9-1", unit: "Valkyrie", member: "이츠키 슈", rarity: 5, scheduleId: "9", imgBefore: "https://i.ibb.co/tMMxF8qD/Noir-Couture-Shu-Itsuki-M-Mini.webp", imgAfter: "https://i.ibb.co/SXqTTsnc/Noir-Couture-Shu-Itsuki-M-Mini-Bloomed.webp" },
+            { id: "c-9-2", unit: "ALKALOID", member: "아야세 마요이", rarity: 4, scheduleId: "9", imgBefore: "https://i.ibb.co/VppYLmNQ/Your-Figure-Through-the-Screen-Mayoi-Ayase-M-Mini.webp", imgAfter: "https://i.ibb.co/fYLMYZXz/Your-Figure-Through-the-Screen-Mayoi-Ayase-M-Mini-Bloomed.webp" },
+            { id: "c-9-3", unit: "UNDEAD", member: "오오가미 코가", rarity: 3, scheduleId: "9", imgBefore: "https://i.ibb.co/LzrX3tDk/Unyielding-Battle-Koga-Ogami-M-Mini.webp", imgAfter: "https://i.ibb.co/Z1d9cx5z/Unyielding-Battle-Koga-Ogami-M-Mini-Bloomed.webp" },
+
+            // [스카우트! 유니콘 왕자와 성장캐 토끼] (scheduleId: "8")
+            { id: "c-8-3", unit: "Special for Princess!", member: "유메", rarity: 5, scheduleId: "8", imgBefore: "https://i.ibb.co/chRMYWnQ/Prince-s-Dream-Yume-M-Mini.webp", imgAfter: "https://i.ibb.co/DHbKJCLb/Prince-s-Dream-Yume-M-Mini-Bloomed.webp" },
             { id: "c-8-1", unit: "Ra*bits", member: "니토 나즈나", rarity: 4, scheduleId: "8", imgBefore: "https://i.ibb.co/RGHQ485L/Rabbit-s-True-Colors-Nazuna-Nito-M-Mini.webp", imgAfter: "https://i.ibb.co/FqDKbDrC/Rabbit-s-True-Colors-Nazuna-Nito-M-Mini-Bloomed.webp" },
             { id: "c-8-2", unit: "Ra*bits", member: "텐마 미츠루", rarity: 3, scheduleId: "8", imgBefore: "https://i.ibb.co/wFVJRrvp/Rabbit-s-Friendship-Mitsuru-Tenma-M-Mini.webp", imgAfter: "https://i.ibb.co/whbPNbnp/Rabbit-s-Friendship-Mitsuru-Tenma-M-Mini-Bloomed.webp" },
-            { id: "c-11-2", unit: "Ra*bits", member: "마시로 토모야", rarity: 4, scheduleId: "11", imgBefore: "https://i.ibb.co/hJc33rLz/Soothing-BEATS-Tomoya-Mashiro-M-Mini.webp", imgAfter: "https://i.ibb.co/MkYJpdpf/Soothing-BEATS-Tomoya-Mashiro-M-Mini-Bloomed.webp" },
-            { id: "c-23-3", unit: "Ra*bits", member: "시노 하지메", rarity: 3, scheduleId: "23", imgBefore: "https://i.ibb.co/vC9wXy0t/Maid-s-Knowledge-Hajime-Shino-M-Mini.webp", imgAfter: "https://i.ibb.co/TMDwjjdb/Maid-s-Knowledge-Hajime-Shino-M-Mini-Bloomed.webp" },
-            { id: "c-27-2", unit: "Ra*bits", member: "텐마 미츠루", rarity: 4, scheduleId: "27", imgBefore: "https://i.ibb.co/zV0Ck5xy/Stage-Persona-Mitsuru-Tenma-M-Mini.webp", imgAfter: "https://i.ibb.co/FSjWLcw/Stage-Persona-Mitsuru-Tenma-M-Mini-Bloomed.webp" },
-            { id: "c-29-4", unit: "Ra*bits", member: "마시로 토모야", rarity: 3, scheduleId: "29", imgBefore: "https://i.ibb.co/5gCmxF9s/The-Familiarity-of-Food-Tomoya-Mashiro-M-Mini.webp", imgAfter: "https://i.ibb.co/XZCTT72z/The-Familiarity-of-Food-Tomoya-Mashiro-M-Mini-Bloomed.webp" },
+            { id: "c-8-4", unit: "Special for Princess!", member: "라이카", rarity: 3, scheduleId: "8", imgBefore: "https://i.ibb.co/609H2GZQ/Prince-s-Efforts-Raika-M-Mini.webp", imgAfter: "https://i.ibb.co/mVGjJ0Zb/Prince-s-Efforts-Raika-M-Mini-Bloomed.webp" },
 
-            // Switch
-            { id: "c-36-1", unit: "Switch", member: "하루카와 소라", rarity: 5, scheduleId: "36", imgBefore: "https://i.ibb.co/CK54zMBj/Captivating-Sports-Sora-Harukawa-M-Mini.webp", imgAfter: "https://i.ibb.co/s9jzgSk9/Captivating-Sports-Sora-Harukawa-M-Mini-Bloomed.webp" },
-            { id: "c-5-1", unit: "Switch", member: "사카사키 나츠메", rarity: 5, scheduleId: "5", imgBefore: "https://i.ibb.co/xqVsGnKk/Summer-Spent-Together-Natsume-Sakasaki-M-Mini.webp", imgAfter: "https://i.ibb.co/zVZmXyJ9/Summer-Spent-Together-Natsume-Sakasaki-M-Mini-Bloomed.webp" },
-            { id: "c-11-4", unit: "Switch", member: "아오바 츠무기", rarity: 3, scheduleId: "11", imgBefore: "https://i.ibb.co/mVGpVTcH/Resonating-BEATS-Tsumugi-Aoba-M-Mini.webp", imgAfter: "https://i.ibb.co/p62YD8Hq/Resonating-BEATS-Tsumugi-Aoba-M-Mini-Bloomed.webp" },
-            { id: "c-19-1", unit: "Switch", member: "아오바 츠무기", rarity: 5, scheduleId: "19", imgBefore: "https://i.ibb.co/LzmmDx68/Magician-s-Desire-Tsumugi-Aoba-M-Mini.webp", imgAfter: "https://i.ibb.co/hRYnb4Gc/Magician-s-Desire-Tsumugi-Aoba-M-Mini-Bloomed.webp" },
-            { id: "c-19-4", unit: "Switch", member: "하루카와 소라", rarity: 3, scheduleId: "19", imgBefore: "https://i.ibb.co/23bpQTP0/Magician-s-Composure-Sora-Harukawa-M-Mini.webp", imgAfter: "https://i.ibb.co/qYf1qnM0/Magician-s-Composure-Sora-Harukawa-M-Mini-Bloomed.webp" },
-            { id: "c-20-2", unit: "Switch", member: "사카사키 나츠메", rarity: 4, scheduleId: "20", imgBefore: "https://i.ibb.co/p68fmX8y/Magician-s-Morale-Natsume-Sakasaki-M-Mini.webp", imgAfter: "https://i.ibb.co/R4jpvNwp/Magician-s-Morale-Natsume-Sakasaki-M-Mini-Bloomed.webp" },
-            { id: "c-24-2", unit: "Switch", member: "하루카와 소라", rarity: 4, scheduleId: "24", imgBefore: "https://i.ibb.co/JjyRdJ3N/Making-Warmth-Sora-Harukawa-M-Mini.webp", imgAfter: "https://i.ibb.co/27420RfK/Making-Warmth-Sora-Harukawa-M-Mini-Bloomed.webp" },
+            // [월드 투어 편 / AREA03 에스프리 VS 라빗츠] (scheduleId: "7")
+            { id: "c-7-1", unit: "Ra*bits", member: "시노 하지메", rarity: 5, scheduleId: "7", imgBefore: "https://i.ibb.co/5g0dVnyg/Rabbit-s-Kindness-Hajime-Shino-M-Mini.webp", imgAfter: "https://i.ibb.co/dv34VH6/Rabbit-s-Kindness-Hajime-Shino-M-Mini-Bloomed.webp" },
+            { id: "c-7-2b", unit: "Special for Princess!", member: "칸나", rarity: 4, scheduleId: "7", imgBefore: "https://i.ibb.co/0j9Mb7dZ/Prince-s-Overall-Best-Kanna-M-Mini.webp", imgAfter: "https://i.ibb.co/Q3rzwPHQ/Prince-s-Overall-Best-Kanna-M-Mini-Bloomed.webp" },
+            { id: "c-7-2", unit: "Ra*bits", member: "마시로 토모야", rarity: 3, scheduleId: "7", imgBefore: "https://i.ibb.co/S4B3fS6W/Rabbit-s-Meticulousness-Tomoya-Mashiro-M-Mini.webp", imgAfter: "https://i.ibb.co/tMP3Y6Z6/Rabbit-s-Meticulousness-Tomoya-Mashiro-M-Mini-Bloomed.webp" },
+            { id: "c-7-4", unit: "Special for Princess!", member: "에스", rarity: 3, scheduleId: "7", imgBefore: "https://i.ibb.co/LzQhJd7d/Prince-s-Perseverance-Esu-M-Mini.webp", imgAfter: "https://i.ibb.co/Tqkf9C36/Prince-s-Perseverance-Esu-M-Mini-Bloomed.webp" },
 
-            // Knights
-            { id: "c-35-1", unit: "Knights", member: "나루카미 아라시", rarity: 5, scheduleId: "35", imgBefore: "https://i.ibb.co/LXbnCbY2/Wish-Upon-A-Petal-Arashi-Narukami-M-Mini.webp", imgAfter: "https://i.ibb.co/b5LWcM7V/Wish-Upon-A-Petal-Arashi-Narukami-M-Mini-Bloomed.webp" },
-            { id: "c-5-4", unit: "Knights", member: "세나 이즈미", rarity: 3, scheduleId: "5", imgBefore: "https://i.ibb.co/YBsFJk7J/Summer-of-an-Eternal-Bond-Izumi-Sena-M-Mini.webp", imgAfter: "https://i.ibb.co/Pks95KD/Summer-of-an-Eternal-Bond-Izumi-Sena-M-Mini-Bloomed.webp" },
-            { id: "c-18-1", unit: "Knights", member: "사쿠마 리츠", rarity: 5, scheduleId: "18", imgBefore: "https://i.ibb.co/kgvb3SjJ/At-a-Pace-Befitting-of-Me-Ritsu-Sakuma-M-Mini.webp", imgAfter: "https://i.ibb.co/Zz27W4x3/At-a-Pace-Befitting-of-Me-Ritsu-Sakuma-M-Mini-Bloomed.webp" },
-            { id: "c-30-1", unit: "Knights", member: "스오우 츠카사", rarity: 5, scheduleId: "30", imgBefore: "https://i.ibb.co/1JbQx74X/Weaponizing-My-Confidence-Tsukasa-Suou-M-Mini.webp", imgAfter: "https://i.ibb.co/bM1r5XP6/Weaponizing-My-Confidence-Tsukasa-Suou-M-Mini-Bloomed.webp" },
-
-            // Eden
-            { id: "c-36-3", unit: "Eden", member: "사자나미 쥰", rarity: 3, scheduleId: "36", imgBefore: "https://i.ibb.co/QWwqRfW/Heated-Sports-Jun-Sazanami-M-Mini.webp", imgAfter: "https://i.ibb.co/MyzjvTBD/Heated-Sports-Jun-Sazanami-M-Mini-Bloomed.webp" },
-            { id: "c-11-1", unit: "Eden", member: "사자나미 쥰", rarity: 5, scheduleId: "11", imgBefore: "https://i.ibb.co/HDqqTHBz/Breezy-BEATS-Jun-Sazanami-M-Mini.webp", imgAfter: "https://i.ibb.co/XZ0KTNkJ/Breezy-BEATS-Jun-Sazanami-M-Mini-Bloomed.webp" },
-            { id: "c-21-3", unit: "Eden", member: "토모에 히요리", rarity: 3, scheduleId: "21", imgBefore: "https://i.ibb.co/hFZ1SKcQ/What-I-Truly-Want-Hiyori-Tomoe-M-Mini.webp", imgAfter: "https://i.ibb.co/jPvZ0rP1/What-I-Truly-Want-Hiyori-Tomoe-M-Mini-Bloomed.webp" },
-            { id: "c-33-1", unit: "Eden", member: "란 나기사", rarity: 5, scheduleId: "33", imgBefore: "https://i.ibb.co/TDCJK8rh/The-Passion-of-Pursuit-Nagisa-Ran-M-Mini.webp", imgAfter: "https://i.ibb.co/pB6mT3bb/The-Passion-of-Pursuit-Nagisa-Ran-M-Mini-Bloomed.webp" },
-
-            // UNDEAD
-            { id: "c-36-2", unit: "UNDEAD", member: "하카제 카오루", rarity: 4, scheduleId: "36", imgBefore: "https://i.ibb.co/whbdjwxS/Serious-Sports-Kaoru-Hakaze-M-Mini.webp", imgAfter: "https://i.ibb.co/LdvSD38S/Serious-Sports-Kaoru-Hakaze-M-Mini-Bloomed.webp" },
-            { id: "c-9-3", unit: "UNDEAD", member: "오오가미 코가", rarity: 3, scheduleId: "9", imgBefore: "https://i.ibb.co/LzrX3tDk/Unyielding-Battle-Koga-Ogami-M-Mini.webp", imgAfter: "https://i.ibb.co/Z1d9cx5z/Unyielding-Battle-Koga-Ogami-M-Mini-Bloomed.webp" },
-            { id: "c-10-3", unit: "UNDEAD", member: "오오가미 코가", rarity: 3, scheduleId: "10", imgBefore: "https://i.ibb.co/KpDvpZCH/Responding-Splash-Koga-Ogami-M-Mini.webp", imgAfter: "https://i.ibb.co/whYGbRH1/Responding-Splash-Koga-Ogami-M-Mini-Bloomed.webp" },
-            { id: "c-21-2", unit: "UNDEAD", member: "하카제 카오루", rarity: 4, scheduleId: "21", imgBefore: "https://i.ibb.co/cShrgfcF/A-Secret-Situation-Kaoru-Hakaze-M-Mini.webp", imgAfter: "https://i.ibb.co/5WnF5kbL/A-Secret-Situation-Kaoru-Hakaze-M-Mini-Bloomed.webp" },
-            { id: "c-22-1", unit: "UNDEAD", member: "오오가미 코가", rarity: 5, scheduleId: "22", imgBefore: "https://i.ibb.co/tpPKTM7H/Chasing-Soul-Koga-Ogami-M-Mini.webp", imgAfter: "https://i.ibb.co/4w32Xdr5/Chasing-Soul-Koga-Ogami-M-Mini-Bloomed.webp" },
-            { id: "c-22-2", unit: "UNDEAD", member: "오토가리 아도니스", rarity: 4, scheduleId: "22", imgBefore: "https://i.ibb.co/5X4JZNTd/Chasing-Friend-Adonis-Otogari-M-Mini.webp", imgAfter: "https://i.ibb.co/TDNLF3rD/Chasing-Friend-Adonis-Otogari-M-Mini-Bloomed.webp" },
-            { id: "c-22-3", unit: "UNDEAD", member: "하카제 카오루", rarity: 3, scheduleId: "22", imgBefore: "https://i.ibb.co/fd36CwZV/Chasing-Footsteps-Kaoru-Hakaze-M-Mini.webp", imgAfter: "https://i.ibb.co/cKQMdJzK/Chasing-Footsteps-Kaoru-Hakaze-M-Mini-Bloomed.webp" },
-            { id: "c-22-4", unit: "UNDEAD", member: "사쿠마 레이", rarity: 3, scheduleId: "22", imgBefore: "https://i.ibb.co/JRPk2J5X/Chasing-Memories-Rei-Sakuma-M-Mini.webp", imgAfter: "https://i.ibb.co/GQXyxdJ5/Chasing-Memories-Rei-Sakuma-M-Mini-Bloomed.webp" },
-
-            // 유성대
-            { id: "c-36-4", unit: "유성대", member: "나구모 테토라", rarity: 3, scheduleId: "36", imgBefore: "https://i.ibb.co/zVp3HgPb/Passionate-Sports-Tetora-Nagumo-M-Mini.webp", imgAfter: "https://i.ibb.co/sdfftQ18/Passionate-Sports-Tetora-Nagumo-M-Mini-Bloomed.webp" },
+            // [피처 스카우트 아이라 편 3] (scheduleId: "12")
+            { id: "c-12-1", unit: "ALKALOID", member: "시라토리 아이라", rarity: 5, scheduleId: "12", imgBefore: "https://i.ibb.co/qFCm6rxj/Route-to-My-Ideal-Aira-Shiratori-M-Mini.webp", imgAfter: "https://i.ibb.co/w5wLJJv/Route-to-My-Ideal-Aira-Shiratori-M-Mini-Bloomed.webp" },
+            { id: "c-12-2", unit: "Special for Princess!", member: "유메", rarity: 4, scheduleId: "12", imgBefore: "https://i.ibb.co/8g5X6D7T/Enchanting-Interest-Yume-M-Mini.webp", imgAfter: "https://i.ibb.co/5hS2Ky6S/Enchanting-Interest-Yume-M-Mini-Bloomed.webp" },
             { id: "c-12-3", unit: "유성대", member: "신카이 카나타", rarity: 3, scheduleId: "12", imgBefore: "https://i.ibb.co/SDdcL1VQ/Riding-the-Beat-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/Qjmhzdz2/Riding-the-Beat-Kanata-Shinkai-M-Mini-Bloomed.webp" },
+
+            // [스카우트! Lo-Fi BEATS] (scheduleId: "11")
+            { id: "c-11-1", unit: "Eden", member: "사자나미 쥰", rarity: 5, scheduleId: "11", imgBefore: "https://i.ibb.co/HDqqTHBz/Breezy-BEATS-Jun-Sazanami-M-Mini.webp", imgAfter: "https://i.ibb.co/XZ0KTNkJ/Breezy-BEATS-Jun-Sazanami-M-Mini-Bloomed.webp" },
+            { id: "c-11-2", unit: "Ra*bits", member: "마시로 토모야", rarity: 4, scheduleId: "11", imgBefore: "https://i.ibb.co/hJc33rLz/Soothing-BEATS-Tomoya-Mashiro-M-Mini.webp", imgAfter: "https://i.ibb.co/MkYJpdpf/Soothing-BEATS-Tomoya-Mashiro-M-Mini-Bloomed.webp" },
+            { id: "c-11-3", unit: "Crazy:B", member: "시이나 니키", rarity: 3, scheduleId: "11", imgBefore: "https://i.ibb.co/Hp1T2yPH/Drowsy-BEATS-Niki-Shiina-M-Mini.webp", imgAfter: "https://i.ibb.co/JF5mD2K7/Drowsy-BEATS-Niki-Shiina-M-Mini-Bloomed.webp" },
+            { id: "c-11-4", unit: "Switch", member: "아오바 츠무기", rarity: 3, scheduleId: "11", imgBefore: "https://i.ibb.co/mVGpVTcH/Resonating-BEATS-Tsumugi-Aoba-M-Mini.webp", imgAfter: "https://i.ibb.co/p62YD8Hq/Resonating-BEATS-Tsumugi-Aoba-M-Mini-Bloomed.webp" },
+
+            // [소용돌이★뛰어드는 월풀] (scheduleId: "10")
+            { id: "c-10-1", unit: "2Wink", member: "아오이 히나타", rarity: 5, scheduleId: "10", imgBefore: "https://i.ibb.co/sdSwDpGL/Splash-You-Can-t-Miss-Hinata-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/2YjZdMgv/Splash-You-Can-t-Miss-Hinata-Aoi-M-Mini-Bloomed.webp" },
+            { id: "c-10-2", unit: "2Wink", member: "아오이 유우타", rarity: 4, scheduleId: "10", imgBefore: "https://i.ibb.co/zWL0qj3H/The-Strongest-Splash-Yuta-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/mCDhxVgY/The-Strongest-Splash-Yuta-Aoi-M-Mini-Bloomed.webp" },
+            { id: "c-10-3", unit: "UNDEAD", member: "오오가미 코가", rarity: 3, scheduleId: "10", imgBefore: "https://i.ibb.co/KpDvpZCH/Responding-Splash-Koga-Ogami-M-Mini.webp", imgAfter: "https://i.ibb.co/whYGbRH1/Responding-Splash-Koga-Ogami-M-Mini-Bloomed.webp" },
+            { id: "c-10-4", unit: "홍월", member: "키류 쿠로", rarity: 3, scheduleId: "10", imgBefore: "https://i.ibb.co/ns5gdmbP/Crashing-Splash-Kuro-Kiryu-M-Mini.webp", imgAfter: "https://i.ibb.co/xqN84wYq/Crashing-Splash-Kuro-Kiryu-M-Mini-Bloomed.webp" },
+
+            // [피처 스카우트 케이토 편 3] (scheduleId: "15")
+            { id: "c-15-1", unit: "홍월", member: "하스미 케이토", rarity: 5, scheduleId: "15", imgBefore: "https://i.ibb.co/WWj7nL9j/The-Me-I-Have-Yet-to-Discover-Keito-Hasumi-M-Mini.webp", imgAfter: "https://i.ibb.co/RtLPYLd/The-Me-I-Have-Yet-to-Discover-Keito-Hasumi-M-Mini-Bloomed.webp" },
+            { id: "c-15-2", unit: "MaM", member: "미케지마 마다라", rarity: 4, scheduleId: "15", imgBefore: "https://i.ibb.co/Xc3nR4C/Unfailing-Expectations-Madara-Mikejima-M-Mini.webp", imgAfter: "https://i.ibb.co/MDmM7TxR/Unfailing-Expectations-Madara-Mikejima-M-Mini-Bloomed.webp" },
+            { id: "c-15-3", unit: "ALKALOID", member: "아마기 히이로", rarity: 3, scheduleId: "15", imgBefore: "https://i.ibb.co/rfT5r0zv/Summer-s-Splash-Hiiro-Amagi-M-Mini.webp", imgAfter: "https://i.ibb.co/pBnmQGQk/Summer-s-Splash-Hiiro-Amagi-M-Mini-Bloomed.webp" },
+
+            // [스카우트! 녹아내리는 친애와 기교의 발키리] (scheduleId: "14")
+            { id: "c-14-1", unit: "MELLOW DEAR US", member: "쿠온 마슈", rarity: 5, scheduleId: "14", imgBefore: "https://i.ibb.co/5gRrPVFk/Clown-s-Dear-Affection-Mashu-Kuon-M-Mini.webp", imgAfter: "https://i.ibb.co/5gs0MsZC/Clown-s-Dear-Affection-Mashu-Kuon-M-Mini-Bloomed.webp" },
+            { id: "c-14-2", unit: "Valkyrie", member: "이츠키 슈", rarity: 4, scheduleId: "14", imgBefore: "https://i.ibb.co/tTBtyb9n/Valkyrie-s-Ideal-Shu-Itsuki-M-Mini.webp", imgAfter: "https://i.ibb.co/TMLw81QT/Valkyrie-s-Ideal-Shu-Itsuki-M-Mini-Bloomed.webp" },
+            { id: "c-14-3", unit: "MELLOW DEAR US", member: "츠즈라 치토세", rarity: 3, scheduleId: "14", imgBefore: "https://i.ibb.co/wN5ZKN9b/Testament-of-Dear-Affection-Chitose-Tsuzura-M-Mini.webp", imgAfter: "https://i.ibb.co/78dLCqY/Testament-of-Dear-Affection-Chitose-Tsuzura-M-Mini-Bloomed.webp" },
+
+            // [월드 투어 편 / AREA04 멜디 VS 발키리] (scheduleId: "13")
+            { id: "c-13-1", unit: "Valkyrie", member: "카게히라 미카", rarity: 5, scheduleId: "13", imgBefore: "https://i.ibb.co/7tmrDDxr/Valkyrie-s-Heartbeat-Mika-Kagehira-M-Mini.webp", imgAfter: "https://i.ibb.co/Jw3dV5r4/Valkyrie-s-Heartbeat-Mika-Kagehira-M-Mini-Bloomed.webp" },
+            { id: "c-13-2", unit: "MELLOW DEAR US", member: "코지카 쥬이스", rarity: 4, scheduleId: "13", imgBefore: "https://i.ibb.co/hRR2JtDK/Resonance-of-Dear-Affection-Juis-Kojika-M-Mini.webp", imgAfter: "https://i.ibb.co/4nG5Ldf3/Resonance-of-Dear-Affection-Juis-Kojika-M-Mini-Bloomed.webp" },
+            { id: "c-13-3", unit: "MELLOW DEAR US", member: "마도카 노조미", rarity: 3, scheduleId: "13", imgBefore: "https://i.ibb.co/BV6c6XLM/Vow-of-Dear-Affection-Nozomi-Madoka-M-Mini.webp", imgAfter: "https://i.ibb.co/1JsmvJ7w/Vow-of-Dear-Affection-Nozomi-Madoka-M-Mini-Bloomed.webp" },
+
+            // [피처 스카우트 리츠 편 3] (scheduleId: "18")
+            { id: "c-18-1", unit: "Knights", member: "사쿠마 리츠", rarity: 5, scheduleId: "18", imgBefore: "https://i.ibb.co/kgvb3SjJ/At-a-Pace-Befitting-of-Me-Ritsu-Sakuma-M-Mini.webp", imgAfter: "https://i.ibb.co/Zz27W4x3/At-a-Pace-Befitting-of-Me-Ritsu-Sakuma-M-Mini-Bloomed.webp" },
+            { id: "c-18-2", unit: "fine", member: "후시미 유즈루", rarity: 4, scheduleId: "18", imgBefore: "https://i.ibb.co/gbZmpWV5/Comfortable-Space-Yuzuru-Fushimi-B-Mini.webp", imgAfter: "https://i.ibb.co/B5QyP6bL/Comfortable-Space-Yuzuru-Fushimi-B-Mini-Bloomed.webp" },
+            { id: "c-18-3", unit: "Special for Princess!", member: "에스", rarity: 3, scheduleId: "18", imgBefore: "https://i.ibb.co/9HC5mMnh/Trembling-Spirit-of-Adventure-Esu-M-Mini.webp", imgAfter: "https://i.ibb.co/dsnwSqWV/Trembling-Spirit-of-Adventure-Esu-M-Mini-Bloomed.webp" },
+
+            // [스카우트! Ambassador / 페트라르카] (scheduleId: "17")
+            { id: "c-17-1", unit: "홍월", member: "타키 이부키", rarity: 5, scheduleId: "17", imgBefore: "https://i.ibb.co/7JsJyNK5/Trail-Spirit-Ibuki-Taki-M-Mini.webp", imgAfter: "https://i.ibb.co/V05LPNWX/Trail-Spirit-Ibuki-Taki-M-Mini-Bloomed.webp" },
+            { id: "c-17-2", unit: "Trickstar", member: "아케호시 스바루", rarity: 4, scheduleId: "17", imgBefore: "https://i.ibb.co/5XZkpcKx/Trail-Frontier-Subaru-Akehoshi-M-Mini.webp", imgAfter: "https://i.ibb.co/r2vkWqBP/Trail-Frontier-Subaru-Akehoshi-M-Mini-Bloomed.webp" },
+            { id: "c-17-3", unit: "Crazy:B", member: "오우카와 코하쿠", rarity: 3, scheduleId: "17", imgBefore: "https://i.ibb.co/XxbcWF5D/Trail-Wild-Kohaku-Oukawa-M-Mini.webp", imgAfter: "https://i.ibb.co/FbhpsDjW/Trail-Wild-Kohaku-Oukawa-M-Mini-Bloomed.webp" },
+            { id: "c-17-4", unit: "Special for Princess!", member: "에스", rarity: 3, scheduleId: "17", imgBefore: "https://i.ibb.co/p6rKWd5f/Trail-Quest-Esu-M-Mini.webp", imgAfter: "https://i.ibb.co/hxP7DbYP/Trail-Quest-Esu-M-Mini-Bloomed.webp" },
+
+            // [Coolside▼꾸밈없는 섬광 네이키드] (scheduleId: "16")
             { id: "c-16-1", unit: "유성대", member: "센고쿠 시노부", rarity: 5, scheduleId: "16", imgBefore: "https://i.ibb.co/0jB5bhMQ/Cleaving-Flash-of-Light-Shinobu-Sengoku-M-Mini.webp", imgAfter: "https://i.ibb.co/Q7X5D2XS/Cleaving-Flash-of-Light-Shinobu-Sengoku-M-Mini-Bloomed.webp" },
             { id: "c-16-2", unit: "유성대", member: "모리사와 치아키", rarity: 4, scheduleId: "16", imgBefore: "https://i.ibb.co/GQnRcwSQ/Leading-Flash-of-Light-Chiaki-Morisawa-M-Mini.webp", imgAfter: "https://i.ibb.co/LzMkG3r4/Leading-Flash-of-Light-Chiaki-Morisawa-M-Mini-Bloomed.webp" },
             { id: "c-16-3", unit: "유성대", member: "신카이 카나타", rarity: 4, scheduleId: "16", imgBefore: "https://i.ibb.co/5X5yqLMS/Unleashed-Flash-of-Light-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/5XJw1Wdn/Unleashed-Flash-of-Light-Kanata-Shinkai-M-Mini-Bloomed.webp" },
             { id: "c-16-4", unit: "유성대", member: "타카미네 미도리", rarity: 3, scheduleId: "16", imgBefore: "https://i.ibb.co/xtxf7Yq0/Painting-Flash-of-Light-Midori-Takamine-M-Mini.webp", imgAfter: "https://i.ibb.co/6c4yrp3Z/Painting-Flash-of-Light-Midori-Takamine-M-Mini-Bloomed.webp" },
             { id: "c-16-5", unit: "유성대", member: "나구모 테토라", rarity: 3, scheduleId: "16", imgBefore: "https://i.ibb.co/QFSYzxfZ/Piercing-Flash-of-Light-Tetora-Nagumo-M-Mini.webp", imgAfter: "https://i.ibb.co/0yG9z6hm/Piercing-Flash-of-Light-Tetora-Nagumo-M-Mini-Bloomed.webp" },
-            { id: "c-29-2", unit: "유성대", member: "신카이 카나타", rarity: 4, scheduleId: "29", imgBefore: "https://i.ibb.co/1fWTrSY6/The-Blessing-of-Food-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/j9w5QPt9/The-Blessing-of-Food-Kanata-Shinkai-M-Mini-Bloomed.webp" },
-            { id: "c-31-1", unit: "유성대", member: "타카미네 미도리", rarity: 5, scheduleId: "31", imgBefore: "https://i.ibb.co/kTFxQQD/Shooting-Star-s-Motivation-Midori-Takamine-M-Mini.webp", imgAfter: "https://i.ibb.co/R4bbHsZQ/Shooting-Star-s-Motivation-Midori-Takamine-M-Mini-Bloomed.webp" },
-            { id: "c-31-3", unit: "유성대", member: "신카이 카나타", rarity: 3, scheduleId: "31", imgBefore: "https://i.ibb.co/3mQ6Q062/Shooting-Star-s-Miracle-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/kg6Xy9yQ/Shooting-Star-s-Miracle-Kanata-Shinkai-M-Mini-Bloomed.webp" },
-            { id: "c-31-4", unit: "유성대", member: "모리사와 치아키", rarity: 3, scheduleId: "31", imgBefore: "https://i.ibb.co/QvT9s0FL/Shooting-Star-s-Virtue-Chiaki-Morisawa-M-Mini.webp", imgAfter: "https://i.ibb.co/zTXHg03c/Shooting-Star-s-Virtue-Chiaki-Morisawa-M-Mini-Bloomed.webp" },
-            { id: "c-32-2", unit: "유성대", member: "나구모 테토라", rarity: 4, scheduleId: "32", imgBefore: "https://i.ibb.co/1Y7t7byT/Shooting-Star-s-Endeavor-Tetora-Nagumo-M-Mini.webp", imgAfter: "https://i.ibb.co/VcV7RCzX/Shooting-Star-s-Endeavor-Tetora-Nagumo-M-Mini-Bloomed.webp" },
-            { id: "c-32-3", unit: "유성대", member: "센고쿠 시노부", rarity: 3, scheduleId: "32", imgBefore: "https://i.ibb.co/sJmDN8M6/Shooting-Star-s-High-Hopes-Shinobu-Sengoku-M-Mini.webp", imgAfter: "https://i.ibb.co/yFVsPHL3/Shooting-Star-s-High-Hopes-Shinobu-Sengoku-M-Mini-Bloomed.webp" },
 
-            // Valkyrie
-            { id: "c-9-1", unit: "Valkyrie", member: "이츠키 슈", rarity: 5, scheduleId: "9", imgBefore: "https://i.ibb.co/tMMxF8qD/Noir-Couture-Shu-Itsuki-M-Mini.webp", imgAfter: "https://i.ibb.co/SXqTTsnc/Noir-Couture-Shu-Itsuki-M-Mini-Bloomed.webp" },
-            { id: "c-13-1", unit: "Valkyrie", member: "카게히라 미카", rarity: 5, scheduleId: "13", imgBefore: "https://i.ibb.co/7tmrDDxr/Valkyrie-s-Heartbeat-Mika-Kagehira-M-Mini.webp", imgAfter: "https://i.ibb.co/Jw3dV5r4/Valkyrie-s-Heartbeat-Mika-Kagehira-M-Mini-Bloomed.webp" },
-            { id: "c-14-2", unit: "Valkyrie", member: "이츠키 슈", rarity: 4, scheduleId: "14", imgBefore: "https://i.ibb.co/tTBtyb9n/Valkyrie-s-Ideal-Shu-Itsuki-M-Mini.webp", imgAfter: "https://i.ibb.co/TMLw81QT/Valkyrie-s-Ideal-Shu-Itsuki-M-Mini-Bloomed.webp" },
+            // [피처 스카우트 마다라 편 3] (scheduleId: "21")
+            { id: "c-21-1", unit: "MaM", member: "미케지마 마다라", rarity: 5, scheduleId: "21", imgBefore: "https://i.ibb.co/SwgL8YyC/Party-Vibe-Madara-Mikejima-M-Mini.webp", imgAfter: "https://i.ibb.co/r2njGkzJ/Party-Vibe-Madara-Mikejima-M-Mini-Bloomed.webp" },
+            { id: "c-21-2", unit: "UNDEAD", member: "하카제 카오루", rarity: 4, scheduleId: "21", imgBefore: "https://i.ibb.co/cShrgfcF/A-Secret-Situation-Kaoru-Hakaze-M-Mini.webp", imgAfter: "https://i.ibb.co/5WnF5kbL/A-Secret-Situation-Kaoru-Hakaze-M-Mini-Bloomed.webp" },
+            { id: "c-21-3", unit: "Eden", member: "토모에 히요리", rarity: 3, scheduleId: "21", imgBefore: "https://i.ibb.co/hFZ1SKcQ/What-I-Truly-Want-Hiyori-Tomoe-M-Mini.webp", imgAfter: "https://i.ibb.co/jPvZ0rP1/What-I-Truly-Want-Hiyori-Tomoe-M-Mini-Bloomed.webp" },
 
-            // 2Wink
-            { id: "c-10-1", unit: "2Wink", member: "아오이 히나타", rarity: 5, scheduleId: "10", imgBefore: "https://i.ibb.co/sdSwDpGL/Splash-You-Can-t-Miss-Hinata-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/2YjZdMgv/Splash-You-Can-t-Miss-Hinata-Aoi-M-Mini-Bloomed.webp" },
-            { id: "c-10-2", unit: "2Wink", member: "아오이 유우타", rarity: 4, scheduleId: "10", imgBefore: "https://i.ibb.co/zWL0qj3H/The-Strongest-Splash-Yuta-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/mCDhxVgY/The-Strongest-Splash-Yuta-Aoi-M-Mini-Bloomed.webp" },
-            { id: "c-29-3", unit: "2Wink", member: "아오이 유우타", rarity: 3, scheduleId: "29", imgBefore: "https://i.ibb.co/xtT1tBtr/The-Imaginativeness-of-Food-Yuta-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/1JXPx00P/The-Imaginativeness-of-Food-Yuta-Aoi-M-Mini-Bloomed.webp" },
-            { id: "c-31-2", unit: "2Wink", member: "아오이 히나타", rarity: 4, scheduleId: "31", imgBefore: "https://i.ibb.co/Fk9vLnk9/Fearless-Twin-Star-Hinata-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/fzMgSS8s/Fearless-Twin-Star-Hinata-Aoi-M-Mini-Bloomed.webp" },
-            { id: "c-32-1", unit: "2Wink", member: "아오이 유우타", rarity: 5, scheduleId: "32", imgBefore: "https://i.ibb.co/CkjcD3D/Strong-Willed-Twin-Star-Yuta-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/DfrnsyzB/Strong-Willed-Twin-Star-Yuta-Aoi-M-Mini-Bloomed.webp" },
+            // [스카우트! 트럼프 병정과 행복의 마법사] (scheduleId: "20")
+            { id: "c-20-1", unit: "ALKALOID", member: "시라토리 아이라", rarity: 5, scheduleId: "20", imgBefore: "https://i.ibb.co/SX1h7nDq/Soldier-s-Adversity-Aira-Shiratori-M-Mini.webp", imgAfter: "https://i.ibb.co/SwZC2L53/Soldier-s-Adversity-Aira-Shiratori-M-Mini-Bloomed.webp" },
+            { id: "c-20-2", unit: "Switch", member: "사카사키 나츠메", rarity: 4, scheduleId: "20", imgBefore: "https://i.ibb.co/p68fmX8y/Magician-s-Morale-Natsume-Sakasaki-M-Mini.webp", imgAfter: "https://i.ibb.co/R4jpvNwp/Magician-s-Morale-Natsume-Sakasaki-M-Mini-Bloomed.webp" },
+            { id: "c-20-3", unit: "ALKALOID", member: "카제하야 타츠미", rarity: 3, scheduleId: "20", imgBefore: "https://i.ibb.co/Hpp1sn8L/Soldier-s-Craving-Tatsumi-Kazehaya-M-Mini.webp", imgAfter: "https://i.ibb.co/gLzFbKVv/Soldier-s-Craving-Tatsumi-Kazehaya-M-Mini-Bloomed.webp" },
 
-            // ALKALOID
-            { id: "c-9-2", unit: "ALKALOID", member: "아야세 마요이", rarity: 4, scheduleId: "9", imgBefore: "https://i.ibb.co/VppYLmNQ/Your-Figure-Through-the-Screen-Mayoi-Ayase-M-Mini.webp", imgAfter: "https://i.ibb.co/fYLMYZXz/Your-Figure-Through-the-Screen-Mayoi-Ayase-M-Mini-Bloomed.webp" },
-            { id: "c-12-1", unit: "ALKALOID", member: "시라토리 아이라", rarity: 5, scheduleId: "12", imgBefore: "https://i.ibb.co/qFCm6rxj/Route-to-My-Ideal-Aira-Shiratori-M-Mini.webp", imgAfter: "https://i.ibb.co/w5wLJJv/Route-to-My-Ideal-Aira-Shiratori-M-Mini-Bloomed.webp" },
-            { id: "c-15-3", unit: "ALKALOID", member: "아마기 히이로", rarity: 3, scheduleId: "15", imgBefore: "https://i.ibb.co/rfT5r0zv/Summer-s-Splash-Hiiro-Amagi-M-Mini.webp", imgAfter: "https://i.ibb.co/pBnmQGQk/Summer-s-Splash-Hiiro-Amagi-M-Mini-Bloomed.webp" },
+            // [월드 투어 편 / AREA05 알칼 VS 스위치] (scheduleId: "19")
+            { id: "c-19-1", unit: "Switch", member: "아오바 츠무기", rarity: 5, scheduleId: "19", imgBefore: "https://i.ibb.co/LzmmDx68/Magician-s-Desire-Tsumugi-Aoba-M-Mini.webp", imgAfter: "https://i.ibb.co/hRYnb4Gc/Magician-s-Desire-Tsumugi-Aoba-M-Mini-Bloomed.webp" },
             { id: "c-19-2", unit: "ALKALOID", member: "아마기 히이로", rarity: 4, scheduleId: "19", imgBefore: "https://i.ibb.co/zVS4crPd/Soldier-s-New-Record-Hiiro-Amagi-M-Mini.webp", imgAfter: "https://i.ibb.co/HDcF1BsW/Soldier-s-New-Record-Hiiro-Amagi-M-Mini-Bloomed.webp" },
             { id: "c-19-3", unit: "ALKALOID", member: "아야세 마요이", rarity: 3, scheduleId: "19", imgBefore: "https://i.ibb.co/TJFY7Gt/Soldier-s-Growth-Mayoi-Ayase-M-Mini.webp", imgAfter: "https://i.ibb.co/1fSPJHGW/Soldier-s-Growth-Mayoi-Ayase-M-Mini-Bloomed.webp" },
-            { id: "c-20-1", unit: "ALKALOID", member: "시라토리 아이라", rarity: 5, scheduleId: "20", imgBefore: "https://i.ibb.co/SX1h7nDq/Soldier-s-Adversity-Aira-Shiratori-M-Mini.webp", imgAfter: "https://i.ibb.co/SwZC2L53/Soldier-s-Adversity-Aira-Shiratori-M-Mini-Bloomed.webp" },
-            { id: "c-20-3", unit: "ALKALOID", member: "카제하야 타츠미", rarity: 3, scheduleId: "20", imgBefore: "https://i.ibb.co/Hpp1sn8L/Soldier-s-Craving-Tatsumi-Kazehaya-M-Mini.webp", imgAfter: "https://i.ibb.co/gLzFbKVv/Soldier-s-Craving-Tatsumi-Kazehaya-M-Mini-Bloomed.webp" },
-            { id: "c-23-2", unit: "ALKALOID", member: "아야세 마요이", rarity: 4, scheduleId: "23", imgBefore: "https://i.ibb.co/ynw3PyHS/Maid-s-Method-Mayoi-Ayase-M-Mini.webp", imgAfter: "https://i.ibb.co/ycnb44wT/Maid-s-Method-Mayoi-Ayase-M-Mini-Bloomed.webp" },
+            { id: "c-19-4", unit: "Switch", member: "하루카와 소라", rarity: 3, scheduleId: "19", imgBefore: "https://i.ibb.co/23bpQTP0/Magician-s-Composure-Sora-Harukawa-M-Mini.webp", imgAfter: "https://i.ibb.co/qYf1qnM0/Magician-s-Composure-Sora-Harukawa-M-Mini-Bloomed.webp" },
 
-            // Crazy:B
-            { id: "c-11-3", unit: "Crazy:B", member: "시이나 니키", rarity: 3, scheduleId: "11", imgBefore: "https://i.ibb.co/Hp1T2yPH/Drowsy-BEATS-Niki-Shiina-M-Mini.webp", imgAfter: "https://i.ibb.co/JF5mD2K7/Drowsy-BEATS-Niki-Shiina-M-Mini-Bloomed.webp" },
-            { id: "c-17-3", unit: "Crazy:B", member: "오우카와 코하쿠", rarity: 3, scheduleId: "17", imgBefore: "https://i.ibb.co/XxbcWF5D/Trail-Wild-Kohaku-Oukawa-M-Mini.webp", imgAfter: "https://i.ibb.co/FbhpsDjW/Trail-Wild-Kohaku-Oukawa-M-Mini-Bloomed.webp" },
+            // [피처 스카우트 스바루 편 3] (scheduleId: "24")
+            { id: "c-24-1", unit: "Trickstar", member: "아케호시 스바루", rarity: 5, scheduleId: "24", imgBefore: "https://i.ibb.co/NgfWcXBn/Ever-Growing-Dazzle-Subaru-Akehoshi-M-Mini.webp", imgAfter: "https://i.ibb.co/gb57HWTj/Ever-Growing-Dazzle-Subaru-Akehoshi-M-Mini-Bloomed.webp" },
+            { id: "c-24-2", unit: "Switch", member: "하루카와 소라", rarity: 4, scheduleId: "24", imgBefore: "https://i.ibb.co/JjyRdJ3N/Making-Warmth-Sora-Harukawa-M-Mini.webp", imgAfter: "https://i.ibb.co/27420RfK/Making-Warmth-Sora-Harukawa-M-Mini-Bloomed.webp" },
+            { id: "c-24-3", unit: "fine", member: "텐쇼인 에이치", rarity: 3, scheduleId: "24", imgBefore: "https://i.ibb.co/Q7ztNVxt/Sense-of-Fulfillment-Eichi-Tenshouin-M-Mini.webp", imgAfter: "https://i.ibb.co/5hnnCq4b/Sense-of-Fulfillment-Eichi-Tenshouin-M-Mini-Bloomed.webp" },
+
+            // [스카우트! MEME:ID] (scheduleId: "23")
             { id: "c-23-1", unit: "Crazy:B", member: "오우카와 코하쿠", rarity: 5, scheduleId: "23", imgBefore: "https://i.ibb.co/6c4DKqSW/Maid-s-Hospitality-Kohaku-Oukawa-M-Mini.webp", imgAfter: "https://i.ibb.co/DPTzTZJS/Maid-s-Hospitality-Kohaku-Oukawa-M-Mini-Bloomed.webp" },
+            { id: "c-23-2", unit: "ALKALOID", member: "아야세 마요이", rarity: 4, scheduleId: "23", imgBefore: "https://i.ibb.co/ynw3PyHS/Maid-s-Method-Mayoi-Ayase-M-Mini.webp", imgAfter: "https://i.ibb.co/ycnb44wT/Maid-s-Method-Mayoi-Ayase-M-Mini-Bloomed.webp" },
+            { id: "c-23-3", unit: "Ra*bits", member: "시노 하지메", rarity: 3, scheduleId: "23", imgBefore: "https://i.ibb.co/vC9wXy0t/Maid-s-Knowledge-Hajime-Shino-M-Mini.webp", imgAfter: "https://i.ibb.co/TMDwjjdb/Maid-s-Knowledge-Hajime-Shino-M-Mini-Bloomed.webp" },
+            { id: "c-23-4", unit: "MELLOW DEAR US", member: "츠즈라 치토세", rarity: 3, scheduleId: "23", imgBefore: "https://i.ibb.co/7Nrz5PKD/Maid-s-Principles-Chitose-Tsuzura-M-Mini.webp", imgAfter: "https://i.ibb.co/FLkDmCWH/Maid-s-Principles-Chitose-Tsuzura-M-Mini-Bloomed.webp" },
+
+            // [잔혼◆필적, 추적, 럼블링] (scheduleId: "22")
+            { id: "c-22-1", unit: "UNDEAD", member: "오오가미 코가", rarity: 5, scheduleId: "22", imgBefore: "https://i.ibb.co/tpPKTM7H/Chasing-Soul-Koga-Ogami-M-Mini.webp", imgAfter: "https://i.ibb.co/4w32Xdr5/Chasing-Soul-Koga-Ogami-M-Mini-Bloomed.webp" },
+            { id: "c-22-2", unit: "UNDEAD", member: "오토가리 아도니스", rarity: 4, scheduleId: "22", imgBefore: "https://i.ibb.co/5X4JZNTd/Chasing-Friend-Adonis-Otogari-M-Mini.webp", imgAfter: "https://i.ibb.co/TDNLF3rD/Chasing-Friend-Adonis-Otogari-M-Mini-Bloomed.webp" },
+            { id: "c-22-3", unit: "UNDEAD", member: "하카제 카오루", rarity: 3, scheduleId: "22", imgBefore: "https://i.ibb.co/fd36CwZV/Chasing-Footsteps-Kaoru-Hakaze-M-Mini.webp", imgAfter: "https://i.ibb.co/cKQMdJzK/Chasing-Footsteps-Kaoru-Hakaze-M-Mini-Bloomed.webp" },
+            { id: "c-22-4", unit: "UNDEAD", member: "사쿠마 레이", rarity: 3, scheduleId: "22", imgBefore: "https://i.ibb.co/JRPk2J5X/Chasing-Memories-Rei-Sakuma-M-Mini.webp", imgAfter: "https://i.ibb.co/GQXyxdJ5/Chasing-Memories-Rei-Sakuma-M-Mini-Bloomed.webp" },
+
+            // [피처 스카우트 히메루 편 3] (scheduleId: "27")
             { id: "c-27-1", unit: "Crazy:B", member: "HiMERU", rarity: 5, scheduleId: "27", imgBefore: "https://i.ibb.co/hR5P0cvJ/Passion-Poured-In-Hi-MERU-M-Mini.webp", imgAfter: "https://i.ibb.co/8LYWfwQm/Passion-Poured-In-Hi-MERU-M-Mini-Bloomed.webp" },
+            { id: "c-27-2", unit: "Ra*bits", member: "텐마 미츠루", rarity: 4, scheduleId: "27", imgBefore: "https://i.ibb.co/zV0Ck5xy/Stage-Persona-Mitsuru-Tenma-M-Mini.webp", imgAfter: "https://i.ibb.co/FSjWLcw/Stage-Persona-Mitsuru-Tenma-M-Mini-Bloomed.webp" },
+            { id: "c-27-3", unit: "홍월", member: "칸자키 소마", rarity: 3, scheduleId: "27", imgBefore: "https://i.ibb.co/DfmSdMX4/Diving-Into-the-Rizumu-Souma-Kanzaki-M-Mini.webp", imgAfter: "https://i.ibb.co/Ps50tdpR/Diving-Into-the-Rizumu-Souma-Kanzaki-M-Mini-Bloomed.webp" },
+
+            // [스카우트! 어머니 같은 힘과 천상의 연주자] (scheduleId: "26")
+            { id: "c-26-1", unit: "fine", member: "텐쇼인 에이치", rarity: 5, scheduleId: "26", imgBefore: "https://i.ibb.co/n2KWZPb/Destined-Virtuoso-Eichi-Tenshouin-M-Mini.webp", imgAfter: "https://i.ibb.co/zh1j1B4X/Destined-Virtuoso-Eichi-Tenshouin-M-Mini-Bloomed.webp" },
+            { id: "c-26-2", unit: "MaM", member: "미케지마 마다라", rarity: 4, scheduleId: "26", imgBefore: "https://i.ibb.co/zhbqYxyX/Hero-s-Power-Madara-Mikejima-M-Mini.webp", imgAfter: "https://i.ibb.co/jk8f39MQ/Hero-s-Power-Madara-Mikejima-M-Mini-Bloomed.webp" },
+            { id: "c-26-3", unit: "fine", member: "히메미야 토리", rarity: 3, scheduleId: "26", imgBefore: "https://i.ibb.co/67Lk92Vr/Virtuoso-Taking-Flight-Tori-Himemiya-M-Mini.webp", imgAfter: "https://i.ibb.co/8nYGG6NH/Virtuoso-Taking-Flight-Tori-Himemiya-M-Mini-Bloomed.webp" },
+
+            // [월드 투어 편 / AREA06 마무 VS 피네] (scheduleId: "25")
+            { id: "c-25-1", unit: "MaM", member: "미케지마 마다라", rarity: 5, scheduleId: "25", imgBefore: "https://i.ibb.co/Cp94L8b3/Mama-s-Conviction-Madara-Mikejima-M-Mini.webp", imgAfter: "https://i.ibb.co/B58SYfS9/Mama-s-Conviction-Madara-Mikejima-M-Mini-Bloomed.webp" },
+            { id: "c-25-2", unit: "fine", member: "후시미 유즈루", rarity: 4, scheduleId: "25", imgBefore: "https://i.ibb.co/zWvwX38w/Changing-Virtuoso-Yuzuru-Fushimi-M-Mini.webp", imgAfter: "https://i.ibb.co/B5zWSwCm/Changing-Virtuoso-Yuzuru-Fushimi-M-Mini-Bloomed.webp" },
+            { id: "c-25-3", unit: "fine", member: "히비키 와타루", rarity: 3, scheduleId: "25", imgBefore: "https://i.ibb.co/chhrVgYr/Desired-Virtuoso-Wataru-Hibiki-M-Mini.webp", imgAfter: "https://i.ibb.co/5PrGCsj/Desired-Virtuoso-Wataru-Hibiki-M-Mini-Bloomed.webp" },
+
+            // [피처 스카우트 츠카사 편 3] (scheduleId: "30")
+            { id: "c-30-1", unit: "Knights", member: "스오우 츠카사", rarity: 5, scheduleId: "30", imgBefore: "https://i.ibb.co/1JbQx74X/Weaponizing-My-Confidence-Tsukasa-Suou-M-Mini.webp", imgAfter: "https://i.ibb.co/bM1r5XP6/Weaponizing-My-Confidence-Tsukasa-Suou-M-Mini-Bloomed.webp" },
             { id: "c-30-2", unit: "Crazy:B", member: "시이나 니키", rarity: 4, scheduleId: "30", imgBefore: "https://i.ibb.co/Pz9NxfrR/A-Delicious-Promise-Niki-Shiina-M-Mini.webp", imgAfter: "https://i.ibb.co/WN57FvsQ/A-Delicious-Promise-Niki-Shiina-M-Mini-Bloomed.webp" },
             { id: "c-30-3", unit: "Crazy:B", member: "아마기 린네", rarity: 3, scheduleId: "30", imgBefore: "https://i.ibb.co/KjHCPxtm/Ups-and-Downs-Rinne-Amagi-M-Mini.webp", imgAfter: "https://i.ibb.co/wNX3C0ts/Ups-and-Downs-Rinne-Amagi-M-Mini-Bloomed.webp" },
 
-            // 홍월
-            { id: "c-35-2", unit: "홍월", member: "키류 쿠로", rarity: 4, scheduleId: "35", imgBefore: "https://i.ibb.co/7JgBkT2f/Endless-Supply-of-Topics-Kuro-Kiryu-M-Mini.webp", imgAfter: "https://i.ibb.co/7h0RxbL/Endless-Supply-of-Topics-Kuro-Kiryu-M-Mini-Bloomed.webp" },
-            { id: "c-5-2", unit: "홍월", member: "키류 쿠로", rarity: 4, scheduleId: "5", imgBefore: "https://i.ibb.co/0jNDWTGP/Summer-of-a-Passionate-Vow-Kuro-Kiryu-M-Mini.webp", imgAfter: "https://i.ibb.co/Y4hDgCtM/Summer-of-a-Passionate-Vow-Kuro-Kiryu-M-Mini-Bloomed.webp" },
-            { id: "c-10-4", unit: "홍월", member: "키류 쿠로", rarity: 3, scheduleId: "10", imgBefore: "https://i.ibb.co/ns5gdmbP/Crashing-Splash-Kuro-Kiryu-M-Mini.webp", imgAfter: "https://i.ibb.co/xqN84wYq/Crashing-Splash-Kuro-Kiryu-M-Mini-Bloomed.webp" },
-            { id: "c-15-1", unit: "홍월", member: "하스미 케이토", rarity: 5, scheduleId: "15", imgBefore: "https://i.ibb.co/WWj7nL9j/The-Me-I-Have-Yet-to-Discover-Keito-Hasumi-M-Mini.webp", imgAfter: "https://i.ibb.co/RtLPYLd/The-Me-I-Have-Yet-to-Discover-Keito-Hasumi-M-Mini-Bloomed.webp" },
-            { id: "c-17-1", unit: "홍월", member: "타키 이부키", rarity: 5, scheduleId: "17", imgBefore: "https://i.ibb.co/7JsJyNK5/Trail-Spirit-Ibuki-Taki-M-Mini.webp", imgAfter: "https://i.ibb.co/V05LPNWX/Trail-Spirit-Ibuki-Taki-M-Mini-Bloomed.webp" },
-            { id: "c-27-3", unit: "홍월", member: "칸자키 소마", rarity: 3, scheduleId: "27", imgBefore: "https://i.ibb.co/DfmSdMX4/Diving-Into-the-Rizumu-Souma-Kanzaki-M-Mini.webp", imgAfter: "https://i.ibb.co/Ps50tdpR/Diving-Into-the-Rizumu-Souma-Kanzaki-M-Mini-Bloomed.webp" },
-
-            // MELLOW DEAR US
-            { id: "c-5-3", unit: "MELLOW DEAR US", member: "쿠온 마슈", rarity: 3, scheduleId: "5", imgBefore: "https://i.ibb.co/tw6nsdCx/Summer-of-an-Unforgotten-Promise-Mashu-Kuon-M-Mini.webp", imgAfter: "https://i.ibb.co/PGyz2Z1c/Summer-of-an-Unforgotten-Promise-Mashu-Kuon-M-Mini-Bloomed.webp" },
-            { id: "c-13-2", unit: "MELLOW DEAR US", member: "코지카 쥬이스", rarity: 4, scheduleId: "13", imgBefore: "https://i.ibb.co/hRR2JtDK/Resonance-of-Dear-Affection-Juis-Kojika-M-Mini.webp", imgAfter: "https://i.ibb.co/4nG5Ldf3/Resonance-of-Dear-Affection-Juis-Kojika-M-Mini-Bloomed.webp" },
-            { id: "c-13-3", unit: "MELLOW DEAR US", member: "마도카 노조미", rarity: 3, scheduleId: "13", imgBefore: "https://i.ibb.co/BV6c6XLM/Vow-of-Dear-Affection-Nozomi-Madoka-M-Mini.webp", imgAfter: "https://i.ibb.co/1JsmvJ7w/Vow-of-Dear-Affection-Nozomi-Madoka-M-Mini-Bloomed.webp" },
-            { id: "c-14-1", unit: "MELLOW DEAR US", member: "쿠온 마슈", rarity: 5, scheduleId: "14", imgBefore: "https://i.ibb.co/5gRrPVFk/Clown-s-Dear-Affection-Mashu-Kuon-M-Mini.webp", imgAfter: "https://i.ibb.co/5gs0MsZC/Clown-s-Dear-Affection-Mashu-Kuon-M-Mini-Bloomed.webp" },
-            { id: "c-14-3", unit: "MELLOW DEAR US", member: "츠즈라 치토세", rarity: 3, scheduleId: "14", imgBefore: "https://i.ibb.co/wN5ZKN9b/Testament-of-Dear-Affection-Chitose-Tsuzura-M-Mini.webp", imgAfter: "https://i.ibb.co/78dLCqY/Testament-of-Dear-Affection-Chitose-Tsuzura-M-Mini-Bloomed.webp" },
-            { id: "c-23-4", unit: "MELLOW DEAR US", member: "츠즈라 치토세", rarity: 3, scheduleId: "23", imgBefore: "https://i.ibb.co/7Nrz5PKD/Maid-s-Principles-Chitose-Tsuzura-M-Mini.webp", imgAfter: "https://i.ibb.co/FLkDmCWH/Maid-s-Principles-Chitose-Tsuzura-M-Mini-Bloomed.webp" },
-            { id: "c-33-2", unit: "MELLOW DEAR US", member: "마도카 노조미", rarity: 4, scheduleId: "33", imgBefore: "https://i.ibb.co/JjWR58mk/A-New-Interaction-Nozomi-Madoka-M-Mini.webp", imgAfter: "https://i.ibb.co/tPqGzVwx/A-New-Interaction-Nozomi-Madoka-M-Mini-Bloomed.webp" },
-
-            // fine
-            { id: "c-18-2", unit: "fine", member: "후시미 유즈루", rarity: 4, scheduleId: "18", imgBefore: "https://i.ibb.co/gbZmpWV5/Comfortable-Space-Yuzuru-Fushimi-B-Mini.webp", imgAfter: "https://i.ibb.co/B5QyP6bL/Comfortable-Space-Yuzuru-Fushimi-B-Mini-Bloomed.webp" },
-            { id: "c-24-3", unit: "fine", member: "텐쇼인 에이치", rarity: 3, scheduleId: "24", imgBefore: "https://i.ibb.co/Q7ztNVxt/Sense-of-Fulfillment-Eichi-Tenshouin-M-Mini.webp", imgAfter: "https://i.ibb.co/5hnnCq4b/Sense-of-Fulfillment-Eichi-Tenshouin-M-Mini-Bloomed.webp" },
-            { id: "c-25-2", unit: "fine", member: "후시미 유즈루", rarity: 4, scheduleId: "25", imgBefore: "https://i.ibb.co/zWvwX38w/Changing-Virtuoso-Yuzuru-Fushimi-M-Mini.webp", imgAfter: "https://i.ibb.co/B5zWSwCm/Changing-Virtuoso-Yuzuru-Fushimi-M-Mini-Bloomed.webp" },
-            { id: "c-25-3", unit: "fine", member: "히비키 와타루", rarity: 3, scheduleId: "25", imgBefore: "https://i.ibb.co/chhrVgYr/Desired-Virtuoso-Wataru-Hibiki-M-Mini.webp", imgAfter: "https://i.ibb.co/5PrGCsj/Desired-Virtuoso-Wataru-Hibiki-M-Mini-Bloomed.webp" },
-            { id: "c-26-1", unit: "fine", member: "텐쇼인 에이치", rarity: 5, scheduleId: "26", imgBefore: "https://i.ibb.co/n2KWZPb/Destined-Virtuoso-Eichi-Tenshouin-M-Mini.webp", imgAfter: "https://i.ibb.co/zh1j1B4X/Destined-Virtuoso-Eichi-Tenshouin-M-Mini-Bloomed.webp" },
-            { id: "c-26-3", unit: "fine", member: "히메미야 토리", rarity: 3, scheduleId: "26", imgBefore: "https://i.ibb.co/67Lk92Vr/Virtuoso-Taking-Flight-Tori-Himemiya-M-Mini.webp", imgAfter: "https://i.ibb.co/8nYGG6NH/Virtuoso-Taking-Flight-Tori-Himemiya-M-Mini-Bloomed.webp" },
-
-            // Trickstar
-            { id: "c-35-3", unit: "Trickstar", member: "히다카 호쿠토", rarity: 3, scheduleId: "35", imgBefore: "https://i.ibb.co/ksp6tBzT/The-Protagonist-Gets-Dragged-In-Hokuto-Hidaka-M-Mini.webp", imgAfter: "https://i.ibb.co/xKVmXLfL/The-Protagonist-Gets-Dragged-In-Hokuto-Hidaka-M-Mini-Bloomed.webp" },
-            { id: "c-17-2", unit: "Trickstar", member: "아케호시 스바루", rarity: 4, scheduleId: "17", imgBefore: "https://i.ibb.co/5XZkpcKx/Trail-Frontier-Subaru-Akehoshi-M-Mini.webp", imgAfter: "https://i.ibb.co/r2vkWqBP/Trail-Frontier-Subaru-Akehoshi-M-Mini-Bloomed.webp" },
-            { id: "c-24-1", unit: "Trickstar", member: "아케호시 스바루", rarity: 5, scheduleId: "24", imgBefore: "https://i.ibb.co/NgfWcXBn/Ever-Growing-Dazzle-Subaru-Akehoshi-M-Mini.webp", imgAfter: "https://i.ibb.co/gb57HWTj/Ever-Growing-Dazzle-Subaru-Akehoshi-M-Mini-Bloomed.webp" },
+            // [스카우트! Ambassador / 식도락] (scheduleId: "29")
             { id: "c-29-1", unit: "Trickstar", member: "이사라 마오", rarity: 5, scheduleId: "29", imgBefore: "https://i.ibb.co/BKzt2sNJ/The-Pursuit-of-Food-Mao-Isara-M-Mini.webp", imgAfter: "https://i.ibb.co/1Gbdw210/The-Pursuit-of-Food-Mao-Isara-M-Mini-Bloomed.webp" },
-            { id: "c-33-3", unit: "Trickstar", member: "유우키 마코토", rarity: 3, scheduleId: "33", imgBefore: "https://i.ibb.co/BVzRmrR9/Even-In-Dreams-Makoto-Yuuki-M-Mini.webp", imgAfter: "https://i.ibb.co/0pCdV6JG/Even-In-Dreams-Makoto-Yuuki-M-Mini-Bloomed.webp" },
+            { id: "c-29-2", unit: "유성대", member: "신카이 카나타", rarity: 4, scheduleId: "29", imgBefore: "https://i.ibb.co/1fWTrSY6/The-Blessing-of-Food-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/j9w5QPt9/The-Blessing-of-Food-Kanata-Shinkai-M-Mini-Bloomed.webp" },
+            { id: "c-29-3", unit: "2Wink", member: "아오이 유우타", rarity: 3, scheduleId: "29", imgBefore: "https://i.ibb.co/xtT1tBtr/The-Imaginativeness-of-Food-Yuta-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/1JXPx00P/The-Imaginativeness-of-Food-Yuta-Aoi-M-Mini-Bloomed.webp" },
+            { id: "c-29-4", unit: "Ra*bits", member: "마시로 토모야", rarity: 3, scheduleId: "29", imgBefore: "https://i.ibb.co/5gCmxF9s/The-Familiarity-of-Food-Tomoya-Mashiro-M-Mini.webp", imgAfter: "https://i.ibb.co/XZCTT72z/The-Familiarity-of-Food-Tomoya-Mashiro-M-Mini-Bloomed.webp" },
 
-            // MaM
-            { id: "c-15-2", unit: "MaM", member: "미케지마 마다라", rarity: 4, scheduleId: "15", imgBefore: "https://i.ibb.co/Xc3nR4C/Unfailing-Expectations-Madara-Mikejima-M-Mini.webp", imgAfter: "https://i.ibb.co/MDmM7TxR/Unfailing-Expectations-Madara-Mikejima-M-Mini-Bloomed.webp" },
-            { id: "c-21-1", unit: "MaM", member: "미케지마 마다라", rarity: 5, scheduleId: "21", imgBefore: "https://i.ibb.co/SwgL8YyC/Party-Vibe-Madara-Mikejima-M-Mini.webp", imgAfter: "https://i.ibb.co/r2njGkzJ/Party-Vibe-Madara-Mikejima-M-Mini-Bloomed.webp" },
-            { id: "c-25-1", unit: "MaM", member: "미케지마 마다라", rarity: 5, scheduleId: "25", imgBefore: "https://i.ibb.co/Cp94L8b3/Mama-s-Conviction-Madara-Mikejima-M-Mini.webp", imgAfter: "https://i.ibb.co/B58SYfS9/Mama-s-Conviction-Madara-Mikejima-M-Mini-Bloomed.webp" },
-            { id: "c-26-2", unit: "MaM", member: "미케지마 마다라", rarity: 4, scheduleId: "26", imgBefore: "https://i.ibb.co/zhbqYxyX/Hero-s-Power-Madara-Mikejima-M-Mini.webp", imgAfter: "https://i.ibb.co/jk8f39MQ/Hero-s-Power-Madara-Mikejima-M-Mini-Bloomed.webp" },
-
-            // Special for Princess!
-            { id: "c-7-2b", unit: "Special for Princess!", member: "칸나", rarity: 4, scheduleId: "7", imgBefore: "https://i.ibb.co/0j9Mb7dZ/Prince-s-Overall-Best-Kanna-M-Mini.webp", imgAfter: "https://i.ibb.co/Q3rzwPHQ/Prince-s-Overall-Best-Kanna-M-Mini-Bloomed.webp" },
-            { id: "c-7-4", unit: "Special for Princess!", member: "에스", rarity: 3, scheduleId: "7", imgBefore: "https://i.ibb.co/LzQhJd7d/Prince-s-Perseverance-Esu-M-Mini.webp", imgAfter: "https://i.ibb.co/Tqkf9C36/Prince-s-Perseverance-Esu-M-Mini-Bloomed.webp" },
-            { id: "c-8-3", unit: "Special for Princess!", member: "유메", rarity: 5, scheduleId: "8", imgBefore: "https://i.ibb.co/chRMYWnQ/Prince-s-Dream-Yume-M-Mini.webp", imgAfter: "https://i.ibb.co/DHbKJCLb/Prince-s-Dream-Yume-M-Mini-Bloomed.webp" },
-            { id: "c-8-4", unit: "Special for Princess!", member: "라이카", rarity: 3, scheduleId: "8", imgBefore: "https://i.ibb.co/609H2GZQ/Prince-s-Efforts-Raika-M-Mini.webp", imgAfter: "https://i.ibb.co/mVGjJ0Zb/Prince-s-Efforts-Raika-M-Mini-Bloomed.webp" },
-            { id: "c-12-2", unit: "Special for Princess!", member: "유메", rarity: 4, scheduleId: "12", imgBefore: "https://i.ibb.co/8g5X6D7T/Enchanting-Interest-Yume-M-Mini.webp", imgAfter: "https://i.ibb.co/5hS2Ky6S/Enchanting-Interest-Yume-M-Mini-Bloomed.webp" },
-            { id: "c-17-4", unit: "Special for Princess!", member: "에스", rarity: 3, scheduleId: "17", imgBefore: "https://i.ibb.co/p6rKWd5f/Trail-Quest-Esu-M-Mini.webp", imgAfter: "https://i.ibb.co/hxP7DbYP/Trail-Quest-Esu-M-Mini-Bloomed.webp" },
-            { id: "c-18-3", unit: "Special for Princess!", member: "에스", rarity: 3, scheduleId: "18", imgBefore: "https://i.ibb.co/9HC5mMnh/Trembling-Spirit-of-Adventure-Esu-M-Mini.webp", imgAfter: "https://i.ibb.co/dsnwSqWV/Trembling-Spirit-of-Adventure-Esu-M-Mini-Bloomed.webp" },
+            // [악몽★어둠과 라임LIE트] (scheduleId: "28")
             { id: "c-28-1", unit: "Special for Princess!", member: "라이카", rarity: 5, scheduleId: "28", imgBefore: "https://i.ibb.co/7th4JPkK/SWEET-LIE-Raika-M-Mini.webp", imgAfter: "https://i.ibb.co/7xfzXwXP/SWEET-LIE-Raika-M-Mini-Bloomed.webp" },
             { id: "c-28-2", unit: "Special for Princess!", member: "유메", rarity: 4, scheduleId: "28", imgBefore: "https://i.ibb.co/dsT4Fqy2/DREAMY-LIE-Yume-M-Mini.webp", imgAfter: "https://i.ibb.co/bMPGXB0t/DREAMY-LIE-Yume-M-Mini-Bloomed.webp" },
             { id: "c-28-3", unit: "Special for Princess!", member: "에스", rarity: 3, scheduleId: "28", imgBefore: "https://i.ibb.co/MDwmmVKh/TRICKY-LIE-Esu-M-Mini.webp", imgAfter: "https://i.ibb.co/8nRWm5CJ/TRICKY-LIE-Esu-M-Mini-Bloomed.webp" },
-            { id: "c-28-4", unit: "Special for Princess!", member: "칸나", rarity: 3, scheduleId: "28", imgBefore: "https://i.ibb.co/SX6z8fFh/HIDDEN-LIE-Kanna-M-Mini.webp", imgAfter: "https://i.ibb.co/1GLhVXwp/HIDDEN-LIE-Kanna-M-Mini-Bloomed.webp" }
+            { id: "c-28-4", unit: "Special for Princess!", member: "칸나", rarity: 3, scheduleId: "28", imgBefore: "https://i.ibb.co/SX6z8fFh/HIDDEN-LIE-Kanna-M-Mini.webp", imgAfter: "https://i.ibb.co/1GLhVXwp/HIDDEN-LIE-Kanna-M-Mini-Bloomed.webp" },
+
+            // [피처 스카우트 나기사 편 3] (scheduleId: "33")
+            { id: "c-33-1", unit: "Eden", member: "란 나기사", rarity: 5, scheduleId: "33", imgBefore: "https://i.ibb.co/TDCJK8rh/The-Passion-of-Pursuit-Nagisa-Ran-M-Mini.webp", imgAfter: "https://i.ibb.co/pB6mT3bb/The-Passion-of-Pursuit-Nagisa-Ran-M-Mini-Bloomed.webp" },
+            { id: "c-33-2", unit: "MELLOW DEAR US", member: "마도카 노조미", rarity: 4, scheduleId: "33", imgBefore: "https://i.ibb.co/JjWR58mk/A-New-Interaction-Nozomi-Madoka-M-Mini.webp", imgAfter: "https://i.ibb.co/tPqGzVwx/A-New-Interaction-Nozomi-Madoka-M-Mini-Bloomed.webp" },
+            { id: "c-33-3", unit: "Trickstar", member: "유우키 마코토", rarity: 3, scheduleId: "33", imgBefore: "https://i.ibb.co/BVzRmrR9/Even-In-Dreams-Makoto-Yuuki-M-Mini.webp", imgAfter: "https://i.ibb.co/0pCdV6JG/Even-In-Dreams-Makoto-Yuuki-M-Mini-Bloomed.webp" },
+
+            // [스카우트! 반짝이는 쌍성과 다섯 유성] (scheduleId: "32")
+            { id: "c-32-1", unit: "2Wink", member: "아오이 유우타", rarity: 5, scheduleId: "32", imgBefore: "https://i.ibb.co/CkjcD3D/Strong-Willed-Twin-Star-Yuta-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/DfrnsyzB/Strong-Willed-Twin-Star-Yuta-Aoi-M-Mini-Bloomed.webp" },
+            { id: "c-32-2", unit: "유성대", member: "나구모 테토라", rarity: 4, scheduleId: "32", imgBefore: "https://i.ibb.co/1Y7t7byT/Shooting-Star-s-Endeavor-Tetora-Nagumo-M-Mini.webp", imgAfter: "https://i.ibb.co/VcV7RCzX/Shooting-Star-s-Endeavor-Tetora-Nagumo-M-Mini-Bloomed.webp" },
+            { id: "c-32-3", unit: "유성대", member: "센고쿠 시노부", rarity: 3, scheduleId: "32", imgBefore: "https://i.ibb.co/sJmDN8M6/Shooting-Star-s-High-Hopes-Shinobu-Sengoku-M-Mini.webp", imgAfter: "https://i.ibb.co/yFVsPHL3/Shooting-Star-s-High-Hopes-Shinobu-Sengoku-M-Mini-Bloomed.webp" },
+
+            // [월드 투어 편 / AREA07 트윙크 VS 유성대] (scheduleId: "31")
+            { id: "c-31-1", unit: "유성대", member: "타카미네 미도리", rarity: 5, scheduleId: "31", imgBefore: "https://i.ibb.co/kTFxQQD/Shooting-Star-s-Motivation-Midori-Takamine-M-Mini.webp", imgAfter: "https://i.ibb.co/R4bbHsZQ/Shooting-Star-s-Motivation-Midori-Takamine-M-Mini-Bloomed.webp" },
+            { id: "c-31-2", unit: "2Wink", member: "아오이 히나타", rarity: 4, scheduleId: "31", imgBefore: "https://i.ibb.co/Fk9vLnk9/Fearless-Twin-Star-Hinata-Aoi-M-Mini.webp", imgAfter: "https://i.ibb.co/fzMgSS8s/Fearless-Twin-Star-Hinata-Aoi-M-Mini-Bloomed.webp" },
+            { id: "c-31-3", unit: "유성대", member: "신카이 카나타", rarity: 3, scheduleId: "31", imgBefore: "https://i.ibb.co/3mQ6Q062/Shooting-Star-s-Miracle-Kanata-Shinkai-M-Mini.webp", imgAfter: "https://i.ibb.co/kg6Xy9yQ/Shooting-Star-s-Miracle-Kanata-Shinkai-M-Mini-Bloomed.webp" },
+            { id: "c-31-4", unit: "유성대", member: "모리사와 치아키", rarity: 3, scheduleId: "31", imgBefore: "https://i.ibb.co/QvT9s0FL/Shooting-Star-s-Virtue-Chiaki-Morisawa-M-Mini.webp", imgAfter: "https://i.ibb.co/zTXHg03c/Shooting-Star-s-Virtue-Chiaki-Morisawa-M-Mini-Bloomed.webp" },
+
+            // [피처 스카우트 아라시 편 3] (scheduleId: "35")
+            { id: "c-35-1", unit: "Knights", member: "나루카미 아라시", rarity: 5, scheduleId: "35", imgBefore: "https://i.ibb.co/LXbnCbY2/Wish-Upon-A-Petal-Arashi-Narukami-M-Mini.webp", imgAfter: "https://i.ibb.co/b5LWcM7V/Wish-Upon-A-Petal-Arashi-Narukami-M-Mini-Bloomed.webp" },
+            { id: "c-35-2", unit: "홍월", member: "키류 쿠로", rarity: 4, scheduleId: "35", imgBefore: "https://i.ibb.co/7JgBkT2f/Endless-Supply-of-Topics-Kuro-Kiryu-M-Mini.webp", imgAfter: "https://i.ibb.co/7h0RxbL/Endless-Supply-of-Topics-Kuro-Kiryu-M-Mini-Bloomed.webp" },
+            { id: "c-35-3", unit: "Trickstar", member: "히다카 호쿠토", rarity: 3, scheduleId: "35", imgBefore: "https://i.ibb.co/ksp6tBzT/The-Protagonist-Gets-Dragged-In-Hokuto-Hidaka-M-Mini.webp", imgAfter: "https://i.ibb.co/xKVmXLfL/The-Protagonist-Gets-Dragged-In-Hokuto-Hidaka-M-Mini-Bloomed.webp" },
+
+            // [스카우트! Ambassador / Spopo] (scheduleId: "36")
+            { id: "c-36-1", unit: "Switch", member: "하루카와 소라", rarity: 5, scheduleId: "36", imgBefore: "https://i.ibb.co/CK54zMBj/Captivating-Sports-Sora-Harukawa-M-Mini.webp", imgAfter: "https://i.ibb.co/s9jzgSk9/Captivating-Sports-Sora-Harukawa-M-Mini-Bloomed.webp" },
+            { id: "c-36-2", unit: "UNDEAD", member: "하카제 카오루", rarity: 4, scheduleId: "36", imgBefore: "https://i.ibb.co/whbdjwxS/Serious-Sports-Kaoru-Hakaze-M-Mini.webp", imgAfter: "https://i.ibb.co/LdvSD38S/Serious-Sports-Kaoru-Hakaze-M-Mini-Bloomed.webp" },
+            { id: "c-36-3", unit: "Eden", member: "사자나미 쥰", rarity: 3, scheduleId: "36", imgBefore: "https://i.ibb.co/QWwqRfW/Heated-Sports-Jun-Sazanami-M-Mini.webp", imgAfter: "https://i.ibb.co/MyzjvTBD/Heated-Sports-Jun-Sazanami-M-Mini-Bloomed.webp" },
+            { id: "c-36-4", unit: "유성대", member: "나구모 테토라", rarity: 3, scheduleId: "36", imgBefore: "https://i.ibb.co/zVp3HgPb/Passionate-Sports-Tetora-Nagumo-M-Mini.webp", imgAfter: "https://i.ibb.co/sdfftQ18/Passionate-Sports-Tetora-Nagumo-M-Mini-Bloomed.webp" },
+
+            // [오의 습득☆가자, HAOHAO라비!] (scheduleId: "34")
+            { id: "c-34-1", unit: "Ra*bits", member: "텐마 미츠루", rarity: 5, scheduleId: "34", imgBefore: "https://i.ibb.co/TBYLk04Q/HAOHAO-Fight-Mitsuru-Tenma-M-Mini.webp", imgAfter: "https://i.ibb.co/SDfxMmPB/HAOHAO-Fight-Mitsuru-Tenma-M-Mini-Bloomed.webp" },
+            { id: "c-34-2", unit: "Ra*bits", member: "마시로 토모야", rarity: 4, scheduleId: "34", imgBefore: "https://i.ibb.co/vvcWHrQN/HAOHAO-Step-Tomoya-Mashiro-M-Mini.webp", imgAfter: "https://i.ibb.co/3ymq25zL/HAOHAO-Step-Tomoya-Mashiro-M-Mini-Bloomed.webp" },
+            { id: "c-34-3", unit: "Ra*bits", member: "니토 나즈나", rarity: 3, scheduleId: "34", imgBefore: "https://i.ibb.co/3ynr52mq/HAOHAO-Attack-Nazuna-Nito-M-Mini.webp", imgAfter: "https://i.ibb.co/BKSDqytG/HAOHAO-Attack-Nazuna-Nito-M-Mini-Bloomed.webp" },
+            { id: "c-34-4", unit: "Ra*bits", member: "시노 하지메", rarity: 3, scheduleId: "34", imgBefore: "https://i.ibb.co/Q7pGDqdY/HAOHAO-Jump-Hajime-Shino-M-Mini.webp", imgAfter: "https://i.ibb.co/z9057Vt/HAOHAO-Jump-Hajime-Shino-M-Mini-Bloomed.webp" },
+
         ];
 
         var schedules = [];
