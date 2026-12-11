@@ -4,33 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>앙스타 한섭 미래시 D-Day</title>
-    <!-- Tailwind CSS CDN -->
+    <!-- Tailwind CSS CDN (v3) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icon CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Font (Inter) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Pretendard (한글 글리프 포함 / Inter는 한글이 없어 시스템 폰트로 대체되던 문제 해결) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <style>
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: #f4f9ff;
         }
-        .soft-card {
-            box-shadow: 0 2px 10px 0 rgba(56, 189, 248, 0.08);
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        body.modal-open { overflow: hidden; }
+        .soft-card { box-shadow: 0 2px 10px 0 rgba(56, 189, 248, 0.08); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="text-slate-700 min-h-screen pb-14 flex flex-col">
 
-    <!-- Top Soft Sky Header -->
-    <header class="bg-white/95 backdrop-blur-xs border-b border-sky-100 sticky top-0 z-30">
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur-sm border-b border-sky-100 sticky top-0 z-30">
         <div class="max-w-md mx-auto px-4 py-3.5 flex items-center justify-between">
             <div class="flex items-center space-x-2">
                 <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center">
@@ -38,74 +32,60 @@
                 </span>
                 <h1 class="text-[15px] font-extrabold tracking-tight text-sky-950">앙스타 미래시 D-Day</h1>
             </div>
-            <span class="text-[11px] bg-sky-50 border border-sky-200/70 px-2.5 py-0.5 rounded-full text-sky-700 font-semibold">한섭 기준</span>
+            <span class="text-[11px] bg-sky-50 border border-sky-200/70 px-2.5 py-0.5 rounded-full text-sky-700 font-semibold">한섭 기준 (KST)</span>
         </div>
     </header>
 
-    <!-- Main Content Container -->
     <main class="max-w-md mx-auto w-full px-4 pt-4 flex-1 space-y-3.5">
 
         <!-- View Mode Switcher -->
         <div class="grid grid-cols-2 gap-1.5 bg-sky-100/70 p-1 rounded-2xl border border-sky-200/60 text-xs font-bold">
-            <button type="button" onclick="setViewMode('all')" id="mode-all" class="py-2 rounded-xl bg-white text-sky-800 shadow-2xs transition flex items-center justify-center space-x-1.5">
-                <i class="fa-solid fa-list text-[11px] text-sky-500"></i>
+            <button type="button" data-action="mode" data-value="all" id="mode-all" class="py-2 rounded-xl transition flex items-center justify-center space-x-1.5">
+                <i class="fa-solid fa-list text-[11px]"></i>
                 <span>전체 보기</span>
             </button>
-            <button type="button" onclick="setViewMode('unit')" id="mode-unit" class="py-2 rounded-xl text-sky-700/80 hover:text-sky-900 transition flex items-center justify-center space-x-1.5">
+            <button type="button" data-action="mode" data-value="unit" id="mode-unit" class="py-2 rounded-xl transition flex items-center justify-center space-x-1.5">
                 <i class="fa-solid fa-border-all text-[11px]"></i>
                 <span>유닛별 보기</span>
             </button>
         </div>
 
-        <!-- Tab Filters (All View) -->
+        <!-- 전체 보기 필터 -->
         <div id="allModeControls" class="space-y-2.5">
             <div class="flex items-center justify-between gap-1.5 text-xs font-semibold">
-                <button type="button" onclick="setFilter('all')" id="filter-all" class="filter-btn flex-1 py-2 rounded-xl border border-sky-200 bg-sky-500 text-white shadow-2xs transition">
-                    전체 일정
-                </button>
-                <button type="button" onclick="setFilter('fav')" id="filter-fav" class="filter-btn flex-1 py-2 rounded-xl border border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60 transition flex items-center justify-center space-x-1">
-                    <i class="fa-solid fa-heart text-sky-400 text-[10px]"></i>
+                <button type="button" data-action="filter" data-value="all" id="filter-all" class="flex-1 py-2 rounded-xl border transition">전체 일정</button>
+                <button type="button" data-action="filter" data-value="fav" id="filter-fav" class="flex-1 py-2 rounded-xl border transition flex items-center justify-center space-x-1">
+                    <i class="fa-solid fa-heart text-[10px]"></i>
                     <span>내 일정</span>
                 </button>
-                <button type="button" onclick="setFilter('event')" id="filter-event" class="filter-btn py-2 px-3 rounded-xl border border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60 transition">
-                    이벤트
-                </button>
-                <button type="button" onclick="setFilter('scout')" id="filter-scout" class="filter-btn py-2 px-3 rounded-xl border border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60 transition">
-                    스카우트
-                </button>
+                <button type="button" data-action="filter" data-value="event" id="filter-event" class="py-2 px-3 rounded-xl border transition">이벤트</button>
+                <button type="button" data-action="filter" data-value="scout" id="filter-scout" class="py-2 px-3 rounded-xl border transition">스카우트</button>
             </div>
 
-            <!-- Sub Filter for My Schedules (shown only when 'fav' tab is selected) -->
+            <!-- 내 일정 하위 필터 -->
             <div id="favSubFilterBar" class="hidden items-center gap-1.5 bg-sky-50/90 border border-sky-100 rounded-xl p-1.5 text-[11px] font-bold">
-                <button type="button" onclick="setFavType('all')" id="fav-type-all" class="fav-type-btn flex-1 py-1.5 rounded-lg bg-sky-500 text-white transition">
-                    내 전체
-                </button>
-                <button type="button" onclick="setFavType('event')" id="fav-type-event" class="fav-type-btn flex-1 py-1.5 rounded-lg bg-white text-sky-800 border border-sky-100 transition">
-                    내 이벤트
-                </button>
-                <button type="button" onclick="setFavType('scout')" id="fav-type-scout" class="fav-type-btn flex-1 py-1.5 rounded-lg bg-white text-sky-800 border border-sky-100 transition">
-                    내 스카우트
-                </button>
+                <button type="button" data-action="fav-type" data-value="all" id="fav-type-all" class="flex-1 py-1.5 rounded-lg border transition">내 전체</button>
+                <button type="button" data-action="fav-type" data-value="event" id="fav-type-event" class="flex-1 py-1.5 rounded-lg border transition">내 이벤트</button>
+                <button type="button" data-action="fav-type" data-value="scout" id="fav-type-scout" class="flex-1 py-1.5 rounded-lg border transition">내 스카우트</button>
             </div>
         </div>
 
-        <!-- Unit View Section -->
+        <!-- 유닛별 보기 -->
         <div id="unitViewSection" class="hidden space-y-3">
-            <!-- Unit View Sub-Tab: 유닛 목록 / 내 일정 -->
             <div class="grid grid-cols-2 gap-1.5 text-xs font-semibold">
-                <button type="button" onclick="setUnitSubTab('browse')" id="unit-tab-browse" class="py-2 rounded-xl border border-sky-200 bg-sky-500 text-white shadow-2xs transition flex items-center justify-center space-x-1.5">
+                <button type="button" data-action="unit-tab" data-value="browse" id="unit-tab-browse" class="py-2 rounded-xl border transition flex items-center justify-center space-x-1.5">
                     <i class="fa-solid fa-layer-group text-[11px]"></i>
                     <span>유닛 목록</span>
                 </button>
-                <button type="button" onclick="setUnitSubTab('fav')" id="unit-tab-fav" class="py-2 rounded-xl border border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60 transition flex items-center justify-center space-x-1.5">
-                    <i class="fa-solid fa-heart text-sky-400 text-[10px]"></i>
-                    <span>내 일정</span>
+                <button type="button" data-action="unit-tab" data-value="fav" id="unit-tab-fav" class="py-2 rounded-xl border transition flex items-center justify-center space-x-1.5">
+                    <i class="fa-solid fa-heart text-[10px]"></i>
+                    <span>내 카드</span>
                 </button>
             </div>
 
             <div id="unitGridContainer" class="grid grid-cols-2 gap-2"></div>
 
-            <!-- Slim Unit Filter & Sort Bar -->
+            <!-- 유닛 필터 & 정렬 -->
             <div id="selectedUnitPanel" class="hidden bg-white rounded-2xl p-3 border border-sky-100 soft-card space-y-2.5">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center space-x-2 min-w-0">
@@ -113,43 +93,39 @@
                         <h2 id="selectedUnitTitle" class="text-sm font-extrabold text-sky-950 truncate"></h2>
                     </div>
                     <div class="flex items-center space-x-1.5 shrink-0">
-                        <button type="button" onclick="resetUnitFilters()" id="resetUnitFiltersBtn" class="text-[10px] font-bold text-slate-400 hover:text-sky-700 px-2 py-1 rounded-lg hover:bg-sky-50 transition">
-                            초기화
-                        </button>
-                        <button type="button" onclick="clearSelectedUnit()" id="backToUnitGridBtn" class="text-[11px] font-bold text-sky-700 bg-sky-50 hover:bg-sky-100/80 px-2.5 py-1 rounded-lg transition">
+                        <button type="button" data-action="reset-unit" class="text-[10px] font-bold text-slate-400 hover:text-sky-700 px-2 py-1 rounded-lg hover:bg-sky-50 transition">초기화</button>
+                        <button type="button" data-action="back-unit" id="backToUnitGridBtn" class="text-[11px] font-bold text-sky-700 bg-sky-50 hover:bg-sky-100/80 px-2.5 py-1 rounded-lg transition">
                             <i class="fa-solid fa-arrow-left mr-1"></i>유닛
                         </button>
                     </div>
                 </div>
 
-                <!-- Single-row Horizontal Member Chips -->
                 <div id="memberChipsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
 
-                <!-- Compact Rarity Check + Sort Switcher Row -->
                 <div class="flex items-center justify-between gap-2 pt-1 border-t border-sky-50">
                     <div class="flex items-center gap-1 text-[11px] font-bold shrink-0">
                         <label class="flex items-center space-x-1 bg-amber-50/70 border border-amber-200/60 rounded-lg px-2 py-1 cursor-pointer select-none">
-                            <input type="checkbox" value="5" onchange="toggleRarityCheck(5)" id="rarity-check-5" class="accent-amber-500 w-3 h-3 rounded">
+                            <input type="checkbox" data-rarity="5" id="rarity-check-5" class="accent-amber-500 w-3 h-3 rounded">
                             <span class="text-amber-900">★5</span>
                         </label>
                         <label class="flex items-center space-x-1 bg-sky-50/70 border border-sky-200/60 rounded-lg px-2 py-1 cursor-pointer select-none">
-                            <input type="checkbox" value="4" onchange="toggleRarityCheck(4)" id="rarity-check-4" class="accent-sky-500 w-3 h-3 rounded">
+                            <input type="checkbox" data-rarity="4" id="rarity-check-4" class="accent-sky-500 w-3 h-3 rounded">
                             <span class="text-sky-900">★4</span>
                         </label>
                         <label class="flex items-center space-x-1 bg-slate-50 border border-slate-200/70 rounded-lg px-2 py-1 cursor-pointer select-none">
-                            <input type="checkbox" value="3" onchange="toggleRarityCheck(3)" id="rarity-check-3" class="accent-slate-500 w-3 h-3 rounded">
+                            <input type="checkbox" data-rarity="3" id="rarity-check-3" class="accent-slate-500 w-3 h-3 rounded">
                             <span class="text-slate-600">★3</span>
                         </label>
                     </div>
 
                     <div class="grid grid-cols-2 gap-1 bg-sky-50/90 p-0.5 rounded-xl border border-sky-100 text-[11px] font-bold shrink-0">
-                        <button type="button" onclick="setUnitSort('time')" id="unit-sort-time" class="py-1 px-2.5 rounded-lg bg-sky-500 text-white shadow-2xs transition flex items-center justify-center space-x-1">
+                        <button type="button" data-action="sort" data-value="time" id="unit-sort-time" class="py-1 px-2.5 rounded-lg transition flex items-center justify-center space-x-1">
                             <i class="fa-regular fa-clock text-[10px]"></i>
                             <span>시간순</span>
                         </button>
-                        <button type="button" onclick="setUnitSort('rarity')" id="unit-sort-rarity" class="py-1 px-2.5 rounded-lg text-sky-700 hover:bg-white/80 transition flex items-center justify-center space-x-1">
+                        <button type="button" data-action="sort" data-value="rarity" id="unit-sort-rarity" class="py-1 px-2.5 rounded-lg transition flex items-center justify-center space-x-1">
                             <i class="fa-solid fa-star text-[10px]"></i>
-                            <span>레어도 순</span>
+                            <span>레어도순</span>
                         </button>
                     </div>
                 </div>
@@ -158,151 +134,114 @@
             <div id="unitCardList" class="space-y-2.5"></div>
         </div>
 
-        <!-- Schedule Card List Container (All View) -->
-        <div id="scheduleList" class="space-y-2.5">
-            <!-- Rendered via JavaScript -->
-        </div>
+        <!-- 전체 보기 일정 목록 -->
+        <div id="scheduleList" class="space-y-2.5"></div>
 
     </main>
 
-    <!-- Memorial-style Banner & Character Illustration Modal -->
-    <div id="detailModal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4" onclick="closeModalOnBg(event, 'detailModal')">
+    <!-- 상세 모달 -->
+    <div id="detailModal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
         <div class="bg-white rounded-2xl w-full max-w-sm max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-sky-100">
-            <!-- Banner Image Section -->
-            <div class="relative bg-sky-50/60 w-full aspect-[2/1] shrink-0 overflow-hidden rounded-none flex items-center justify-center" id="detailBannerContainer">
-                <img id="detailBannerImg" src="" alt="일정 배너" class="w-full h-full object-contain rounded-none" loading="eager" decoding="async" onerror="this.onerror=null; this.style.display='none';">
+            <!-- 배너: 배너가 없어도 이 영역은 유지 (닫기 버튼·D-Day가 여기 있음) -->
+            <div class="relative bg-sky-50/60 w-full aspect-[2/1] shrink-0 overflow-hidden flex items-center justify-center">
+                <img id="detailBannerImg" alt="일정 배너" class="w-full h-full object-contain" decoding="async">
+                <div id="detailBannerPlaceholder" class="hidden absolute inset-0 flex items-center justify-center text-xs font-bold text-sky-300 tracking-wider">BANNER 준비중</div>
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-transparent to-transparent pointer-events-none"></div>
-                <button type="button" onclick="closeModal('detailModal')" class="absolute top-2.5 right-2.5 w-7 h-7 bg-slate-900/45 hover:bg-slate-900/75 text-white rounded-full flex items-center justify-center transition">
+                <button type="button" data-action="close-modal" aria-label="닫기" class="absolute top-2.5 right-2.5 w-7 h-7 bg-slate-900/45 hover:bg-slate-900/75 text-white rounded-full flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-xs"></i>
                 </button>
                 <div class="absolute bottom-2.5 left-3 right-3 flex items-end justify-between gap-2">
                     <span id="detailBadge" class="text-[11px] px-2.5 py-0.5 rounded-full shadow-sm shrink-0"></span>
-                    <span id="detailKrDate" class="text-[11px] font-semibold text-white/95 drop-shadow-xs truncate"></span>
+                    <span id="detailKrDate" class="text-[11px] font-semibold text-white/95 drop-shadow-sm truncate"></span>
                 </div>
             </div>
 
-            <!-- Detail Information Body -->
             <div class="p-3.5 overflow-y-auto space-y-2.5 flex-1">
                 <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
                         <span id="detailTypeBadge" class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mb-1"></span>
                         <h2 id="detailTitle" class="text-sm font-extrabold text-slate-800 leading-snug"></h2>
                     </div>
-
-                    <div class="inline-flex rounded-lg border border-sky-200 bg-sky-50/70 p-0.5 shrink-0" role="group" aria-label="일러스트 각후/각전 선택">
-                        <button
-                            type="button"
-                            id="btnBloomAfter"
-                            onclick="setModalBloomMode(true)"
-                            class="px-2 py-0.5 rounded-md text-[11px] font-extrabold transition"
-                        >
-                            on
-                        </button>
-                        <button
-                            type="button"
-                            id="btnBloomBefore"
-                            onclick="setModalBloomMode(false)"
-                            class="px-2 py-0.5 rounded-md text-[11px] font-extrabold transition"
-                        >
-                            off
-                        </button>
+                    <div class="inline-flex rounded-lg border border-sky-200 bg-sky-50/70 p-0.5 shrink-0" role="group" aria-label="일러스트 개화 전/후 선택">
+                        <button type="button" data-action="bloom" data-value="after" id="btnBloomAfter" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold transition">개화후</button>
+                        <button type="button" data-action="bloom" data-value="before" id="btnBloomBefore" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold transition">개화전</button>
                     </div>
                 </div>
 
-                <!-- Character Card Photo Grid -->
                 <div id="detailCharGrid" class="grid grid-cols-3 gap-2"></div>
             </div>
 
             <div class="p-3 border-t border-sky-50 bg-white shrink-0">
-                <button type="button" onclick="closeModal('detailModal')" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs transition">
-                    닫기
-                </button>
+                <button type="button" data-action="close-modal" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs transition">닫기</button>
             </div>
         </div>
     </div>
 
-    <!-- Script Section -->
     <script>
         // 유닛 및 멤버 구성 맵
         var UNIT_ROSTER = {
             "fine": {
                 label: "fine",
-                keywords: ["피네"],
                 members: ["텐쇼인 에이치", "히비키 와타루", "히메미야 토리", "후시미 유즈루"]
             },
             "Trickstar": {
                 label: "Trickstar",
-                keywords: ["트릭스타"],
                 members: ["히다카 호쿠토", "아케호시 스바루", "유우키 마코토", "이사라 마오"]
             },
             "유성대": {
                 label: "유성대",
-                keywords: ["유성대"],
                 members: ["나구모 테토라", "타카미네 미도리", "센고쿠 시노부", "모리사와 치아키", "신카이 카나타"]
             },
             "ALKALOID": {
                 label: "ALKALOID",
-                keywords: ["ALKALOID", "알칼"],
                 members: ["아마기 히이로", "시라토리 아이라", "아야세 마요이", "카제하야 타츠미"]
             },
             "Eden": {
                 label: "Eden",
-                keywords: ["에덴"],
                 members: ["란 나기사", "토모에 히요리", "사에구사 이바라", "사자나미 쥰"]
             },
             "Valkyrie": {
                 label: "Valkyrie",
-                keywords: ["Valkyrie", "발키리"],
                 members: ["이츠키 슈", "카게히라 미카"]
             },
             "2Wink": {
                 label: "2Wink",
-                keywords: ["2Wink", "트윙크"],
                 members: ["아오이 히나타", "아오이 유우타"]
             },
             "Crazy:B": {
                 label: "Crazy:B",
-                keywords: ["Crazy:B"],
                 members: ["아마기 린네", "HiMERU", "오우카와 코하쿠", "시이나 니키"]
             },
             "UNDEAD": {
                 label: "UNDEAD",
-                keywords: ["언데드"],
                 members: ["사쿠마 레이", "하카제 카오루", "오오가미 코가", "오토가리 아도니스"]
             },
             "Ra*bits": {
                 label: "Ra*bits",
-                keywords: ["라빗츠"],
                 members: ["마시로 토모야", "니토 나즈나", "텐마 미츠루", "시노 하지메"]
             },
             "홍월": {
                 label: "홍월",
-                keywords: ["홍월"],
                 members: ["하스미 케이토", "키류 쿠로", "칸자키 소마", "타키 이부키"]
             },
             "MELLOW DEAR US": {
                 label: "MELLOW DEAR US",
-                keywords: ["멜디"],
                 members: ["코지카 쥬이스", "마도카 노조미", "쿠온 마슈", "츠즈라 치토세"]
             },
             "Knights": {
                 label: "Knights",
-                keywords: ["Knights", "나이츠"],
                 members: ["스오우 츠카사", "츠키나가 레오", "세나 이즈미", "사쿠마 리츠", "나루카미 아라시"]
             },
             "Switch": {
                 label: "Switch",
-                keywords: ["스위치"],
                 members: ["사카사키 나츠메", "아오바 츠무기", "하루카와 소라"]
             },
             "MaM": {
                 label: "MaM",
-                keywords: ["MaM", "마무"],
                 members: ["미케지마 마다라"]
             },
             "Special for Princess!": {
                 label: "Special for Princess!",
-                keywords: ["Special for Princess!", "에스프리"],
                 members: ["에스", "칸나", "유메", "라이카"]
             }
         };
@@ -317,8 +256,7 @@
                 allChar: "텐마 미츠루, 마시로 토모야, 시노 하지메, 니토 나즈나",
                 krDate: "2027-04-10 12:00",
                 endDate: "2027-04-18 22:00",
-                banner: "https://i.ibb.co/bjpBgCFb/Mastering-the-Secret-Technique-Let-s-Go-HAOHAO-RABI-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/bjpBgCFb/Mastering-the-Secret-Technique-Let-s-Go-HAOHAO-RABI-Banner.webp"
             },
             {
                 id: "36",
@@ -328,8 +266,7 @@
                 allChar: "하루카와 소라, 하카제 카오루, 사자나미 쥰, 나구모 테토라",
                 krDate: "2027-04-09 12:00",
                 endDate: "2027-04-23 12:00",
-                banner: "https://i.ibb.co/Jgr1BQ5/Ambassador-Spopo-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/Jgr1BQ5/Ambassador-Spopo-Banner.webp"
             },
             {
                 id: "35",
@@ -339,8 +276,7 @@
                 allChar: "나루카미 아라시, 키류 쿠로, 히다카 호쿠토",
                 krDate: "2027-04-05 12:00",
                 endDate: "2027-04-19 12:00",
-                banner: "https://i.ibb.co/dsyY41B0/Bright-me-up-Scout-Stage-Arashi-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/dsyY41B0/Bright-me-up-Scout-Stage-Arashi-Banner.webp"
             },
             {
                 id: "37",
@@ -350,8 +286,7 @@
                 allChar: "란 나기사, 하카제 카오루, 사에구사 이바라, 사쿠마 레이",
                 krDate: "2027-04-24 12:00",
                 endDate: "2027-05-02 22:00",
-                banner: "",
-                isFav: false
+                banner: ""
             },
             {
                 id: "39",
@@ -361,8 +296,7 @@
                 allChar: "오토가리 아도니스, 사자나미 쥰, 토모에 히요리, 오오가미 코가",
                 krDate: "2027-04-23 12:00",
                 endDate: "2027-05-07 12:00",
-                banner: "https://i.ibb.co/cctRZT7v/The-Gods-of-Paradise-and-the-Demons-of-the-Dark-Night-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/cctRZT7v/The-Gods-of-Paradise-and-the-Demons-of-the-Dark-Night-Banner.webp"
             },
             {
                 id: "38",
@@ -372,8 +306,7 @@
                 allChar: "세나 이즈미, 토모에 히요리, 타키 이부키",
                 krDate: "2027-04-19 12:00",
                 endDate: "2027-05-03 12:00",
-                banner: "https://i.ibb.co/twwLNKw2/Bright-me-up-Scout-Stage-Izumi-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/twwLNKw2/Bright-me-up-Scout-Stage-Izumi-Banner.webp"
             },
             {
                 id: "7",
@@ -383,8 +316,7 @@
                 allChar: "시노 하지메, 칸나, 마시로 토모야, 에스",
                 krDate: "2026-12-05 12:00",
                 endDate: "2026-12-13 22:00",
-                banner: "https://i.ibb.co/q3XNJqzL/event3.webp",
-                isFav: false
+                banner: "https://i.ibb.co/q3XNJqzL/event3.webp"
             },
             {
                 id: "8",
@@ -394,8 +326,7 @@
                 allChar: "유메, 니토 나즈나, 텐마 미츠루, 라이카",
                 krDate: "2026-12-04 12:00",
                 endDate: "2026-12-18 12:00",
-                banner: "https://i.ibb.co/nN2WKxsg/The-Unicorn-Princes-and-the-Ever-Growing-Rabbits-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/nN2WKxsg/The-Unicorn-Princes-and-the-Ever-Growing-Rabbits-Banner.webp"
             },
             {
                 id: "9",
@@ -405,8 +336,7 @@
                 allChar: "이츠키 슈, 아야세 마요이, 오오가미 코가",
                 krDate: "2026-11-30 12:00",
                 endDate: "2026-12-14 12:00",
-                banner: "https://i.ibb.co/LhD2jBJd/Bright-me-up-Scout-Stage-Shu-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/LhD2jBJd/Bright-me-up-Scout-Stage-Shu-Banner.webp"
             },
             {
                 id: "10",
@@ -416,8 +346,7 @@
                 allChar: "아오이 히나타, 아오이 유우타, 오오가미 코가, 키류 쿠로",
                 krDate: "2026-12-19 12:00",
                 endDate: "2026-12-27 22:00",
-                banner: "https://i.ibb.co/twFSyS1G/event4.webp",
-                isFav: false
+                banner: "https://i.ibb.co/twFSyS1G/event4.webp"
             },
             {
                 id: "11",
@@ -427,8 +356,7 @@
                 allChar: "사자나미 쥰, 마시로 토모야, 시이나 니키, 아오바 츠무기",
                 krDate: "2026-12-18 12:00",
                 endDate: "2027-01-01 12:00",
-                banner: "https://i.ibb.co/rf19DfWb/Lo-Fi-BEATS-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/rf19DfWb/Lo-Fi-BEATS-Banner.webp"
             },
             {
                 id: "12",
@@ -438,8 +366,7 @@
                 allChar: "시라토리 아이라, 유메, 신카이 카나타",
                 krDate: "2026-12-14 12:00",
                 endDate: "2026-12-28 12:00",
-                banner: "https://i.ibb.co/Kxtw3f05/Bright-me-up-Scout-Stage-Aira-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/Kxtw3f05/Bright-me-up-Scout-Stage-Aira-Banner.webp"
             },
             {
                 id: "13",
@@ -449,8 +376,7 @@
                 allChar: "카게히라 미카, 코지카 쥬이스, 마도카 노조미",
                 krDate: "2027-01-02 12:00",
                 endDate: "2027-01-10 22:00",
-                banner: "https://i.ibb.co/vvgxCFWn/event5.webp",
-                isFav: false
+                banner: "https://i.ibb.co/vvgxCFWn/event5.webp"
             },
             {
                 id: "14",
@@ -460,8 +386,7 @@
                 allChar: "쿠온 마슈, 이츠키 슈, 츠즈라 치토세",
                 krDate: "2027-01-01 12:00",
                 endDate: "2027-01-15 12:00",
-                banner: "https://i.ibb.co/ZR7ZT1Z5/Melting-Dear-Affection-and-the-Valkyries-of-Finesse-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/ZR7ZT1Z5/Melting-Dear-Affection-and-the-Valkyries-of-Finesse-Banner.webp"
             },
             {
                 id: "15",
@@ -471,8 +396,7 @@
                 allChar: "하스미 케이토, 미케지마 마다라, 아마기 히이로",
                 krDate: "2026-12-28 12:00",
                 endDate: "2027-01-11 12:00",
-                banner: "https://i.ibb.co/nN1fCdPj/Bright-me-up-Scout-Stage-Keito-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/nN1fCdPj/Bright-me-up-Scout-Stage-Keito-Banner.webp"
             },
             {
                 id: "16",
@@ -482,8 +406,7 @@
                 allChar: "센고쿠 시노부, 모리사와 치아키, 신카이 카나타, 타카미네 미도리, 나구모 테토라",
                 krDate: "2027-01-16 12:00",
                 endDate: "2027-01-24 22:00",
-                banner: "https://i.ibb.co/Q3b6sYc8/event6.webp",
-                isFav: false
+                banner: "https://i.ibb.co/Q3b6sYc8/event6.webp"
             },
             {
                 id: "17",
@@ -493,8 +416,7 @@
                 allChar: "타키 이부키, 아케호시 스바루, 오우카와 코하쿠, 에스",
                 krDate: "2027-01-15 12:00",
                 endDate: "2027-01-29 12:00",
-                banner: "https://i.ibb.co/3yFQWMmW/Ambassador-PETRARCA-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/3yFQWMmW/Ambassador-PETRARCA-Banner.webp"
             },
             {
                 id: "18",
@@ -504,8 +426,7 @@
                 allChar: "사쿠마 리츠, 후시미 유즈루, 에스",
                 krDate: "2027-01-11 12:00",
                 endDate: "2027-01-25 12:00",
-                banner: "https://i.ibb.co/nMz6TQQ0/Bright-me-up-Scout-Stage-Ritsu-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/nMz6TQQ0/Bright-me-up-Scout-Stage-Ritsu-Banner.webp"
             },
             {
                 id: "19",
@@ -515,8 +436,7 @@
                 allChar: "아오바 츠무기, 아마기 히이로, 아야세 마요이, 하루카와 소라",
                 krDate: "2027-01-30 12:00",
                 endDate: "2027-02-07 22:00",
-                banner: "https://i.ibb.co/BKCHs523/event7.webp",
-                isFav: false
+                banner: "https://i.ibb.co/BKCHs523/event7.webp"
             },
             {
                 id: "20",
@@ -526,8 +446,7 @@
                 allChar: "시라토리 아이라, 사카사키 나츠메, 카제하야 타츠미",
                 krDate: "2027-01-29 12:00",
                 endDate: "2027-02-12 12:00",
-                banner: "https://i.ibb.co/HTGZKC5R/The-Playing-Card-Soldiers-and-the-Magicians-of-Happiness-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/HTGZKC5R/The-Playing-Card-Soldiers-and-the-Magicians-of-Happiness-Banner.webp"
             },
             {
                 id: "21",
@@ -537,8 +456,7 @@
                 allChar: "미케지마 마다라, 하카제 카오루, 토모에 히요리",
                 krDate: "2027-01-25 12:00",
                 endDate: "2027-02-08 12:00",
-                banner: "https://i.ibb.co/PZZFmMGV/Bright-me-up-Scout-Stage-Madara-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/PZZFmMGV/Bright-me-up-Scout-Stage-Madara-Banner.webp"
             },
             {
                 id: "22",
@@ -548,8 +466,7 @@
                 allChar: "오오가미 코가, 오토가리 아도니스, 하카제 카오루, 사쿠마 레이",
                 krDate: "2027-02-13 12:00",
                 endDate: "2027-02-21 22:00",
-                banner: "https://i.ibb.co/q3L591yz/event8.webp",
-                isFav: false
+                banner: "https://i.ibb.co/q3L591yz/event8.webp"
             },
             {
                 id: "23",
@@ -559,8 +476,7 @@
                 allChar: "오우카와 코하쿠, 아야세 마요이, 시노 하지메, 츠즈라 치토세",
                 krDate: "2027-02-12 12:00",
                 endDate: "2027-02-26 12:00",
-                banner: "https://i.ibb.co/MD0Z5tmP/MEMEID-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/MD0Z5tmP/MEMEID-Banner.webp"
             },
             {
                 id: "24",
@@ -570,8 +486,7 @@
                 allChar: "아케호시 스바루, 하루카와 소라, 텐쇼인 에이치",
                 krDate: "2027-02-08 12:00",
                 endDate: "2027-02-22 12:00",
-                banner: "https://i.ibb.co/Y7NxxSz9/Bright-me-up-Scout-Stage-Subaru-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/Y7NxxSz9/Bright-me-up-Scout-Stage-Subaru-Banner.webp"
             },
             {
                 id: "25",
@@ -581,8 +496,7 @@
                 allChar: "미케지마 마다라, 후시미 유즈루, 히비키 와타루",
                 krDate: "2027-02-27 12:00",
                 endDate: "2027-03-07 22:00",
-                banner: "https://i.ibb.co/Qvrr811R/event9.webp",
-                isFav: false
+                banner: "https://i.ibb.co/Qvrr811R/event9.webp"
             },
             {
                 id: "26",
@@ -592,8 +506,7 @@
                 allChar: "텐쇼인 에이치, 미케지마 마다라, 히메미야 토리",
                 krDate: "2027-02-26 12:00",
                 endDate: "2027-03-12 12:00",
-                banner: "https://i.ibb.co/Y7nzxBJ8/The-Strength-of-a-Mama-and-Virtuosos-of-the-Heavens-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/Y7nzxBJ8/The-Strength-of-a-Mama-and-Virtuosos-of-the-Heavens-Banner.webp"
             },
             {
                 id: "27",
@@ -603,8 +516,7 @@
                 allChar: "HiMERU, 텐마 미츠루, 칸자키 소마",
                 krDate: "2027-02-22 12:00",
                 endDate: "2027-03-08 12:00",
-                banner: "https://i.ibb.co/My2wkWZj/Bright-me-up-Scout-Stage-Hi-MERU-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/My2wkWZj/Bright-me-up-Scout-Stage-Hi-MERU-Banner.webp"
             },
             {
                 id: "28",
@@ -614,8 +526,7 @@
                 allChar: "라이카, 유메, 에스, 칸나",
                 krDate: "2027-03-13 12:00",
                 endDate: "2027-03-21 22:00",
-                banner: "https://i.ibb.co/gMymGPnz/event10.webp",
-                isFav: false
+                banner: "https://i.ibb.co/gMymGPnz/event10.webp"
             },
             {
                 id: "29",
@@ -625,8 +536,7 @@
                 allChar: "이사라 마오, 신카이 카나타, 아오이 유우타, 마시로 토모야",
                 krDate: "2027-03-12 12:00",
                 endDate: "2027-03-26 12:00",
-                banner: "https://i.ibb.co/fVLSFKP5/Ambassador-Shokudouraku-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/fVLSFKP5/Ambassador-Shokudouraku-Banner.webp"
             },
             {
                 id: "30",
@@ -636,8 +546,7 @@
                 allChar: "스오우 츠카사, 시이나 니키, 아마기 린네",
                 krDate: "2027-03-08 12:00",
                 endDate: "2027-03-22 12:00",
-                banner: "https://i.ibb.co/7dVfqt9W/Bright-me-up-Scout-Stage-Tsukasa-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/7dVfqt9W/Bright-me-up-Scout-Stage-Tsukasa-Banner.webp"
             },
             {
                 id: "31",
@@ -647,8 +556,7 @@
                 allChar: "타카미네 미도리, 아오이 히나타, 신카이 카나타, 모리사와 치아키",
                 krDate: "2027-03-27 12:00",
                 endDate: "2027-04-04 22:00",
-                banner: "https://i.ibb.co/fzgLsK7G/World-Tour-Arc-AREA-07-2wink-VS-RYUSEITAI-Banner-1.webp",
-                isFav: false
+                banner: "https://i.ibb.co/fzgLsK7G/World-Tour-Arc-AREA-07-2wink-VS-RYUSEITAI-Banner-1.webp"
             },
             {
                 id: "32",
@@ -658,8 +566,7 @@
                 allChar: "아오이 유우타, 나구모 테토라, 센고쿠 시노부",
                 krDate: "2027-03-26 12:00",
                 endDate: "2027-04-09 12:00",
-                banner: "https://i.ibb.co/NgfKv5SL/The-Twinkling-Twin-Stars-and-the-Five-Shooting-Stars-Banner.webp",
-                isFav: false
+                banner: "https://i.ibb.co/NgfKv5SL/The-Twinkling-Twin-Stars-and-the-Five-Shooting-Stars-Banner.webp"
             },
             {
                 id: "33",
@@ -669,8 +576,7 @@
                 allChar: "란 나기사, 마도카 노조미, 유우키 마코토",
                 krDate: "2027-03-22 12:00",
                 endDate: "2027-04-05 12:00",
-                banner: "https://i.ibb.co/Mk25DPSM/Web-P.webp",
-                isFav: false
+                banner: "https://i.ibb.co/Mk25DPSM/Web-P.webp"
             }
         ];
 
@@ -859,782 +765,566 @@
             { id: "c-34-4", unit: "Ra*bits", member: "시노 하지메", rarity: 3, scheduleId: "34", imgBefore: "https://i.ibb.co/Q7pGDqdY/HAOHAO-Jump-Hajime-Shino-M-Mini.webp", imgAfter: "https://i.ibb.co/z9057Vt/HAOHAO-Jump-Hajime-Shino-M-Mini-Bloomed.webp" },
 
         ];
+        // =====================================================================
+        //  상수
+        // =====================================================================
+        var STORAGE_KEY_FAV = 'enstar_schedule_favs_v7';       // 일정 하트: id 배열만 저장
+        var STORAGE_KEY_FAV_LEGACY = 'enstar_simple_dday_v6';  // 이전 버전(일정 전체 저장) → 자동 이전
+        var STORAGE_KEY_UNIT_FAV = 'enstar_unit_card_favs_v1';
+        var DAY_MS = 24 * 60 * 60 * 1000;
+        var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+        var ALL_RARITIES = [5, 4, 3];
 
+        // 버튼 on/off 스타일 (한 곳에서 관리)
+        var STYLE = {
+            seg:   { on: 'bg-white text-sky-800 shadow-sm',            off: 'text-sky-700/80 hover:text-sky-900' },
+            pill:  { on: 'border-sky-200 bg-sky-500 text-white shadow-sm', off: 'border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60' },
+            sub:   { on: 'border-sky-500 bg-sky-500 text-white',        off: 'border-sky-100 bg-white text-sky-800' },
+            sort:  { on: 'bg-sky-500 text-white shadow-sm',            off: 'text-sky-700 hover:bg-white/80' },
+            bloom: { on: 'bg-sky-500 text-white shadow-sm',            off: 'text-slate-500 hover:text-sky-700' }
+        };
+
+        var RARITY_PILL = {
+            5: 'bg-amber-50 text-amber-800 border border-amber-200/70',
+            4: 'bg-sky-50 text-sky-800 border border-sky-200/70',
+            3: 'bg-slate-50 text-slate-600 border border-slate-200/70'
+        };
+
+        // =====================================================================
+        //  상태
+        // =====================================================================
         var schedules = [];
-        var unitCardFavMap = {}; // 유닛별 보기 카드 전용 즐겨찾기 맵 { [cardId]: true }
-        var activeFilter = 'all';
-        var favTypeFilter = 'all'; // 'all' | 'event' | 'scout'
-        var viewMode = 'all';
-        var unitSubTab = 'browse'; // 'browse' | 'fav'
+        var scheduleById = {};      // { id: schedule }
+        var cardsBySchedule = {};   // { scheduleId: [card...] } (레어도 내림차순)
+        var cardCountByUnit = {};   // { unitKey: n }
+        var favScheduleMap = {};    // { scheduleId: true }
+        var unitCardFavMap = {};    // { cardId: true }
+
+        var viewMode = 'all';          // 'all' | 'unit'
+        var activeFilter = 'all';      // 'all' | 'fav' | 'event' | 'scout'
+        var favTypeFilter = 'all';     // 'all' | 'event' | 'scout'
+        var unitSubTab = 'browse';     // 'browse' | 'fav'
         var selectedUnit = null;
         var selectedMembers = [];
-        var selectedRarities = [5, 4, 3];
-        var unitSortOrder = 'time'; // 'time' | 'rarity'
+        var selectedRarities = ALL_RARITIES.slice();
+        var unitSortOrder = 'time';    // 'time' | 'rarity'
         var currentModalScheduleId = null;
         var isModalBloomedView = true;
 
-        function parseScheduleDate(dateStr) {
-            if (!dateStr) return new Date(NaN);
-            var normalized = String(dateStr).trim().replace(' ', 'T');
-            if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(normalized)) {
-                normalized += ':00';
-            }
-            var d = new Date(normalized);
-            if (isNaN(d.getTime())) {
-                d = new Date(dateStr);
-            }
-            return d;
+        // =====================================================================
+        //  유틸
+        // =====================================================================
+        function $(id) { return document.getElementById(id); }
+
+        function esc(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, function(c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function setOn(el, on, style) {
+            if (!el) return;
+            var add = (on ? style.on : style.off).split(' ');
+            var remove = (on ? style.off : style.on).split(' ');
+            el.classList.remove.apply(el.classList, remove);
+            el.classList.add.apply(el.classList, add);
+        }
+
+        // "2027-04-10 12:00"을 한국 시간으로 해석 → 접속 국가와 무관하게 동일한 D-Day
+        function parseKst(str) {
+            var m = String(str || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+            if (!m) return NaN;
+            return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5]);
+        }
+
+        // 한국 날짜 기준 일(day) 번호 — 날짜 차이 계산용
+        function kstDay(ms) {
+            return Math.floor((ms + KST_OFFSET_MS) / DAY_MS);
         }
 
         function formatDateRangeShort(startStr, endStr) {
             var s = (startStr || '').slice(0, 10).replace(/-/g, '/');
             var e = (endStr || '').slice(0, 10).replace(/-/g, '/');
-            if (s && e) return s + ' ~ ' + e;
-            return s || e || '';
+            return (s && e) ? s + ' ~ ' + e : (s || e);
         }
 
-        window.addEventListener('DOMContentLoaded', function() {
+        function readJson(key) {
             try {
-                loadLocalStorageData();
-                syncRarityCheckboxes();
-                syncUnitSortButtons();
-                renderUnitGrid();
-                renderSchedules();
-            } catch (err) {
-                var listContainer = document.getElementById('scheduleList');
-                if (listContainer) {
-                    listContainer.innerHTML =
-                        '<div class="text-center py-10 bg-white rounded-2xl border border-sky-100">' +
-                        '   <p class="text-xs text-slate-500 font-medium">일정을 불러오는 중 문제가 생겼어. 새로고침해 줘!</p>' +
-                        '</div>';
-                }
+                var raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) { return null; }
+        }
+
+        function writeJson(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+        }
+
+        // =====================================================================
+        //  D-Day
+        // =====================================================================
+        function getDDay(item, now) {
+            var start = item._start;
+            var end = isNaN(item._end) ? start : item._end;
+
+            if (isNaN(start)) {
+                return { text: '-', status: 'unknown', badgeClass: 'bg-slate-100 text-slate-400' };
             }
-        });
-
-        function setViewMode(mode) {
-            viewMode = mode;
-
-            var modeAllBtn = document.getElementById('mode-all');
-            var modeUnitBtn = document.getElementById('mode-unit');
-            var allModeControls = document.getElementById('allModeControls');
-            var scheduleList = document.getElementById('scheduleList');
-            var unitSection = document.getElementById('unitViewSection');
-
-            if (mode === 'all') {
-                modeAllBtn.className = 'py-2 rounded-xl bg-white text-sky-800 shadow-2xs transition flex items-center justify-center space-x-1.5';
-                modeUnitBtn.className = 'py-2 rounded-xl text-sky-700/80 hover:text-sky-900 transition flex items-center justify-center space-x-1.5';
-                allModeControls.classList.remove('hidden');
-                scheduleList.classList.remove('hidden');
-                unitSection.classList.add('hidden');
-            } else {
-                modeUnitBtn.className = 'py-2 rounded-xl bg-white text-sky-800 shadow-2xs transition flex items-center justify-center space-x-1.5';
-                modeAllBtn.className = 'py-2 rounded-xl text-sky-700/80 hover:text-sky-900 transition flex items-center justify-center space-x-1.5';
-                allModeControls.classList.add('hidden');
-                scheduleList.classList.add('hidden');
-                unitSection.classList.remove('hidden');
-                syncUnitSubTabButtons();
-                syncUnitViewVisibility();
+            if (now >= end) {
+                return { text: '종료', status: 'past', badgeClass: 'bg-slate-100 text-slate-500 font-bold' };
             }
-
-            renderSchedules();
-        }
-
-        function setUnitSubTab(tab) {
-            unitSubTab = (tab === 'fav') ? 'fav' : 'browse';
-            selectedMembers = [];
-            selectedRarities = [5, 4, 3];
-            syncRarityCheckboxes();
-            syncUnitSubTabButtons();
-            syncUnitViewVisibility();
-            renderUnitCards();
-        }
-
-        function syncUnitSubTabButtons() {
-            var browseBtn = document.getElementById('unit-tab-browse');
-            var favBtn = document.getElementById('unit-tab-fav');
-            if (!browseBtn || !favBtn) return;
-
-            if (unitSubTab === 'fav') {
-                favBtn.className = 'py-2 rounded-xl border border-sky-200 bg-sky-500 text-white shadow-2xs transition flex items-center justify-center space-x-1.5';
-                browseBtn.className = 'py-2 rounded-xl border border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60 transition flex items-center justify-center space-x-1.5';
-            } else {
-                browseBtn.className = 'py-2 rounded-xl border border-sky-200 bg-sky-500 text-white shadow-2xs transition flex items-center justify-center space-x-1.5';
-                favBtn.className = 'py-2 rounded-xl border border-sky-100 bg-white text-sky-800 hover:bg-sky-50/60 transition flex items-center justify-center space-x-1.5';
+            if (now >= start) {
+                var left = kstDay(end) - kstDay(now);
+                return {
+                    text: left === 0 ? '오늘 종료' : '진행 중 (D-' + left + ')',
+                    status: 'active',
+                    badgeClass: 'bg-emerald-500 text-white font-bold'
+                };
             }
+            var diff = kstDay(start) - kstDay(now);
+            return {
+                text: diff === 0 ? 'D-Day' : 'D-' + diff,   // 당일(시작 시각 전)은 D-Day
+                status: 'future',
+                badgeClass: diff <= 7 ? 'bg-sky-600 text-white font-black' : 'bg-sky-400/90 text-white font-bold'
+            };
         }
 
-        function setUnitSort(order) {
-            unitSortOrder = (order === 'rarity') ? 'rarity' : 'time';
-            syncUnitSortButtons();
-            renderUnitCards();
+        // 진행 중·예정 → 시작일 빠른 순 / 종료된 일정은 맨 아래(최근 종료 순)
+        function compareSchedules(a, b, now) {
+            var pastA = now >= a._end, pastB = now >= b._end;
+            if (pastA !== pastB) return pastA ? 1 : -1;
+            return pastA ? b._start - a._start : a._start - b._start;
         }
 
-        function syncUnitSortButtons() {
-            var timeBtn = document.getElementById('unit-sort-time');
-            var rarityBtn = document.getElementById('unit-sort-rarity');
-            if (!timeBtn || !rarityBtn) return;
-
-            if (unitSortOrder === 'rarity') {
-                rarityBtn.className = 'py-1 px-2.5 rounded-lg bg-sky-500 text-white shadow-2xs transition flex items-center justify-center space-x-1';
-                timeBtn.className = 'py-1 px-2.5 rounded-lg text-sky-700 hover:bg-white/80 transition flex items-center justify-center space-x-1';
-            } else {
-                timeBtn.className = 'py-1 px-2.5 rounded-lg bg-sky-500 text-white shadow-2xs transition flex items-center justify-center space-x-1';
-                rarityBtn.className = 'py-1 px-2.5 rounded-lg text-sky-700 hover:bg-white/80 transition flex items-center justify-center space-x-1';
-            }
-        }
-
-        function renderUnitGrid() {
-            var grid = document.getElementById('unitGridContainer');
-            var html = '';
-
-            Object.keys(UNIT_ROSTER).forEach(function(unitKey) {
-                var roster = UNIT_ROSTER[unitKey];
-                html +=
-                    '<button type="button" onclick="selectUnit(\'' + unitKey.replace(/'/g, "\\'") + '\')" class="bg-white hover:bg-sky-50/70 border border-sky-100 hover:border-sky-300 rounded-xl px-3.5 py-2.5 text-left transition soft-card flex items-center justify-between group">' +
-                        '<div class="text-xs font-bold text-sky-950 truncate">' + roster.label + '</div>' +
-                        '<i class="fa-solid fa-chevron-right text-[10px] text-sky-300 group-hover:text-sky-500 transition shrink-0 ml-1"></i>' +
-                    '</button>';
+        // =====================================================================
+        //  데이터 초기화 & 저장
+        // =====================================================================
+        function initData() {
+            schedules = DEFAULT_PRESETS.map(function(preset) {
+                var item = Object.assign({}, preset);
+                item._start = parseKst(item.krDate);
+                item._end = item.endDate ? parseKst(item.endDate) : item._start;
+                scheduleById[item.id] = item;
+                return item;
             });
 
-            grid.innerHTML = html;
-        }
-
-        function selectUnit(unitKey) {
-            if (!UNIT_ROSTER[unitKey]) return;
-            unitSubTab = 'browse';
-            selectedUnit = unitKey;
-            selectedMembers = [];
-            selectedRarities = [5, 4, 3];
-            syncUnitSubTabButtons();
-            syncRarityCheckboxes();
-            syncUnitViewVisibility();
-            renderMemberChips();
-            renderUnitCards();
-        }
-
-        function clearSelectedUnit() {
-            selectedUnit = null;
-            selectedMembers = [];
-            syncUnitViewVisibility();
-            renderUnitCards();
-        }
-
-        function resetUnitFilters() {
-            selectedMembers = [];
-            selectedRarities = [5, 4, 3];
-            syncRarityCheckboxes();
-            renderMemberChips();
-            renderUnitCards();
-        }
-
-        function syncRarityCheckboxes() {
-            [5, 4, 3].forEach(function(r) {
-                var cb = document.getElementById('rarity-check-' + r);
-                if (cb) {
-                    cb.checked = selectedRarities.indexOf(r) !== -1;
-                }
+            UNIT_CARDS.forEach(function(card) {
+                (cardsBySchedule[card.scheduleId] = cardsBySchedule[card.scheduleId] || []).push(card);
+                cardCountByUnit[card.unit] = (cardCountByUnit[card.unit] || 0) + 1;
             });
-        }
-
-        function toggleRarityCheck(rarity) {
-            var cb = document.getElementById('rarity-check-' + rarity);
-            if (!cb) return;
-            var idx = selectedRarities.indexOf(rarity);
-            if (cb.checked && idx === -1) {
-                selectedRarities.push(rarity);
-            } else if (!cb.checked && idx !== -1) {
-                selectedRarities.splice(idx, 1);
-            }
-            renderUnitCards();
-        }
-
-        function syncUnitViewVisibility() {
-            var grid = document.getElementById('unitGridContainer');
-            var panel = document.getElementById('selectedUnitPanel');
-            var cardList = document.getElementById('unitCardList');
-            var memberChips = document.getElementById('memberChipsContainer');
-            var backBtn = document.getElementById('backToUnitGridBtn');
-            var resetBtn = document.getElementById('resetUnitFiltersBtn');
-
-            if (unitSubTab === 'fav') {
-                grid.classList.add('hidden');
-                panel.classList.remove('hidden');
-                cardList.classList.remove('hidden');
-                memberChips.classList.add('hidden');
-                backBtn.classList.add('hidden');
-                if (resetBtn) resetBtn.classList.add('hidden');
-                document.getElementById('selectedUnitTitle').textContent = '유닛별 내 일정';
-                return;
-            }
-
-            memberChips.classList.remove('hidden');
-            backBtn.classList.remove('hidden');
-            if (resetBtn) resetBtn.classList.remove('hidden');
-
-            if (selectedUnit && UNIT_ROSTER[selectedUnit]) {
-                grid.classList.add('hidden');
-                panel.classList.remove('hidden');
-                cardList.classList.remove('hidden');
-                document.getElementById('selectedUnitTitle').textContent = UNIT_ROSTER[selectedUnit].label;
-            } else {
-                grid.classList.remove('hidden');
-                panel.classList.add('hidden');
-                cardList.classList.add('hidden');
-            }
-        }
-
-        function renderMemberChips() {
-            var container = document.getElementById('memberChipsContainer');
-            if (!selectedUnit || !UNIT_ROSTER[selectedUnit]) {
-                container.innerHTML = '';
-                return;
-            }
-
-            var members = UNIT_ROSTER[selectedUnit].members;
-            var html = '';
-
-            members.forEach(function(member) {
-                var isSelected = selectedMembers.indexOf(member) !== -1;
-                html +=
-                    '<button type="button" onclick="toggleMemberChip(\'' + member.replace(/'/g, "\\'") + '\')" class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition ' +
-                    (isSelected
-                        ? 'bg-sky-500 text-white shadow-2xs'
-                        : 'bg-sky-50/80 text-sky-800 border border-sky-100 hover:bg-sky-100/70') +
-                    '">' + member + '</button>';
+            Object.keys(cardsBySchedule).forEach(function(id) {
+                cardsBySchedule[id].sort(function(a, b) { return b.rarity - a.rarity; });
             });
 
-            container.innerHTML = html;
+            // 일정 하트 불러오기 (구버전 데이터 자동 이전)
+            var favIds = readJson(STORAGE_KEY_FAV);
+            if (!Array.isArray(favIds)) {
+                var legacy = readJson(STORAGE_KEY_FAV_LEGACY);
+                favIds = Array.isArray(legacy)
+                    ? legacy.filter(function(x) { return x && x.isFav; }).map(function(x) { return x.id; })
+                    : [];
+                writeJson(STORAGE_KEY_FAV, favIds);
+            }
+            favIds.forEach(function(id) { favScheduleMap[id] = true; });
+
+            var savedUnitFavs = readJson(STORAGE_KEY_UNIT_FAV);
+            if (savedUnitFavs && typeof savedUnitFavs === 'object' && !Array.isArray(savedUnitFavs)) {
+                unitCardFavMap = savedUnitFavs;
+            }
         }
 
-        function toggleMemberChip(member) {
-            var idx = selectedMembers.indexOf(member);
-            if (idx === -1) {
-                selectedMembers.push(member);
-            } else {
-                selectedMembers.splice(idx, 1);
-            }
-            renderMemberChips();
-            renderUnitCards();
-        }
-
-        function findScheduleById(scheduleId) {
-            for (var i = 0; i < schedules.length; i++) {
-                if (schedules[i].id === scheduleId) {
-                    return schedules[i];
-                }
-            }
-            return null;
+        function toggleFav(id) {
+            if (favScheduleMap[id]) delete favScheduleMap[id];
+            else favScheduleMap[id] = true;
+            writeJson(STORAGE_KEY_FAV, Object.keys(favScheduleMap));
+            render();
         }
 
         function toggleUnitCardFav(cardId) {
-            if (unitCardFavMap[cardId]) {
-                delete unitCardFavMap[cardId];
+            if (unitCardFavMap[cardId]) delete unitCardFavMap[cardId];
+            else unitCardFavMap[cardId] = true;
+            writeJson(STORAGE_KEY_UNIT_FAV, unitCardFavMap);
+            render();
+        }
+
+        // =====================================================================
+        //  렌더링 — 상태가 바뀌면 render() 하나만 호출
+        // =====================================================================
+        function render() {
+            syncControls();
+            if (viewMode === 'all') {
+                renderScheduleList();
             } else {
-                unitCardFavMap[cardId] = true;
+                renderMemberChips();
+                renderUnitCards();
             }
-            saveUnitCardFavs();
-            renderUnitCards();
         }
 
-        function renderCardThumb(url, labelText) {
-            if (url && url.trim() !== '') {
-                return (
-                    '<div class="w-16 h-16 rounded-xl overflow-hidden border border-sky-100 bg-sky-50/40 shrink-0">' +
-                        '<img src="' + url + '" alt="' + labelText + '" class="w-full h-full object-cover" onerror="this.style.display=\'none\';">' +
-                    '</div>'
-                );
-            }
+        function syncControls() {
+            var isAll = viewMode === 'all';
+            setOn($('mode-all'), isAll, STYLE.seg);
+            setOn($('mode-unit'), !isAll, STYLE.seg);
+            $('allModeControls').classList.toggle('hidden', !isAll);
+            $('scheduleList').classList.toggle('hidden', !isAll);
+            $('unitViewSection').classList.toggle('hidden', isAll);
 
-            return (
-                '<div class="w-16 h-16 rounded-xl border border-dashed border-sky-200/80 bg-sky-50/50 flex items-center justify-center shrink-0 text-center px-1">' +
-                    '<span class="text-[10px] font-semibold text-slate-400 leading-none">' + labelText + '</span>' +
-                '</div>'
-            );
+            ['all', 'fav', 'event', 'scout'].forEach(function(f) {
+                setOn($('filter-' + f), activeFilter === f, STYLE.pill);
+            });
+            var favBar = $('favSubFilterBar');
+            favBar.classList.toggle('hidden', activeFilter !== 'fav');
+            favBar.classList.toggle('flex', activeFilter === 'fav');
+            ['all', 'event', 'scout'].forEach(function(t) {
+                setOn($('fav-type-' + t), favTypeFilter === t, STYLE.sub);
+            });
+
+            var isFavTab = unitSubTab === 'fav';
+            var hasUnit = !!(selectedUnit && UNIT_ROSTER[selectedUnit]);
+            var showPanel = isFavTab || hasUnit;
+
+            setOn($('unit-tab-browse'), !isFavTab, STYLE.pill);
+            setOn($('unit-tab-fav'), isFavTab, STYLE.pill);
+            setOn($('unit-sort-time'), unitSortOrder === 'time', STYLE.sort);
+            setOn($('unit-sort-rarity'), unitSortOrder === 'rarity', STYLE.sort);
+
+            ALL_RARITIES.forEach(function(r) {
+                $('rarity-check-' + r).checked = selectedRarities.indexOf(r) !== -1;
+            });
+
+            $('unitGridContainer').classList.toggle('hidden', showPanel);
+            $('selectedUnitPanel').classList.toggle('hidden', !showPanel);
+            $('unitCardList').classList.toggle('hidden', !showPanel);
+            $('memberChipsContainer').classList.toggle('hidden', isFavTab);
+            $('backToUnitGridBtn').classList.toggle('hidden', isFavTab);
+            $('selectedUnitTitle').textContent = isFavTab ? '내가 저장한 카드' : (hasUnit ? UNIT_ROSTER[selectedUnit].label : '');
         }
 
-        function renderUnitCards() {
-            var cardListEl = document.getElementById('unitCardList');
-            var isFavTab = (unitSubTab === 'fav');
+        function emptyState(icon, text) {
+            return '<div class="text-center py-10 bg-white rounded-2xl border border-sky-100">' +
+                '<i class="' + icon + ' text-2xl text-sky-200 mb-2"></i>' +
+                '<p class="text-xs text-slate-400 font-medium">' + text + '</p>' +
+                '</div>';
+        }
 
-            if (!isFavTab && (!selectedUnit || !UNIT_ROSTER[selectedUnit])) {
-                cardListEl.innerHTML = '';
+        function renderScheduleList() {
+            var now = Date.now();
+            var filtered = schedules.filter(function(item) {
+                if (activeFilter === 'fav') {
+                    if (!favScheduleMap[item.id]) return false;
+                    return favTypeFilter === 'all' || item.type === favTypeFilter;
+                }
+                return activeFilter === 'all' || item.type === activeFilter;
+            });
+            filtered.sort(function(a, b) { return compareSchedules(a, b, now); });
+
+            if (filtered.length === 0) {
+                $('scheduleList').innerHTML = emptyState('fa-solid fa-calendar-xmark',
+                    activeFilter === 'fav' ? '하트를 누른 일정이 여기에 모여요.' : '표시할 일정이 없습니다.');
                 return;
             }
 
-            var filteredCards = UNIT_CARDS.filter(function(card) {
+            $('scheduleList').innerHTML = filtered.map(function(item) {
+                var dday = getDDay(item, now);
+                var isEvent = item.type === 'event';
+                var isFav = !!favScheduleMap[item.id];
+                var tagClass = isEvent ? 'bg-sky-50 text-sky-700 border border-sky-200/60' : 'bg-indigo-50/80 text-indigo-700 border border-indigo-200/60';
+                var bannerHtml = item.banner
+                    ? '<img src="' + esc(item.banner) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async" class="w-full h-full object-contain" onerror="this.style.display=\'none\'">'
+                    : '<div class="w-full h-full flex items-center justify-center text-[10px] font-bold text-sky-400 bg-sky-50">BANNER</div>';
+
+                return '<div data-action="open" data-value="' + esc(item.id) + '" class="bg-white rounded-2xl p-2.5 soft-card border border-sky-100 hover:border-sky-300 transition cursor-pointer flex items-center gap-3 active:scale-[0.99]' + (dday.status === 'past' ? ' opacity-60' : '') + '">' +
+                        '<div class="w-32 aspect-[2/1] overflow-hidden border border-sky-100 bg-sky-50/50 shrink-0 flex items-center justify-center">' + bannerHtml + '</div>' +
+                        '<div class="min-w-0 flex-1">' +
+                            '<div class="flex items-center justify-between gap-1">' +
+                                '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ' + tagClass + '">' + (isEvent ? '이벤트' : '스카우트') + '</span>' +
+                                '<div class="flex items-center gap-1 shrink-0">' +
+                                    '<span class="text-[11px] px-2 py-0.5 rounded-full shrink-0 ' + dday.badgeClass + '">' + dday.text + '</span>' +
+                                    '<button type="button" data-action="fav" data-value="' + esc(item.id) + '" aria-label="내 일정 저장" aria-pressed="' + isFav + '" class="text-sm p-0.5 text-sky-400 hover:text-sky-600 transition shrink-0">' +
+                                        '<i class="' + (isFav ? 'fa-solid text-sky-500' : 'fa-regular text-slate-300') + ' fa-heart"></i>' +
+                                    '</button>' +
+                                '</div>' +
+                            '</div>' +
+                            '<h3 class="text-xs font-extrabold text-slate-800 truncate mt-1">' + esc(item.title) + '</h3>' +
+                            '<p class="text-[11px] text-slate-500 font-semibold truncate mt-0.5">' + formatDateRangeShort(item.krDate, item.endDate) + '</p>' +
+                        '</div>' +
+                        '<i class="fa-solid fa-chevron-right text-xs text-sky-200 shrink-0 pr-0.5"></i>' +
+                    '</div>';
+            }).join('');
+        }
+
+        function renderUnitGrid() {
+            $('unitGridContainer').innerHTML = Object.keys(UNIT_ROSTER).map(function(key) {
+                var count = cardCountByUnit[key] || 0;
+                return '<button type="button" data-action="unit" data-value="' + esc(key) + '" class="bg-white hover:bg-sky-50/70 border border-sky-100 hover:border-sky-300 rounded-xl px-3.5 py-2.5 text-left transition soft-card flex items-center justify-between group">' +
+                        '<span class="text-xs font-bold text-sky-950 truncate">' + esc(UNIT_ROSTER[key].label) + '</span>' +
+                        '<span class="flex items-center gap-1.5 shrink-0 ml-1">' +
+                            '<span class="text-[10px] font-semibold text-slate-400">' + count + '장</span>' +
+                            '<i class="fa-solid fa-chevron-right text-[10px] text-sky-300 group-hover:text-sky-500 transition"></i>' +
+                        '</span>' +
+                    '</button>';
+            }).join('');
+        }
+
+        function renderMemberChips() {
+            var container = $('memberChipsContainer');
+            if (unitSubTab === 'fav' || !selectedUnit || !UNIT_ROSTER[selectedUnit]) {
+                container.innerHTML = '';
+                return;
+            }
+            container.innerHTML = UNIT_ROSTER[selectedUnit].members.map(function(member) {
+                var on = selectedMembers.indexOf(member) !== -1;
+                return '<button type="button" data-action="member" data-value="' + esc(member) + '" aria-pressed="' + on + '" class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition ' +
+                    (on ? 'bg-sky-500 text-white shadow-sm' : 'bg-sky-50/80 text-sky-800 border border-sky-100 hover:bg-sky-100/70') +
+                    '">' + esc(member) + '</button>';
+            }).join('');
+        }
+
+        function renderCardThumb(url, label) {
+            if (url) {
+                return '<div class="w-16 h-16 rounded-xl overflow-hidden border border-sky-100 bg-sky-50/40 shrink-0">' +
+                    '<img src="' + esc(url) + '" alt="' + label + '" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="this.style.display=\'none\'">' +
+                    '</div>';
+            }
+            return '<div class="w-16 h-16 rounded-xl border border-dashed border-sky-200/80 bg-sky-50/50 flex items-center justify-center shrink-0">' +
+                '<span class="text-[10px] font-semibold text-slate-400">' + label + '</span>' +
+                '</div>';
+        }
+
+        function renderUnitCards() {
+            var listEl = $('unitCardList');
+            var isFavTab = unitSubTab === 'fav';
+            if (!isFavTab && (!selectedUnit || !UNIT_ROSTER[selectedUnit])) {
+                listEl.innerHTML = '';
+                return;
+            }
+
+            var now = Date.now();
+            var cards = UNIT_CARDS.filter(function(card) {
                 if (isFavTab) {
                     if (!unitCardFavMap[card.id]) return false;
                 } else {
                     if (card.unit !== selectedUnit) return false;
-                    if (selectedMembers.length > 0 && selectedMembers.indexOf(card.member) === -1) {
-                        return false;
-                    }
+                    if (selectedMembers.length && selectedMembers.indexOf(card.member) === -1) return false;
                 }
-                var numRarity = Number(card.rarity);
-                if (selectedRarities.indexOf(numRarity) === -1) return false;
-                return true;
+                return selectedRarities.indexOf(Number(card.rarity)) !== -1;
             });
 
-            filteredCards.sort(function(a, b) {
-                var schA = findScheduleById(a.scheduleId);
-                var schB = findScheduleById(b.scheduleId);
-                var timeA = schA ? parseScheduleDate(schA.krDate).getTime() : 0;
-                var timeB = schB ? parseScheduleDate(schB.krDate).getTime() : 0;
-
-                if (unitSortOrder === 'rarity') {
-                    if (Number(b.rarity) !== Number(a.rarity)) {
-                        return Number(b.rarity) - Number(a.rarity);
-                    }
-                    return timeA - timeB;
-                }
-
-                if (timeA !== timeB) {
-                    return timeA - timeB;
-                }
-                return Number(b.rarity) - Number(a.rarity);
+            cards.sort(function(a, b) {
+                var sa = scheduleById[a.scheduleId], sb = scheduleById[b.scheduleId];
+                var byTime = (sa && sb) ? compareSchedules(sa, sb, now) : 0;
+                var byRarity = b.rarity - a.rarity;
+                return unitSortOrder === 'rarity' ? (byRarity || byTime) : (byTime || byRarity);
             });
 
-            if (filteredCards.length === 0) {
-                var emptyText = isFavTab
-                    ? '유닛별 보기에서 하트를 누른 카드 일정이 없습니다.'
-                    : '선택한 멤버·레어도 조건에 맞는 카드가 없습니다.';
-                cardListEl.innerHTML =
-                    '<div class="text-center py-8 bg-white rounded-2xl border border-sky-100">' +
-                    '   <i class="fa-regular fa-clone text-xl text-sky-200 mb-1.5"></i>' +
-                    '   <p class="text-xs text-slate-400 font-medium">' + emptyText + '</p>' +
-                    '</div>';
+            if (cards.length === 0) {
+                listEl.innerHTML = emptyState('fa-regular fa-clone', isFavTab
+                    ? '유닛 목록에서 하트를 누른 카드가 여기에 모여요.'
+                    : '선택한 멤버·레어도 조건에 맞는 카드가 없습니다.');
                 return;
             }
 
-            var html = '';
-            filteredCards.forEach(function(card) {
-                var numRarity = Number(card.rarity);
-                var sch = findScheduleById(card.scheduleId);
-                var schTitle = sch ? sch.title : '연결된 일정 정보 없음';
-                var dday = sch ? calculateDDay(sch.krDate, sch.endDate) : { text: '-', badgeClass: 'bg-slate-100 text-slate-500' };
-                var rarityLabel = '★' + numRarity;
-                var rarityPillClass = numRarity === 5
-                    ? 'bg-amber-50 text-amber-800 border border-amber-200/70'
-                    : (numRarity === 4 ? 'bg-sky-50 text-sky-800 border border-sky-200/70' : 'bg-slate-50 text-slate-600 border border-slate-200/70');
-                var isCardFav = !!unitCardFavMap[card.id];
-                var heartIcon = isCardFav ? 'fa-solid text-sky-500' : 'fa-regular text-slate-300';
-                var unitBadgeHtml = isFavTab
-                    ? '<span class="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-sky-50/80 text-sky-700 border border-sky-100 shrink-0">' + (UNIT_ROSTER[card.unit] ? UNIT_ROSTER[card.unit].label : card.unit) + '</span>'
+            listEl.innerHTML = cards.map(function(card) {
+                var sch = scheduleById[card.scheduleId];
+                var dday = sch ? getDDay(sch, now) : { text: '-', status: 'unknown', badgeClass: 'bg-slate-100 text-slate-500' };
+                var isFav = !!unitCardFavMap[card.id];
+                var unitBadge = isFavTab
+                    ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-sky-50/80 text-sky-700 border border-sky-100 shrink-0">' + esc(UNIT_ROSTER[card.unit] ? UNIT_ROSTER[card.unit].label : card.unit) + '</span>'
                     : '';
 
-                html +=
-                    '<div onclick="openDetailModal(\'' + card.scheduleId + '\')" class="bg-white rounded-2xl p-3 soft-card border border-sky-100 hover:border-sky-300 transition cursor-pointer flex items-center justify-between gap-2.5">' +
+                return '<div data-action="open" data-value="' + esc(card.scheduleId) + '" class="bg-white rounded-2xl p-3 soft-card border border-sky-100 hover:border-sky-300 transition cursor-pointer flex items-center justify-between gap-2.5' + (dday.status === 'past' ? ' opacity-60' : '') + '">' +
                         '<div class="flex items-center space-x-1.5 shrink-0">' +
                             renderCardThumb(card.imgBefore, '개화전') +
                             renderCardThumb(card.imgAfter, '개화후') +
                         '</div>' +
                         '<div class="min-w-0 flex-1">' +
                             '<div class="flex items-center space-x-1.5">' +
-                                '<span class="text-xs font-extrabold text-slate-800 truncate">' + card.member + '</span>' +
-                                '<span class="text-[10px] font-black px-1.5 py-0.2 rounded-md shrink-0 ' + rarityPillClass + '">' + rarityLabel + '</span>' +
-                                unitBadgeHtml +
+                                '<span class="text-xs font-extrabold text-slate-800 truncate">' + esc(card.member) + '</span>' +
+                                '<span class="text-[10px] font-black px-1.5 py-0.5 rounded-md shrink-0 ' + (RARITY_PILL[card.rarity] || RARITY_PILL[3]) + '">★' + card.rarity + '</span>' +
+                                unitBadge +
                             '</div>' +
-                            '<p class="text-[11px] font-semibold text-sky-800 truncate mt-0.5">' + schTitle + '</p>' +
+                            '<p class="text-[11px] font-semibold text-sky-800 truncate mt-0.5">' + esc(sch ? sch.title : '연결된 일정 정보 없음') + '</p>' +
                             '<div class="flex items-center space-x-1.5 mt-1">' +
-                                '<span class="text-[10px] font-bold px-2 py-0.2 rounded-full ' + dday.badgeClass + '">' + dday.text + '</span>' +
+                                '<span class="text-[10px] px-2 py-0.5 rounded-full shrink-0 ' + dday.badgeClass + '">' + dday.text + '</span>' +
                                 (sch ? '<span class="text-[10px] text-slate-400 truncate">' + formatDateRangeShort(sch.krDate, sch.endDate) + '</span>' : '') +
                             '</div>' +
                         '</div>' +
-                        '<div class="flex items-center space-x-1 shrink-0">' +
-                            '<button type="button" onclick="event.stopPropagation(); toggleUnitCardFav(\'' + card.id + '\')" aria-label="유닛 내 일정 저장" class="text-base p-1 text-sky-400 hover:text-sky-600 transition shrink-0">' +
-                                '<i class="' + heartIcon + ' fa-heart"></i>' +
-                            '</button>' +
-                            '<i class="fa-solid fa-chevron-right text-xs text-sky-200"></i>' +
-                        '</div>' +
+                        '<button type="button" data-action="card-fav" data-value="' + esc(card.id) + '" aria-label="카드 저장" aria-pressed="' + isFav + '" class="text-base p-1 text-sky-400 hover:text-sky-600 transition shrink-0">' +
+                            '<i class="' + (isFav ? 'fa-solid text-sky-500' : 'fa-regular text-slate-300') + ' fa-heart"></i>' +
+                        '</button>' +
                     '</div>';
-            });
-
-            cardListEl.innerHTML = html;
+            }).join('');
         }
 
-        function loadLocalStorageData() {
-            var favMap = {};
-            try {
-                var savedSchedules = localStorage.getItem('enstar_simple_dday_v6');
-                if (savedSchedules) {
-                    var parsed = JSON.parse(savedSchedules);
-                    if (Array.isArray(parsed)) {
-                        for (var i = 0; i < parsed.length; i++) {
-                            if (parsed[i] && parsed[i].isFav) {
-                                favMap[parsed[i].id] = true;
-                            }
-                        }
-                    }
-                }
-            } catch (e) {}
-
-            schedules = DEFAULT_PRESETS.map(function(preset) {
-                return Object.assign({}, preset, {
-                    isFav: !!favMap[preset.id]
+        // =====================================================================
+        //  상세 모달
+        // =====================================================================
+        function getScheduleCharacters(item) {
+            var cards = cardsBySchedule[item.id];
+            if (cards && cards.length) {
+                return cards.map(function(card) {
+                    return { name: card.member, rarity: Number(card.rarity), imgBefore: card.imgBefore || '', imgAfter: card.imgAfter || '' };
                 });
-            });
-
-            unitCardFavMap = {};
-            try {
-                var savedUnitFavs = localStorage.getItem('enstar_unit_card_favs_v1');
-                if (savedUnitFavs) {
-                    var parsedUnitFavs = JSON.parse(savedUnitFavs);
-                    if (parsedUnitFavs && typeof parsedUnitFavs === 'object' && !Array.isArray(parsedUnitFavs)) {
-                        unitCardFavMap = parsedUnitFavs;
-                    }
-                }
-            } catch (e) {}
-
-            saveLocalStorageData();
-            saveUnitCardFavs();
+            }
+            // 카드 데이터가 아직 없으면 이름만 표시 (레어도는 추측하지 않음)
+            return String(item.allChar || item.mainChar || '').split(',')
+                .map(function(s) { return s.trim(); })
+                .filter(Boolean)
+                .map(function(name) { return { name: name, rarity: 0, imgBefore: '', imgAfter: '' }; });
         }
 
-        function saveLocalStorageData() {
-            try {
-                localStorage.setItem('enstar_simple_dday_v6', JSON.stringify(schedules));
-            } catch (e) {}
-        }
-
-        function saveUnitCardFavs() {
-            try {
-                localStorage.setItem('enstar_unit_card_favs_v1', JSON.stringify(unitCardFavMap));
-            } catch (e) {}
-        }
-
-        function calculateDDay(startDateStr, endDateStr) {
-            var start = parseScheduleDate(startDateStr);
-            if (isNaN(start.getTime())) {
-                return { text: '-', status: 'unknown', badgeClass: 'bg-slate-100 text-slate-400' };
-            }
-
-            var end = endDateStr ? parseScheduleDate(endDateStr) : new Date(start.getTime());
-            if (isNaN(end.getTime())) {
-                end = new Date(start.getTime());
-            }
-
-            var now = new Date();
-
-            // 이미 종료 시각이 지난 경우
-            if (now >= end) {
-                return { text: '종료', status: 'past', badgeClass: 'bg-sky-50 text-sky-700 border border-sky-200/70 font-bold' };
-            }
-
-            // 진행 중인 경우 (아직 종료 시각 전)
-            if (now >= start && now < end) {
-                var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-                var endDayStart = new Date(end.getFullYear(), end.getMonth(), end.getDate(), 0, 0, 0, 0);
-                var diffDaysEnd = Math.round((endDayStart - todayStart) / (1000 * 60 * 60 * 24));
-                var text = diffDaysEnd === 0 ? '오늘 종료' : '진행 중 (D-' + diffDaysEnd + ')';
-                return { text: text, status: 'active', badgeClass: 'bg-emerald-500 text-white font-bold' };
-            }
-
-            // 시작 전인 경우
-            var todayDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-            var startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate(), 0, 0, 0, 0);
-            var diffDays = Math.round((startDay - todayDay) / (1000 * 60 * 60 * 24));
-            if (diffDays <= 0) diffDays = 1;
-            var badgeClass = 'bg-sky-400/90 text-white font-bold';
-            if (diffDays <= 7) badgeClass = 'bg-sky-600 text-white font-black';
-            return { text: 'D-' + diffDays, status: 'future', badgeClass: badgeClass };
-        }
-
-        function setFilter(filterType) {
-            activeFilter = filterType;
-            var buttons = document.querySelectorAll('.filter-btn');
-            for (var i = 0; i < buttons.length; i++) {
-                buttons[i].classList.remove('bg-sky-500', 'text-white', 'border-sky-200', 'shadow-2xs');
-                buttons[i].classList.add('bg-white', 'text-sky-800', 'border-sky-100');
-            }
-
-            var activeBtn = document.getElementById('filter-' + filterType);
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-white', 'text-sky-800', 'border-sky-100');
-                activeBtn.classList.add('bg-sky-500', 'text-white', 'border-sky-200', 'shadow-2xs');
-            }
-
-            var favSubBar = document.getElementById('favSubFilterBar');
-            if (filterType === 'fav') {
-                favSubBar.classList.remove('hidden');
-                favSubBar.classList.add('flex');
-            } else {
-                favSubBar.classList.add('hidden');
-                favSubBar.classList.remove('flex');
-                favTypeFilter = 'all';
-                updateFavTypeButtons();
-            }
-
-            renderSchedules();
-        }
-
-        function setFavType(type) {
-            favTypeFilter = type;
-            updateFavTypeButtons();
-            renderSchedules();
-        }
-
-        function updateFavTypeButtons() {
-            var types = ['all', 'event', 'scout'];
-            types.forEach(function(t) {
-                var btn = document.getElementById('fav-type-' + t);
-                if (!btn) return;
-                if (t === favTypeFilter) {
-                    btn.classList.remove('bg-white', 'text-sky-800', 'border', 'border-sky-100');
-                    btn.classList.add('bg-sky-500', 'text-white');
-                } else {
-                    btn.classList.remove('bg-sky-500', 'text-white');
-                    btn.classList.add('bg-white', 'text-sky-800', 'border', 'border-sky-100');
-                }
-            });
-        }
-
-        function renderSchedules() {
-            if (viewMode === 'unit') {
-                renderUnitCards();
-                return;
-            }
-
-            var listContainer = document.getElementById('scheduleList');
-
-            var filtered = schedules.filter(function(item) {
-                if (activeFilter === 'fav') {
-                    if (!item.isFav) return false;
-                    if (favTypeFilter !== 'all' && item.type !== favTypeFilter) return false;
-                }
-                if (activeFilter === 'event' && item.type !== 'event') return false;
-                if (activeFilter === 'scout' && item.type !== 'scout') return false;
-                return true;
-            });
-
-            filtered.sort(function(a, b) {
-                return parseScheduleDate(a.krDate) - parseScheduleDate(b.krDate);
-            });
-
-            if (filtered.length === 0) {
-                listContainer.innerHTML =
-                    '<div class="text-center py-10 bg-white rounded-2xl border border-sky-100">' +
-                    '   <i class="fa-solid fa-calendar-xmark text-2xl text-sky-200 mb-2"></i>' +
-                    '   <p class="text-xs text-slate-400 font-medium">표시할 일정이 없습니다.</p>' +
-                    '</div>';
-                return;
-            }
-
-            var htmlContent = '';
-            for (var i = 0; i < filtered.length; i++) {
-                var item = filtered[i];
-                var dday = calculateDDay(item.krDate, item.endDate);
-                var isEvent = item.type === 'event';
-                var tagColor = isEvent ? 'bg-sky-50 text-sky-700 border border-sky-200/60' : 'bg-indigo-50/80 text-indigo-700 border border-indigo-200/60';
-                var tagLabel = isEvent ? '이벤트' : '스카우트';
-                var heartIcon = item.isFav ? 'fa-solid text-sky-500' : 'fa-regular text-slate-300';
-                var dateRangeText = formatDateRangeShort(item.krDate, item.endDate);
-                var bannerHtml = (item.banner && item.banner.trim() !== '')
-                    ? '<img src="' + item.banner + '" alt="' + item.title + '" class="w-full h-full object-contain rounded-none" onerror="this.style.display=\'none\';">'
-                    : '<div class="w-full h-full flex items-center justify-center text-[10px] font-bold text-sky-400 bg-sky-50 rounded-none">BANNER</div>';
-
-                htmlContent +=
-                    '<div onclick="openDetailModal(\'' + item.id + '\')" class="bg-white rounded-2xl p-2.5 soft-card border border-sky-100 hover:border-sky-300 transition cursor-pointer flex items-center gap-3 active:scale-[0.99]">' +
-                        '<div class="w-32 aspect-[2/1] rounded-none overflow-hidden border border-sky-100 bg-sky-50/50 shrink-0 flex items-center justify-center">' +
-                            bannerHtml +
+        function renderModalCharacters(item) {
+            var label = isModalBloomedView ? '개화후 준비중' : '개화전 준비중';
+            $('detailCharGrid').innerHTML = getScheduleCharacters(item).map(function(ch) {
+                var url = isModalBloomedView ? (ch.imgAfter || ch.imgBefore) : (ch.imgBefore || ch.imgAfter);
+                var art = url
+                    ? '<img src="' + esc(url) + '" alt="' + esc(ch.name) + '" decoding="async" class="w-full h-full object-contain" onerror="this.style.display=\'none\'">'
+                    : '<div class="w-full h-full flex flex-col items-center justify-center p-1.5 text-center bg-sky-50/60">' +
+                        '<i class="fa-regular fa-image text-base text-sky-200 mb-1"></i>' +
+                        '<span class="text-[10px] font-semibold text-slate-400">' + label + '</span>' +
+                      '</div>';
+                var badge = ch.rarity
+                    ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded shrink-0 ' + (RARITY_PILL[ch.rarity] || RARITY_PILL[3]) + '">★' + ch.rarity + '</span>'
+                    : '';
+                return '<div class="border border-sky-100 bg-white overflow-hidden soft-card flex flex-col">' +
+                        '<div class="aspect-[3/4] w-full bg-sky-50/40 overflow-hidden flex items-center justify-center">' + art + '</div>' +
+                        '<div class="px-1.5 py-1 flex items-center justify-center gap-1 min-w-0">' + badge +
+                            '<p class="text-[11px] font-bold text-slate-800 truncate">' + esc(ch.name) + '</p>' +
                         '</div>' +
-                        '<div class="min-w-0 flex-1">' +
-                            '<div class="flex items-center justify-between gap-1">' +
-                                '<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md shrink-0 ' + tagColor + '">' + tagLabel + '</span>' +
-                                '<div class="flex items-center gap-1 shrink-0">' +
-                                    '<span class="text-[11px] px-2 py-0.5 rounded-full shrink-0 ' + dday.badgeClass + '">' + dday.text + '</span>' +
-                                    '<button type="button" onclick="event.stopPropagation(); toggleFav(\'' + item.id + '\')" aria-label="내 일정 저장" class="text-sm p-0.5 text-sky-400 hover:text-sky-600 transition shrink-0">' +
-                                        '<i class="' + heartIcon + ' fa-heart"></i>' +
-                                    '</button>' +
-                                '</div>' +
-                            '</div>' +
-                            '<h3 class="text-xs font-extrabold text-slate-800 truncate mt-1">' + item.title + '</h3>' +
-                            '<p class="text-[11px] text-slate-500 font-semibold truncate mt-0.5">' + dateRangeText + '</p>' +
-                        '</div>' +
-                        '<i class="fa-solid fa-chevron-right text-xs text-sky-200 shrink-0 pr-0.5"></i>' +
                     '</div>';
-            }
-
-            listContainer.innerHTML = htmlContent;
-        }
-
-        function syncModalBloomUI() {
-            var btnAfter = document.getElementById('btnBloomAfter');
-            var btnBefore = document.getElementById('btnBloomBefore');
-            if (!btnAfter || !btnBefore) return;
-
-            if (isModalBloomedView) {
-                btnAfter.className = 'px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-sky-500 text-white shadow-2xs transition';
-                btnBefore.className = 'px-2 py-0.5 rounded-md text-[11px] font-extrabold text-slate-500 hover:text-sky-700 transition';
-            } else {
-                btnAfter.className = 'px-2 py-0.5 rounded-md text-[11px] font-extrabold text-slate-500 hover:text-sky-700 transition';
-                btnBefore.className = 'px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-sky-500 text-white shadow-2xs transition';
-            }
+            }).join('');
         }
 
         function setModalBloomMode(bloomed) {
-            isModalBloomedView = Boolean(bloomed);
-            syncModalBloomUI();
-            if (currentModalScheduleId) {
-                var item = findScheduleById(currentModalScheduleId);
-                if (item) renderModalCharacterPhotos(item);
-            }
+            isModalBloomedView = bloomed;
+            setOn($('btnBloomAfter'), bloomed, STYLE.bloom);
+            setOn($('btnBloomBefore'), !bloomed, STYLE.bloom);
+            var item = scheduleById[currentModalScheduleId];
+            if (item) renderModalCharacters(item);
         }
 
-        function getScheduleCharacterPhotos(item) {
-            var matched = UNIT_CARDS.filter(function(card) {
-                return card.scheduleId === item.id;
-            });
-
-            if (matched.length > 0) {
-                matched.sort(function(a, b) {
-                    return Number(b.rarity) - Number(a.rarity);
-                });
-                return matched.map(function(card) {
-                    return {
-                        name: card.member,
-                        rarity: Number(card.rarity || 0),
-                        imgBefore: card.imgBefore || '',
-                        imgAfter: card.imgAfter || ''
-                    };
-                });
-            }
-
-            var rawChars = (item.allChar || item.mainChar || '')
-                .split(',')
-                .map(function(s) { return s.trim(); })
-                .filter(Boolean);
-
-            return rawChars.map(function(name, idx) {
-                var inferredRarity = (name === item.mainChar || idx === 0) ? 5 : 3;
-                return {
-                    name: name,
-                    rarity: inferredRarity,
-                    imgBefore: '',
-                    imgAfter: ''
-                };
-            });
-        }
-
-        function renderModalCharacterPhotos(item) {
-            var grid = document.getElementById('detailCharGrid');
-            if (!grid || !item) return;
-
-            var chars = getScheduleCharacterPhotos(item).slice(0, 6);
-            var placeholderLabel = isModalBloomedView ? '각후 준비중' : '각전 준비중';
-            var html = '';
-
-            for (var i = 0; i < 6; i++) {
-                var ch = chars[i];
-                if (!ch) {
-                    html +=
-                        '<div class="rounded-none border border-dashed border-sky-200/80 bg-sky-50/40 flex flex-col overflow-hidden">' +
-                            '<div class="aspect-[3/4] w-full flex items-center justify-center rounded-none">' +
-                                '<span class="text-[10px] font-semibold text-sky-200">빈칸</span>' +
-                            '</div>' +
-                            '<div class="px-1.5 py-1 text-center">' +
-                                '<p class="text-[11px] font-medium text-slate-300">-</p>' +
-                            '</div>' +
-                        '</div>';
-                    continue;
-                }
-
-                var rarityNum = Number(ch.rarity || 0);
-                var rarityBadge = rarityNum > 0
-                    ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded shrink-0 ' +
-                      (rarityNum === 5
-                        ? 'bg-amber-100 text-amber-900'
-                        : (rarityNum === 4 ? 'bg-sky-100 text-sky-900' : 'bg-slate-100 text-slate-600')) +
-                      '">★' + rarityNum + '</span>'
-                    : '';
-
-                var imgUrl = isModalBloomedView ? (ch.imgAfter || ch.imgBefore || '') : (ch.imgBefore || ch.imgAfter || '');
-                var artHtml = imgUrl
-                    ? '<img src="' + imgUrl + '" alt="' + ch.name + '" class="w-full h-full object-contain rounded-none" onerror="this.style.display=\'none\';">'
-                    : '<div class="w-full h-full flex flex-col items-center justify-center p-1.5 text-center bg-sky-50/60 rounded-none">' +
-                      '   <i class="fa-regular fa-image text-base text-sky-200 mb-1"></i>' +
-                      '   <span class="text-[10px] font-semibold text-slate-400">' + placeholderLabel + '</span>' +
-                      '</div>';
-
-                html +=
-                    '<div class="rounded-none border border-sky-100 bg-white overflow-hidden soft-card flex flex-col">' +
-                        '<div class="aspect-[3/4] w-full bg-sky-50/40 overflow-hidden rounded-none flex items-center justify-center">' +
-                            artHtml +
-                        '</div>' +
-                        '<div class="px-1.5 py-1 flex items-center justify-center gap-1 min-w-0">' +
-                            rarityBadge +
-                            '<p class="text-[11px] font-bold text-slate-800 truncate">' + ch.name + '</p>' +
-                        '</div>' +
-                    '</div>';
-            }
-
-            grid.innerHTML = html;
+        function showBannerPlaceholder(show) {
+            $('detailBannerImg').classList.toggle('hidden', show);
+            $('detailBannerPlaceholder').classList.toggle('hidden', !show);
         }
 
         function openDetailModal(id) {
-            var item = findScheduleById(id);
+            var item = scheduleById[id];
             if (!item) return;
-
             currentModalScheduleId = id;
-            isModalBloomedView = true;
-            syncModalBloomUI();
 
-            var dday = calculateDDay(item.krDate, item.endDate);
-            var bannerContainer = document.getElementById('detailBannerContainer');
-            var bannerImg = document.getElementById('detailBannerImg');
-
-            if (item.banner && item.banner.trim() !== "") {
-                bannerImg.style.display = 'block';
-                bannerImg.src = item.banner;
-                bannerContainer.classList.remove('hidden');
+            var img = $('detailBannerImg');
+            if (item.banner) {
+                showBannerPlaceholder(false);
+                img.src = item.banner;
             } else {
-                bannerContainer.classList.add('hidden');
+                img.removeAttribute('src');
+                showBannerPlaceholder(true);
             }
 
             var isEvent = item.type === 'event';
-            var typeBadge = document.getElementById('detailTypeBadge');
-            typeBadge.innerText = isEvent ? '이벤트' : '스카우트';
+            var typeBadge = $('detailTypeBadge');
+            typeBadge.textContent = isEvent ? '이벤트' : '스카우트';
             typeBadge.className = 'inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mb-1 ' +
                 (isEvent ? 'bg-sky-50 text-sky-700 border border-sky-200/60' : 'bg-indigo-50/80 text-indigo-700 border border-indigo-200/60');
 
-            var dateRangeText = item.endDate ? item.krDate + ' ~ ' + item.endDate : item.krDate;
+            $('detailTitle').textContent = item.title;
+            $('detailKrDate').textContent = item.endDate ? item.krDate + ' ~ ' + item.endDate : item.krDate;
 
-            document.getElementById('detailTitle').innerText = item.title;
-            document.getElementById('detailKrDate').innerText = dateRangeText;
-
-            var badge = document.getElementById('detailBadge');
-            badge.innerText = dday.text;
+            var dday = getDDay(item, Date.now());
+            var badge = $('detailBadge');
+            badge.textContent = dday.text;
             badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full shadow-sm shrink-0 ' + dday.badgeClass;
 
-            renderModalCharacterPhotos(item);
-            openModal('detailModal');
+            setModalBloomMode(true);   // 열 때마다 개화후로 시작 (캐릭터도 여기서 렌더)
+            $('detailModal').classList.remove('hidden');
+            document.body.classList.add('modal-open');
         }
 
-        function toggleFav(id) {
-            for (var i = 0; i < schedules.length; i++) {
-                if (schedules[i].id === id) {
-                    schedules[i].isFav = !schedules[i].isFav;
-                    break;
-                }
+        function closeDetailModal() {
+            currentModalScheduleId = null;
+            $('detailModal').classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        // =====================================================================
+        //  이벤트 (위임 방식: onclick 문자열·따옴표 이스케이프 불필요)
+        // =====================================================================
+        var ACTIONS = {
+            'mode': function(v) { viewMode = v; render(); },
+            'filter': function(v) {
+                activeFilter = v;
+                if (v !== 'fav') favTypeFilter = 'all';
+                render();
+            },
+            'fav-type': function(v) { favTypeFilter = v; render(); },
+            'unit-tab': function(v) {
+                unitSubTab = v;
+                selectedMembers = [];
+                selectedRarities = ALL_RARITIES.slice();
+                render();
+            },
+            'unit': function(v) {
+                if (!UNIT_ROSTER[v]) return;
+                unitSubTab = 'browse';
+                selectedUnit = v;
+                selectedMembers = [];
+                selectedRarities = ALL_RARITIES.slice();
+                render();
+            },
+            'back-unit': function() { selectedUnit = null; selectedMembers = []; render(); },
+            'reset-unit': function() { selectedMembers = []; selectedRarities = ALL_RARITIES.slice(); render(); },
+            'member': function(v) {
+                var idx = selectedMembers.indexOf(v);
+                if (idx === -1) selectedMembers.push(v); else selectedMembers.splice(idx, 1);
+                render();
+            },
+            'sort': function(v) { unitSortOrder = v; render(); },
+            'fav': toggleFav,
+            'card-fav': toggleUnitCardFav,
+            'open': openDetailModal,
+            'bloom': function(v) { setModalBloomMode(v === 'after'); },
+            'close-modal': closeDetailModal
+        };
+
+        document.addEventListener('click', function(e) {
+            if (e.target.id === 'detailModal') {   // 배경 클릭
+                closeDetailModal();
+                return;
             }
-            saveLocalStorageData();
-            renderSchedules();
-        }
-
-        function openModal(id) {
-            document.getElementById(id).classList.remove('hidden');
-        }
-
-        function closeModal(id) {
-            if (id === 'detailModal') {
-                currentModalScheduleId = null;
+            var el = e.target.closest('[data-action]');
+            if (el && ACTIONS[el.dataset.action]) {
+                ACTIONS[el.dataset.action](el.dataset.value);
             }
-            document.getElementById(id).classList.add('hidden');
-        }
+        });
 
-        function closeModalOnBg(e, modalId) {
-            if (e.target.id === modalId) {
-                closeModal(modalId);
+        document.addEventListener('change', function(e) {
+            var r = Number(e.target.dataset && e.target.dataset.rarity);
+            if (!r) return;
+            var idx = selectedRarities.indexOf(r);
+            if (e.target.checked && idx === -1) selectedRarities.push(r);
+            if (!e.target.checked && idx !== -1) selectedRarities.splice(idx, 1);
+            render();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && currentModalScheduleId) closeDetailModal();
+        });
+
+        // =====================================================================
+        //  시작
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', function() {
+            try {
+                $('detailBannerImg').onerror = function() { showBannerPlaceholder(true); };
+                initData();
+                renderUnitGrid();
+                render();
+                // 자정·시작 시각이 지나면 D-Day가 바뀌므로 1분마다 갱신 (모달 열려 있을 땐 건너뜀)
+                setInterval(function() { if (!currentModalScheduleId) render(); }, 60 * 1000);
+            } catch (err) {
+                console.error(err);
+                $('scheduleList').innerHTML = emptyState('fa-solid fa-triangle-exclamation', '일정을 불러오는 중 문제가 생겼어요. 새로고침해 주세요!');
             }
-        }
+        });
     </script>
 </body>
 </html>
