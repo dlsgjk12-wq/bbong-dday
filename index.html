@@ -210,9 +210,6 @@
                         <label class="flex items-center gap-1.5 cursor-pointer select-none">
                             <input type="checkbox" id="exportUseMark" checked class="accent-sky-500 w-4 h-4">형광펜 표시
                         </label>
-                        <label class="flex items-center gap-1.5 cursor-pointer select-none">
-                            <input type="checkbox" id="exportUseDday" checked class="accent-sky-500 w-4 h-4">D-Day 표시
-                        </label>
                     </div>
                     <button type="button" data-action="ex-make" id="exportMakeBtn" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white font-bold text-sm transition"></button>
                 </div>
@@ -1493,11 +1490,10 @@
         }
 
         function drawExportCanvas(items, banners, opt) {
-            // 카드: 윗줄 제목·D-Day / 아래 왼쪽 배너, 오른쪽 날짜·멤버
+            // 카드: 윗줄 제목·종류 / 아래 왼쪽 배너, 오른쪽 날짜·멤버
             var PAD = 20, GAP = 10, CARD_W = 420, IN = 12, BANNER_W = 156, HEAD = 42, FOOT = 28, ROW = 21, TOP = 40;
             var INFO_W = CARD_W - IN * 2 - BANNER_W - 12;
             var MAX_RATIO = 1.7;   // 세로가 가로의 1.7배를 넘으면 열을 늘림
-            var now = Date.now();
             var canvas = document.createElement('canvas');
             var ctx = canvas.getContext('2d');
 
@@ -1524,9 +1520,7 @@
             ctx.fillStyle = '#f4f9ff';
             ctx.fillRect(0, 0, W, H);
 
-            var d = new Date(now + KST_OFFSET_MS).toISOString().slice(0, 10).replace(/-/g, '.');
             drawText(ctx, '내 미래시 일정', PAD, PAD + 13, 22, 800, '#082f49');
-            drawText(ctx, d + ' 기준', W - PAD, PAD + 17, 12, 600, '#64748b', 'right');
 
             var y = PAD + HEAD;
             items.forEach(function(item, i) {
@@ -1541,16 +1535,13 @@
                 ctx.lineWidth = 1;
                 ctx.stroke();
 
-                // 제목 + D-Day
-                var ddW = 0;
-                if (opt.dday) {
-                    var dd = getDDay(item, now);
-                    ddW = 8 + drawPill(ctx, dd.text, right, y + 21, {
-                        size: 12, weight: 800, pad: 9, h: 20, r: 10, right: true, color: '#ffffff',
-                        bg: dd.status === 'active' ? '#059669' : (dd.status === 'future' ? '#0284c7' : '#64748b')
-                    });
-                }
-                drawFitText(ctx, item.title, left, y + 21, CARD_W - IN * 2 - ddW, 16, 800, '#1e293b');
+                // 제목 + 종류
+                var isEvent = item.type === 'event';
+                var tagW = 8 + drawPill(ctx, isEvent ? '이벤트' : '스카우트', right, y + 21, {
+                    size: 11, weight: 700, pad: 6, h: 18, r: 5, right: true,
+                    bg: isEvent ? '#f0f9ff' : '#eef2ff', border: isEvent ? '#bae6fd' : '#c7d2fe', color: isEvent ? '#0369a1' : '#4338ca'
+                });
+                drawFitText(ctx, item.title, left, y + 21, CARD_W - IN * 2 - tagW, 16, 800, '#1e293b');
 
                 // 배너
                 var by = y + TOP, bh = BANNER_W / 2, b = banners[i];
@@ -1568,13 +1559,9 @@
                 }
                 ctx.restore();
 
-                // 날짜 + 종류
-                var ix = left + BANNER_W + 12, isEvent = item.type === 'event';
+                // 날짜
+                var ix = left + BANNER_W + 12;
                 drawText(ctx, formatDateRangeShort(item.krDate, item.endDate).replace(/20(\d\d)\//g, '$1.').replace(/\//g, '.'), ix, by + 8, 13, 600, '#64748b');
-                drawPill(ctx, isEvent ? '이벤트' : '스카우트', right, by + 8, {
-                    size: 11, weight: 700, pad: 6, h: 18, r: 5, right: true,
-                    bg: isEvent ? '#f0f9ff' : '#eef2ff', border: isEvent ? '#bae6fd' : '#c7d2fe', color: isEvent ? '#0369a1' : '#4338ca'
-                });
 
                 // 멤버
                 layouts[i].forEach(function(row, ri) {
@@ -1609,7 +1596,7 @@
             var items = exportSchedules().filter(function(item) { return exportPicked[item.id]; });
             if (!items.length) return;
             var job = ++exportJob;
-            var opt = { mark: $('exportUseMark').checked, dday: $('exportUseDday').checked };
+            var opt = { mark: $('exportUseMark').checked };
 
             exportBlob = null;
             $('exportImg').classList.add('hidden');
@@ -1620,7 +1607,7 @@
             showExportStep('preview');
 
             // 캔버스는 웹폰트를 기다려 주지 않으므로 필요한 글자를 먼저 불러옴
-            var text = '내 미래시 일정 기준 카드 배너 준비중 이벤트 스카우트 진행 중 오늘 종료 앙스타 한섭 D-Day★0123456789./~()' +
+            var text = '내 미래시 일정 기준 카드 배너 준비중 이벤트 스카우트 앙스타 한섭 D-Day★0123456789./~()' +
                 items.map(function(item) { return item.title + item.allChar; }).join('');
             var fonts = document.fonts
                 ? Promise.race([
