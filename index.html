@@ -1479,40 +1479,40 @@
             var rows = [];
             exportMembers(item).forEach(function(m) {
                 var last = rows[rows.length - 1];
-                ctx.font = '700 14px ' + EXPORT_FONT;
-                var w = ctx.measureText(m.name).width + 14;
-                var indent = m.rarity ? 34 : 0;
-                if (!last || last.rarity !== m.rarity || last.w + w > maxW) {
+                ctx.font = '700 13px ' + EXPORT_FONT;
+                var w = ctx.measureText(m.name).width + 10;
+                var indent = m.rarity ? 26 : 0;
+                if (!last || last.rarity !== m.rarity || last.w + w > maxW + 5) {
                     last = { rarity: m.rarity, first: !last || last.rarity !== m.rarity, indent: indent, w: indent, items: [] };
                     rows.push(last);
                 }
                 last.items.push(m);
-                last.w += w + 4;
+                last.w += w + 2;
             });
             return rows;
         }
 
         function drawExportCanvas(items, banners, opt) {
-            var cols = items.length <= 3 ? 1 : (items.length <= 8 ? 2 : 3);
-            var PAD = 22, GAP = 14, CARD_W = cols === 1 ? 420 : 331, HEAD = 48, FOOT = 34, ROW = 25;
-            var W = PAD * 2 + CARD_W * cols + GAP * (cols - 1);
+            // 카드: 윗줄 제목·D-Day / 아래 왼쪽 배너, 오른쪽 날짜·멤버
+            var PAD = 20, GAP = 10, CARD_W = 420, IN = 12, BANNER_W = 156, HEAD = 42, FOOT = 28, ROW = 21, TOP = 40;
+            var INFO_W = CARD_W - IN * 2 - BANNER_W - 12;
+            var MAX_RATIO = 1.7;   // 세로가 가로의 1.7배를 넘으면 열을 늘림
             var now = Date.now();
             var canvas = document.createElement('canvas');
             var ctx = canvas.getContext('2d');
 
-            // 배너가 잘리지 않도록 가장 세로로 긴 배너에 높이를 맞춤
-            var ratio = 3;
-            banners.forEach(function(b) { if (b) ratio = Math.min(ratio, b.naturalWidth / b.naturalHeight); });
-            if (!banners.some(Boolean)) ratio = 2.5;
-            var bannerH = Math.round(CARD_W / Math.max(ratio, 1.6));
-
-            var layouts = items.map(function(item) { return layoutExportRows(ctx, item, CARD_W - 28); });
-            var lineH = [];
-            layouts.forEach(function(rows, i) {
-                var r = Math.floor(i / cols);
-                lineH[r] = Math.max(lineH[r] || 0, bannerH + 86 + rows.length * ROW + 10);
-            });
-            var H = PAD * 2 + HEAD + FOOT + GAP * (lineH.length - 1) + lineH.reduce(function(a, b) { return a + b; }, 0);
+            var layouts = items.map(function(item) { return layoutExportRows(ctx, item, INFO_W); });
+            var cols = 0, W, H, lineH;
+            do {
+                cols++;
+                lineH = [];
+                layouts.forEach(function(rows, i) {
+                    var r = Math.floor(i / cols);
+                    lineH[r] = Math.max(lineH[r] || 0, TOP + Math.max(BANNER_W / 2, 20 + rows.length * ROW) + IN);
+                });
+                W = PAD * 2 + CARD_W * cols + GAP * (cols - 1);
+                H = PAD * 2 + HEAD + FOOT + GAP * (lineH.length - 1) + lineH.reduce(function(a, b) { return a + b; }, 0);
+            } while (H / W > MAX_RATIO && cols < items.length);
 
             // 아이폰 캔버스 한도(약 1,670만 픽셀)를 넘지 않게 배율 조절
             var scale = Math.min(2, Math.sqrt(16000000 / (W * H)));
@@ -1525,61 +1525,68 @@
             ctx.fillRect(0, 0, W, H);
 
             var d = new Date(now + KST_OFFSET_MS).toISOString().slice(0, 10).replace(/-/g, '.');
-            drawText(ctx, '내 미래시 일정', PAD, PAD + 15, 24, 800, '#082f49');
-            drawText(ctx, d + ' 기준', W - PAD, PAD + 20, 12, 600, '#64748b', 'right');
+            drawText(ctx, '내 미래시 일정', PAD, PAD + 13, 22, 800, '#082f49');
+            drawText(ctx, d + ' 기준', W - PAD, PAD + 17, 12, 600, '#64748b', 'right');
 
             var y = PAD + HEAD;
             items.forEach(function(item, i) {
                 var col = i % cols, line = Math.floor(i / cols);
                 if (i && col === 0) y += lineH[line - 1] + GAP;
-                var x = PAD + col * (CARD_W + GAP), h = lineH[line], left = x + 14, inner = CARD_W - 28;
+                var x = PAD + col * (CARD_W + GAP), h = lineH[line], left = x + IN, right = x + CARD_W - IN;
 
-                ctx.save();
-                roundRectPath(ctx, x, y, CARD_W, h, 16);
+                roundRectPath(ctx, x, y, CARD_W, h, 14);
                 ctx.fillStyle = '#ffffff';
                 ctx.fill();
-                ctx.clip();
-                ctx.fillStyle = '#e8f5ff';
-                ctx.fillRect(x, y, CARD_W, bannerH);
-                var b = banners[i];
-                if (b) {
-                    var s = Math.min(CARD_W / b.naturalWidth, bannerH / b.naturalHeight);
-                    var bw = b.naturalWidth * s, bh = b.naturalHeight * s;
-                    ctx.drawImage(b, x + (CARD_W - bw) / 2, y + (bannerH - bh) / 2, bw, bh);
-                } else {
-                    drawFitText(ctx, item.title, x + CARD_W / 2, y + bannerH / 2, inner, 16, 800, '#0284c7', 'center');
-                }
-                ctx.restore();
-                roundRectPath(ctx, x, y, CARD_W, h, 16);
                 ctx.strokeStyle = '#d3eaff';
                 ctx.lineWidth = 1;
                 ctx.stroke();
 
-                var isEvent = item.type === 'event', ty = y + bannerH + 22;
-                drawPill(ctx, isEvent ? '이벤트' : '스카우트', left, ty, {
-                    size: 11, weight: 700, pad: 7, h: 19, r: 6,
-                    bg: isEvent ? '#f0f9ff' : '#eef2ff', border: isEvent ? '#bae6fd' : '#c7d2fe', color: isEvent ? '#0369a1' : '#4338ca'
-                });
+                // 제목 + D-Day
+                var ddW = 0;
                 if (opt.dday) {
                     var dd = getDDay(item, now);
-                    drawPill(ctx, dd.text, x + CARD_W - 14, ty, {
-                        size: 12, weight: 800, pad: 10, h: 20, r: 10, right: true, color: '#ffffff',
-                        bg: dd.status === 'active' ? '#059669' : (dd.status === 'future' ? '#0284c7' : '#94a3b8')
+                    ddW = 8 + drawPill(ctx, dd.text, right, y + 21, {
+                        size: 12, weight: 800, pad: 9, h: 20, r: 10, right: true, color: '#ffffff',
+                        bg: dd.status === 'active' ? '#059669' : (dd.status === 'future' ? '#0284c7' : '#64748b')
                     });
                 }
-                drawFitText(ctx, item.title, left, ty + 27, inner, 16, 800, '#1e293b');
-                drawText(ctx, formatDateRangeShort(item.krDate, item.endDate), left, ty + 47, 13, 600, '#64748b');
+                drawFitText(ctx, item.title, left, y + 21, CARD_W - IN * 2 - ddW, 16, 800, '#1e293b');
 
+                // 배너
+                var by = y + TOP, bh = BANNER_W / 2, b = banners[i];
+                ctx.save();
+                roundRectPath(ctx, left, by, BANNER_W, bh, 6);
+                ctx.fillStyle = '#e8f5ff';
+                ctx.fill();
+                ctx.clip();
+                if (b) {
+                    var s = Math.min(BANNER_W / b.naturalWidth, bh / b.naturalHeight);
+                    var iw = b.naturalWidth * s, ih = b.naturalHeight * s;
+                    ctx.drawImage(b, left + (BANNER_W - iw) / 2, by + (bh - ih) / 2, iw, ih);
+                } else {
+                    drawText(ctx, '배너 준비중', left + BANNER_W / 2, by + bh / 2, 12, 700, '#0369a1', 'center');
+                }
+                ctx.restore();
+
+                // 날짜 + 종류
+                var ix = left + BANNER_W + 12, isEvent = item.type === 'event';
+                drawText(ctx, formatDateRangeShort(item.krDate, item.endDate).replace(/20(\d\d)\//g, '$1.').replace(/\//g, '.'), ix, by + 8, 13, 600, '#64748b');
+                drawPill(ctx, isEvent ? '이벤트' : '스카우트', right, by + 8, {
+                    size: 11, weight: 700, pad: 6, h: 18, r: 5, right: true,
+                    bg: isEvent ? '#f0f9ff' : '#eef2ff', border: isEvent ? '#bae6fd' : '#c7d2fe', color: isEvent ? '#0369a1' : '#4338ca'
+                });
+
+                // 멤버
                 layouts[i].forEach(function(row, ri) {
-                    var ry = ty + 74 + ri * ROW, nx = left + row.indent;
+                    var ry = by + 30 + ri * ROW, nx = ix + row.indent;
                     if (row.rarity && row.first) {
-                        drawText(ctx, '★' + row.rarity, left, ry, 12, 800, { 5: '#b45309', 4: '#0369a1' }[row.rarity] || '#64748b');
+                        drawText(ctx, '★' + row.rarity, ix, ry, 12, 800, { 5: '#b45309', 4: '#0369a1' }[row.rarity] || '#64748b');
                     }
                     row.items.forEach(function(m) {
                         var on = opt.mark && exportMarks[m.id];
                         nx += drawPill(ctx, m.name, nx, ry, {
-                            size: 14, weight: on ? 700 : 600, pad: 6, h: 20, r: 5, bg: on ? '#fff08a' : '', color: on ? '#1e293b' : '#334155'
-                        }) + 4;
+                            size: 13, weight: on ? 700 : 600, pad: 5, h: 19, r: 5, bg: on ? '#fff08a' : '', color: on ? '#1e293b' : '#334155'
+                        }) + 2;
                     });
                 });
             });
@@ -1613,7 +1620,7 @@
             showExportStep('preview');
 
             // 캔버스는 웹폰트를 기다려 주지 않으므로 필요한 글자를 먼저 불러옴
-            var text = '내 미래시 일정 기준 카드 이벤트 스카우트 진행 중 오늘 종료 앙스타 한섭 D-Day★0123456789./~()' +
+            var text = '내 미래시 일정 기준 카드 배너 준비중 이벤트 스카우트 진행 중 오늘 종료 앙스타 한섭 D-Day★0123456789./~()' +
                 items.map(function(item) { return item.title + item.allChar; }).join('');
             var fonts = document.fonts
                 ? Promise.race([
@@ -1639,7 +1646,7 @@
                         $('exportImg').src = exportUrl;
                         $('exportImg').classList.remove('hidden');
                         $('exportSaveBtn').disabled = false;
-                        $('exportStatus').textContent = failed ? '배너 ' + failed + '개를 불러오지 못해 제목으로 대신했어요.' : '';
+                        $('exportStatus').textContent = failed ? '배너 ' + failed + '개를 불러오지 못해 빈칸으로 두었어요.' : '';
                         $('exportStatus').classList.toggle('hidden', !failed);
                         var canShare = false;
                         try { canShare = !!(navigator.canShare && navigator.canShare({ files: [exportFile()] })); } catch (e) {}
