@@ -184,25 +184,25 @@
     </div>
 
     <!-- 이미지 옵션: 고르기·미리보기 화면이 함께 쓰고, 화면이 바뀔 때 옮겨 붙임 -->
-    <div id="exportOptions" class="space-y-2.5">
-        <div class="grid grid-cols-2 gap-1 bg-sky-50 p-1 rounded-xl border border-sky-100 text-xs font-bold" role="group" aria-label="묶는 방식">
-            <button type="button" data-action="ex-mode" data-value="turn" id="ex-mode-turn" class="py-1.5 rounded-lg transition">턴별</button>
-            <button type="button" data-action="ex-mode" data-value="type" id="ex-mode-type" class="py-1.5 rounded-lg transition">종류별</button>
+    <div id="exportOptions" class="flex items-center justify-between gap-2">
+        <div class="flex gap-1 bg-sky-50 p-1 rounded-xl border border-sky-100 text-xs font-bold" role="group" aria-label="묶는 방식">
+            <button type="button" data-action="ex-mode" data-value="turn" id="ex-mode-turn" class="px-3 py-1.5 rounded-lg transition">턴별</button>
+            <button type="button" data-action="ex-mode" data-value="type" id="ex-mode-type" class="px-3 py-1.5 rounded-lg transition">종류별</button>
         </div>
-        <div class="flex items-center gap-5 text-xs font-bold text-slate-700">
+        <div class="flex items-center gap-3 text-xs font-bold text-slate-700 shrink-0">
             <label class="flex items-center gap-1.5 cursor-pointer select-none">
-                <input type="checkbox" id="exportUseMark" checked class="accent-sky-500 w-4 h-4">형광펜 표시
+                <input type="checkbox" id="exportUseMark" checked class="accent-sky-500 w-4 h-4">형광펜
             </label>
             <label class="flex items-center gap-1.5 cursor-pointer select-none">
-                <input type="checkbox" id="exportUseBanner" checked class="accent-sky-500 w-4 h-4">배너 표시
+                <input type="checkbox" id="exportUseBanner" checked class="accent-sky-500 w-4 h-4">배너
             </label>
         </div>
     </div>
 
     <!-- 이미지 만들기 모달 -->
     <div id="exportModal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
-        <div class="bg-white rounded-2xl w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-sky-100">
-            <div class="px-4 pt-3.5 pb-2 flex items-start justify-between gap-2 shrink-0">
+        <div class="bg-white rounded-2xl w-full max-w-md max-h-[min(88%,620px)] flex flex-col overflow-hidden shadow-2xl border border-sky-100">
+            <div class="px-4 pt-3 pb-2 flex items-start justify-between gap-2 shrink-0">
                 <div>
                     <h2 id="exportTitle" class="text-base font-extrabold text-sky-950">이미지 만들기</h2>
                     <p id="exportGuide" class="text-xs text-slate-500 mt-0.5"></p>
@@ -214,16 +214,30 @@
 
             <!-- 1단계: 일정·형광펜 고르기 -->
             <div id="exportPickStep" class="flex flex-col min-h-0 flex-1">
-                <div class="px-4 pb-2.5 grid grid-cols-4 gap-1.5 text-xs font-bold text-sky-800 shrink-0">
+                <div class="px-4 pb-2 grid grid-cols-4 gap-1.5 text-xs font-bold text-sky-800 shrink-0">
                     <button type="button" data-action="ex-quick" data-value="fav" class="py-2 rounded-xl border border-sky-100 hover:bg-sky-50">내 일정</button>
                     <button type="button" data-action="ex-quick" data-value="card" class="py-2 rounded-xl border border-sky-100 hover:bg-sky-50">내 카드</button>
                     <button type="button" data-action="ex-quick" data-value="all" class="py-2 rounded-xl border border-sky-100 hover:bg-sky-50">전체</button>
                     <button type="button" data-action="ex-quick" data-value="none" class="py-2 rounded-xl border border-sky-100 hover:bg-sky-50">해제</button>
                 </div>
-                <div id="exportPickList" class="px-4 pb-2 space-y-2 overflow-y-auto flex-1 min-h-0"></div>
-                <div data-export-options class="px-4 pt-2.5 pb-2.5 border-t border-sky-100 space-y-2.5 shrink-0"></div>
-                <div class=" px-4 pb-3.5 shrink-0">
-                    <button type="button" data-action="ex-make" id="exportMakeBtn" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white font-bold text-sm transition"></button>
+                <div id="exportPickScroll" class="px-4 pb-2 space-y-2 overflow-y-auto flex-1 min-h-0">
+                    <!-- 멤버를 누르면 그 멤버의 카드를 모두 칠함 -->
+                    <div class="rounded-xl border border-yellow-300 bg-yellow-50/60">
+                        <button type="button" data-action="ex-fold" id="exportFoldBtn" aria-controls="exportOshiBody" class="w-full px-2.5 py-2.5 flex items-center gap-2 text-left text-xs">
+                            <span class="font-extrabold text-slate-800 shrink-0">최애 한 번에 칠하기</span>
+                            <span id="exportOshiSummary" class="min-w-0 flex-1 truncate text-right font-bold text-slate-600"></span>
+                            <i id="exportFoldIcon" class="fa-solid fa-chevron-up text-[11px] text-slate-500 shrink-0 ml-auto"></i>
+                        </button>
+                        <div id="exportOshiBody" class="pb-2.5 space-y-2">
+                            <div id="exportUnitTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar px-2.5"></div>
+                            <div id="exportMemberChips" class="flex gap-1.5 overflow-x-auto no-scrollbar px-2.5"></div>
+                        </div>
+                    </div>
+                    <div id="exportPickList" class="space-y-2"></div>
+                </div>
+                <div data-export-options class="px-4 py-2 border-t border-sky-100 shrink-0"></div>
+                <div class="px-4 pb-3 shrink-0">
+                    <button type="button" data-action="ex-make" id="exportMakeBtn" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white font-bold text-sm transition"></button>
                 </div>
             </div>
 
@@ -233,8 +247,8 @@
                     <p id="exportStatus" class="text-xs font-semibold text-slate-500 text-center py-2" role="status"></p>
                     <img id="exportImg" alt="만든 일정 이미지" class="hidden w-full rounded-xl border border-sky-100">
                 </div>
-                <div data-export-options class="px-4 pt-2.5 pb-2.5 border-t border-sky-100 space-y-2.5 shrink-0"></div>
-                <div class="px-4 pb-3.5 flex gap-2 text-sm font-bold shrink-0">
+                <div data-export-options class="px-4 py-2 border-t border-sky-100 shrink-0"></div>
+                <div class="px-4 pb-3 flex gap-2 text-sm font-bold shrink-0">
                     <button type="button" data-action="ex-back" class="px-4 py-3 rounded-xl border border-sky-200 text-sky-800 hover:bg-sky-50">다시 고르기</button>
                     <button type="button" data-action="ex-share" id="exportShareBtn" class="hidden flex-1 py-3 rounded-xl border border-sky-200 text-sky-800 hover:bg-sky-50">공유</button>
                     <button type="button" data-action="ex-save" id="exportSaveBtn" class="flex-1 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white">저장</button>
@@ -1318,6 +1332,8 @@
         var exportPicked = {};      // { scheduleId: true }
         var exportMarks = {};       // { cardId: true }
         var exportMode = 'turn';    // 'turn' | 'type'
+        var exportUnit = '';        // 최애 고르기에서 열어 둔 유닛
+        var exportFolded = false;   // 최애 칸 접힘 여부
         var exportStep = 'pick';    // 'pick' | 'preview'
         var exportJob = 0;          // 만드는 도중 닫거나 돌아가면 이전 작업 무시
         var exportBlob = null;
@@ -1348,6 +1364,8 @@
         function quickPickExport(kind) {
             var now = Date.now();
             exportPicked = {};
+            if (kind === 'none') exportMarks = {};                                   // 해제는 형광펜까지 모두 지움
+            if (kind === 'fav' || kind === 'card') Object.assign(exportMarks, unitCardFavMap);
             schedules.forEach(function(item) {
                 if (now >= item._end) return;
                 if (kind === 'all' || (kind === 'fav' && favScheduleMap[item.id]) || (kind === 'card' && hasFavCard(item))) {
@@ -1357,14 +1375,89 @@
             syncExportPick();
         }
 
+        // ----- 최애 한 번에 칠하기 -----
+        function cardsOfMember(name) {
+            return UNIT_CARDS.filter(function(c) { return c.member === name; });
+        }
+
+        function isMemberMarked(name) {
+            var cards = cardsOfMember(name);
+            return cards.length > 0 && cards.every(function(c) { return exportMarks[c.id]; });
+        }
+
+        function setMemberMarked(name, on) {
+            var now = Date.now();
+            cardsOfMember(name).forEach(function(c) {
+                if (on) exportMarks[c.id] = true; else delete exportMarks[c.id];
+                var item = scheduleById[c.scheduleId];
+                if (!item) return;
+                if (on) {
+                    if (now < item._end) exportPicked[item.id] = true;   // 종료된 일정은 고르지 않음
+                } else if (!favScheduleMap[item.id] && !exportMembers(item).some(function(m) { return exportMarks[m.id]; })) {
+                    delete exportPicked[item.id];                        // 칠한 멤버가 안 남은 일정은 뺌 (내 일정은 유지)
+                }
+            });
+        }
+
+        function toggleExportMember(name) {
+            setMemberMarked(name, !isMemberMarked(name));
+            syncExportPick();
+        }
+
+        function unitMembersWithCards(key) {
+            return UNIT_ROSTER[key].members.filter(function(name) { return cardsOfMember(name).length; });
+        }
+
+        function toggleExportUnitAll() {
+            var names = unitMembersWithCards(exportUnit);
+            var on = !names.every(isMemberMarked);
+            names.forEach(function(name) { setMemberMarked(name, on); });
+            syncExportPick();
+        }
+
+        function renderExportMembers() {
+            var tabs = $('exportUnitTabs'), left = tabs.scrollLeft;
+            tabs.innerHTML = Object.keys(UNIT_ROSTER).map(function(key) {
+                var n = UNIT_ROSTER[key].members.filter(isMemberMarked).length, on = key === exportUnit;
+                return '<button type="button" data-action="ex-unit" data-value="' + esc(key) + '" aria-pressed="' + on + '" class="px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0 border ' +
+                    (on ? 'bg-sky-500 border-sky-500 text-white' : 'bg-white border-sky-100 text-sky-800') + '">' + esc(UNIT_ROSTER[key].label) + (n ? ' ' + n : '') + '</button>';
+            }).join('');
+            tabs.scrollLeft = left;
+
+            function chip(action, value, label, on) {
+                return '<button type="button" data-action="' + action + '" data-value="' + esc(value) + '" aria-pressed="' + on + '" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold shrink-0 ' +
+                    (on ? 'bg-yellow-200 border-yellow-400 text-slate-900' : 'bg-white border-slate-200 text-slate-600') + '">' + label + '</button>';
+            }
+            var names = unitMembersWithCards(exportUnit);
+            var chips = $('exportMemberChips'), chipLeft = chips.dataset.unit === exportUnit ? chips.scrollLeft : 0;
+            chips.dataset.unit = exportUnit;
+            chips.innerHTML =
+                (names.length > 1 ? chip('ex-unit-all', exportUnit, '유닛 전체', names.every(isMemberMarked)) : '') +
+                names.map(function(name) { return chip('ex-member', name, esc(name), isMemberMarked(name)); }).join('');
+            chips.scrollLeft = chipLeft;
+
+            // 접으면 칠한 멤버 이름만 한 줄로 보여줌
+            var marked = [];
+            Object.keys(UNIT_ROSTER).forEach(function(key) {
+                UNIT_ROSTER[key].members.forEach(function(name) { if (isMemberMarked(name)) marked.push(givenName(name)); });
+            });
+            $('exportOshiSummary').textContent = exportFolded ? (marked.join(', ') || '선택 없음') : '';
+            $('exportOshiBody').classList.toggle('hidden', exportFolded);
+            $('exportFoldIcon').classList.toggle('fa-chevron-up', !exportFolded);
+            $('exportFoldIcon').classList.toggle('fa-chevron-down', exportFolded);
+            $('exportFoldBtn').setAttribute('aria-expanded', !exportFolded);
+        }
+
         function openExportModal() {
             exportMarks = Object.assign({}, unitCardFavMap);
+            var favCard = UNIT_CARDS.filter(function(c) { return unitCardFavMap[c.id]; })[0];
+            exportUnit = favCard ? favCard.unit : Object.keys(UNIT_ROSTER)[0];
             $('exportPickList').innerHTML = exportSchedules().map(function(item) {
                 var thumb = item.banner
                     ? '<img src="' + esc(item.banner) + '" alt="" loading="lazy" decoding="async" class="w-full h-full object-contain" onerror="this.style.display=\'none\'">'
                     : '<span class="text-[10px] font-bold text-sky-400">BANNER</span>';
                 var chips = exportMembers(item).map(function(m) {
-                    return '<button type="button" data-action="ex-mark" data-value="' + esc(m.id) + '" class="px-2 py-1.5 rounded-lg border text-xs font-bold">' +
+                    return '<button type="button" data-action="ex-mark" data-value="' + esc(m.id) + '" class="px-2 py-1.5 rounded-lg border text-xs font-bold shrink-0">' +
                         (m.rarity ? '★' + m.rarity + ' ' : '') + esc(m.name) + '</button>';
                 }).join('');
                 return '<div data-pick-row="' + esc(item.id) + '" class="rounded-xl border">' +
@@ -1376,7 +1469,7 @@
                                 '<span class="block text-[11px] font-semibold text-slate-500 mt-0.5">' + formatDateRangeShort(item.krDate, item.endDate) + '</span>' +
                             '</span>' +
                         '</button>' +
-                        '<div data-chips class="px-2.5 pb-2.5 flex-wrap gap-1.5">' + chips + '</div>' +
+                        '<div data-chips class="px-2.5 pb-2.5 gap-1.5 overflow-x-auto no-scrollbar">' + chips + '</div>' +
                     '</div>';
             }).join('');
 
@@ -1385,7 +1478,9 @@
             if (!Object.keys(exportPicked).length) quickPickExport('card');
             $('exportModal').classList.remove('hidden');
             document.body.classList.add('modal-open');
-            $('exportPickList').scrollTop = 0;
+            $('exportPickScroll').scrollTop = 0;
+            var tab = $('exportUnitTabs').querySelector('[aria-pressed="true"]');
+            $('exportUnitTabs').scrollLeft += tab.getBoundingClientRect().left - $('exportUnitTabs').getBoundingClientRect().left - 10;
         }
 
         function closeExportModal() {
@@ -1412,6 +1507,7 @@
                     chip.setAttribute('aria-pressed', marked);
                 });
             });
+            renderExportMembers();
             var n = Object.keys(exportPicked).length, btn = $('exportMakeBtn');
             btn.disabled = !n;
             btn.textContent = n ? n + '개로 이미지 만들기' : '일정을 골라 주세요';
@@ -1885,6 +1981,10 @@
                 syncExportPick();
             },
             'ex-mode': function(v) { exportMode = v; onExportOption(); },
+            'ex-fold': function() { exportFolded = !exportFolded; renderExportMembers(); },
+            'ex-unit': function(v) { exportUnit = v; renderExportMembers(); },
+            'ex-unit-all': toggleExportUnitAll,
+            'ex-member': toggleExportMember,
             'ex-make': makeExportImage,
             'ex-back': function() { exportJob++; showExportStep('pick'); },
             'ex-save': saveExportImage,
