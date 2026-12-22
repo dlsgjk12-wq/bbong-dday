@@ -50,6 +50,12 @@
             </button>
         </div>
 
+        <!-- 이미지 만들기 -->
+        <button type="button" data-action="ex-open" class="w-full py-2.5 rounded-xl border border-sky-200 bg-white hover:bg-sky-50 text-sky-800 text-xs font-bold transition flex items-center justify-center space-x-1.5">
+            <i class="fa-regular fa-image text-[12px]"></i>
+            <span>일정 이미지 만들기</span>
+        </button>
+
         <!-- 전체 보기 필터 -->
         <div id="allModeControls" class="space-y-2.5">
             <div class="flex items-center justify-between gap-1.5 text-xs font-semibold">
@@ -173,6 +179,56 @@
 
             <div class="p-3 border-t border-sky-50 bg-white shrink-0">
                 <button type="button" data-action="close-modal" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs transition">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 이미지 만들기 모달 -->
+    <div id="exportModal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+        <div class="bg-white rounded-2xl w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-sky-100">
+            <div class="px-4 pt-3.5 pb-2 flex items-start justify-between gap-2 shrink-0">
+                <div>
+                    <h2 id="exportTitle" class="text-base font-extrabold text-sky-950">이미지 만들기</h2>
+                    <p id="exportGuide" class="text-xs text-slate-500 mt-0.5"></p>
+                </div>
+                <button type="button" data-action="ex-close" aria-label="닫기" class="w-8 h-8 rounded-full text-slate-500 hover:bg-sky-50 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 1단계: 일정·형광펜 고르기 -->
+            <div id="exportPickStep" class="flex flex-col min-h-0 flex-1">
+                <div class="px-4 pb-2.5 grid grid-cols-4 gap-1.5 text-xs font-bold text-sky-800 shrink-0">
+                    <button type="button" data-action="ex-quick" data-value="fav" class="py-2 rounded-xl border border-sky-100 hover:bg-sky-50">내 일정</button>
+                    <button type="button" data-action="ex-quick" data-value="card" class="py-2 rounded-xl border border-sky-100 hover:bg-sky-50">내 카드</button>
+                    <button type="button" data-action="ex-quick" data-value="all" class="py-2 rounded-xl border border-sky-100 hover:bg-sky-50">전체</button>
+                    <button type="button" data-action="ex-quick" data-value="none" class="py-2 rounded-xl border border-sky-100 hover:bg-sky-50">해제</button>
+                </div>
+                <div id="exportPickList" class="px-4 pb-2 space-y-2 overflow-y-auto flex-1 min-h-0"></div>
+                <div class="px-4 pt-2.5 pb-3.5 border-t border-sky-100 space-y-2.5 shrink-0">
+                    <div class="flex items-center gap-5 text-xs font-bold text-slate-700">
+                        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                            <input type="checkbox" id="exportUseMark" checked class="accent-sky-500 w-4 h-4">형광펜 표시
+                        </label>
+                        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                            <input type="checkbox" id="exportUseDday" checked class="accent-sky-500 w-4 h-4">D-Day 표시
+                        </label>
+                    </div>
+                    <button type="button" data-action="ex-make" id="exportMakeBtn" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white font-bold text-sm transition"></button>
+                </div>
+            </div>
+
+            <!-- 2단계: 미리보기·저장 -->
+            <div id="exportPreviewStep" class="hidden flex-col min-h-0 flex-1">
+                <div class="px-4 pb-3 overflow-y-auto flex-1 min-h-0">
+                    <p id="exportStatus" class="text-xs font-semibold text-slate-500 text-center py-2" role="status"></p>
+                    <img id="exportImg" alt="만든 일정 이미지" class="hidden w-full rounded-xl border border-sky-100">
+                </div>
+                <div class="px-4 pt-2.5 pb-3.5 border-t border-sky-100 flex gap-2 text-sm font-bold shrink-0">
+                    <button type="button" data-action="ex-back" class="px-4 py-3 rounded-xl border border-sky-200 text-sky-800 hover:bg-sky-50">다시 고르기</button>
+                    <button type="button" data-action="ex-share" id="exportShareBtn" class="hidden flex-1 py-3 rounded-xl border border-sky-200 text-sky-800 hover:bg-sky-50">공유</button>
+                    <button type="button" data-action="ex-save" id="exportSaveBtn" class="flex-1 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:bg-slate-300 text-white">저장</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1246,6 +1302,380 @@
         }
 
         // =====================================================================
+        //  이미지 만들기
+        //  - 형광펜: 창을 열 때 "내 카드" 하트가 기본값, 이름을 눌러 이번 이미지에서만 변경
+        // =====================================================================
+        var exportPicked = {};      // { scheduleId: true }
+        var exportMarks = {};       // { cardId: true }
+        var exportJob = 0;          // 만드는 도중 닫거나 돌아가면 이전 작업 무시
+        var exportBlob = null;
+        var exportUrl = '';
+        var exportBannerCache = {};
+        var EXPORT_FONT = '"Pretendard Variable", Pretendard, sans-serif';
+
+        function exportSchedules() {
+            var now = Date.now();
+            return schedules.slice().sort(function(a, b) { return compareSchedules(a, b, now); });
+        }
+
+        function exportMembers(item) {
+            var cards = cardsBySchedule[item.id];
+            if (cards && cards.length) {
+                return cards.map(function(c) { return { id: c.id, name: c.member, rarity: Number(c.rarity) }; });
+            }
+            return getScheduleCharacters(item).map(function(c, i) {
+                return { id: 'x-' + item.id + '-' + i, name: c.name, rarity: 0 };
+            });
+        }
+
+        function hasFavCard(item) {
+            return (cardsBySchedule[item.id] || []).some(function(c) { return unitCardFavMap[c.id]; });
+        }
+
+        // 빠른 선택은 종료된 일정을 빼고 고름 (직접 누르면 종료된 일정도 가능)
+        function quickPickExport(kind) {
+            var now = Date.now();
+            exportPicked = {};
+            schedules.forEach(function(item) {
+                if (now >= item._end) return;
+                if (kind === 'all' || (kind === 'fav' && favScheduleMap[item.id]) || (kind === 'card' && hasFavCard(item))) {
+                    exportPicked[item.id] = true;
+                }
+            });
+            syncExportPick();
+        }
+
+        function openExportModal() {
+            exportMarks = Object.assign({}, unitCardFavMap);
+            $('exportPickList').innerHTML = exportSchedules().map(function(item) {
+                var thumb = item.banner
+                    ? '<img src="' + esc(item.banner) + '" alt="" loading="lazy" decoding="async" class="w-full h-full object-contain" onerror="this.style.display=\'none\'">'
+                    : '<span class="text-[10px] font-bold text-sky-400">BANNER</span>';
+                var chips = exportMembers(item).map(function(m) {
+                    return '<button type="button" data-action="ex-mark" data-value="' + esc(m.id) + '" class="px-2 py-1.5 rounded-lg border text-xs font-bold">' +
+                        (m.rarity ? '★' + m.rarity + ' ' : '') + esc(m.name) + '</button>';
+                }).join('');
+                return '<div data-pick-row="' + esc(item.id) + '" class="rounded-xl border">' +
+                        '<button type="button" data-action="ex-pick" data-value="' + esc(item.id) + '" class="w-full p-2.5 flex items-center gap-2.5 text-left">' +
+                            '<span data-check class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[11px] text-white"></i></span>' +
+                            '<span class="w-20 aspect-[2/1] bg-sky-50 overflow-hidden flex items-center justify-center shrink-0">' + thumb + '</span>' +
+                            '<span class="min-w-0 flex-1">' +
+                                '<span class="block text-xs font-extrabold text-slate-800 truncate">' + esc(item.title) + '</span>' +
+                                '<span class="block text-[11px] font-semibold text-slate-500 mt-0.5">' + formatDateRangeShort(item.krDate, item.endDate) + '</span>' +
+                            '</span>' +
+                        '</button>' +
+                        '<div data-chips class="px-2.5 pb-2.5 flex-wrap gap-1.5">' + chips + '</div>' +
+                    '</div>';
+            }).join('');
+
+            showExportStep('pick');
+            quickPickExport('fav');
+            if (!Object.keys(exportPicked).length) quickPickExport('card');
+            $('exportModal').classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            $('exportPickList').scrollTop = 0;
+        }
+
+        function closeExportModal() {
+            exportJob++;
+            $('exportModal').classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        function syncExportPick() {
+            var useMark = $('exportUseMark').checked;
+            $('exportPickList').querySelectorAll('[data-pick-row]').forEach(function(row) {
+                var on = !!exportPicked[row.dataset.pickRow];
+                setOn(row, on, { on: 'border-sky-400 bg-sky-50/50', off: 'border-sky-100 bg-white' });
+                setOn(row.querySelector('[data-check]'), on, { on: 'bg-sky-500 border-sky-500', off: 'bg-white border-slate-300' });
+                row.querySelector('[data-action="ex-pick"]').setAttribute('aria-pressed', on);
+                setOn(row.querySelector('[data-chips]'), on && useMark, { on: 'flex', off: 'hidden' });
+                row.querySelectorAll('[data-action="ex-mark"]').forEach(function(chip) {
+                    var marked = !!exportMarks[chip.dataset.value];
+                    setOn(chip, marked, { on: 'bg-yellow-200 border-yellow-300 text-slate-900', off: 'bg-white border-slate-200 text-slate-600' });
+                    chip.setAttribute('aria-pressed', marked);
+                });
+            });
+            var n = Object.keys(exportPicked).length;
+            $('exportMakeBtn').disabled = !n;
+            $('exportMakeBtn').textContent = n ? n + '개로 이미지 만들기' : '일정을 골라 주세요';
+        }
+
+        function showExportStep(step) {
+            var pick = step === 'pick';
+            $('exportPickStep').classList.toggle('hidden', !pick);
+            $('exportPickStep').classList.toggle('flex', pick);
+            $('exportPreviewStep').classList.toggle('hidden', pick);
+            $('exportPreviewStep').classList.toggle('flex', !pick);
+            $('exportGuide').textContent = pick
+                ? '일정을 고르고, 이름을 누르면 형광펜이 칠해져요.'
+                : '이미지를 길게 눌러 저장할 수도 있어요.';
+        }
+
+        function loadCorsImage(src) {
+            return new Promise(function(resolve, reject) {
+                var img = new Image();
+                var timer = setTimeout(function() { img.src = ''; reject(new Error('timeout')); }, 10000);
+                img.crossOrigin = 'anonymous';
+                img.onload = function() { clearTimeout(timer); resolve(img); };
+                img.onerror = function() { clearTimeout(timer); reject(new Error('load')); };
+                img.src = src;
+            });
+        }
+
+        // 캔버스 저장에는 CORS 허용이 필요 → 원본이 막히면 이미지 중계 서버(wsrv.nl)로 재시도, 그래도 안 되면 null
+        function loadExportBanner(url) {
+            if (!url) return Promise.resolve(null);
+            if (exportBannerCache[url]) return Promise.resolve(exportBannerCache[url]);
+            return loadCorsImage(url + (url.indexOf('?') === -1 ? '?' : '&') + 'cors=1')
+                .catch(function() { return loadCorsImage('https://wsrv.nl/?url=' + encodeURIComponent(url)); })
+                .then(function(img) { exportBannerCache[url] = img; return img; })
+                .catch(function() { return null; });
+        }
+
+        function roundRectPath(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function drawText(ctx, text, x, y, size, weight, color, align) {
+            ctx.font = weight + ' ' + size + 'px ' + EXPORT_FONT;
+            ctx.fillStyle = color;
+            ctx.textAlign = align || 'left';
+            ctx.fillText(text, x, y);
+        }
+
+        // 폭에 맞게 글자를 조금 줄이고, 그래도 넘치면 말줄임
+        function drawFitText(ctx, text, x, y, maxW, size, weight, color, align) {
+            var min = size - 3;
+            do { ctx.font = weight + ' ' + size + 'px ' + EXPORT_FONT; }
+            while (ctx.measureText(text).width > maxW && --size >= min);
+            size = Math.max(size, min);
+            if (ctx.measureText(text).width > maxW) {
+                while (text && ctx.measureText(text + '…').width > maxW) text = text.slice(0, -1);
+                text += '…';
+            }
+            drawText(ctx, text, x, y, size, weight, color, align);
+        }
+
+        function drawPill(ctx, text, x, cy, o) {   // o.right면 x가 오른쪽 끝, 반환값은 폭
+            ctx.font = o.weight + ' ' + o.size + 'px ' + EXPORT_FONT;
+            var w = ctx.measureText(text).width + o.pad * 2;
+            var left = o.right ? x - w : x;
+            roundRectPath(ctx, left, cy - o.h / 2, w, o.h, o.r);
+            if (o.bg) { ctx.fillStyle = o.bg; ctx.fill(); }
+            if (o.border) { ctx.strokeStyle = o.border; ctx.lineWidth = 1; ctx.stroke(); }
+            drawText(ctx, text, left + o.pad, cy + 0.5, o.size, o.weight, o.color);
+            return w;
+        }
+
+        // 레어도별로 묶고, 폭을 넘으면 다음 줄로 넘김
+        function layoutExportRows(ctx, item, maxW) {
+            var rows = [];
+            exportMembers(item).forEach(function(m) {
+                var last = rows[rows.length - 1];
+                ctx.font = '700 14px ' + EXPORT_FONT;
+                var w = ctx.measureText(m.name).width + 14;
+                var indent = m.rarity ? 34 : 0;
+                if (!last || last.rarity !== m.rarity || last.w + w > maxW) {
+                    last = { rarity: m.rarity, first: !last || last.rarity !== m.rarity, indent: indent, w: indent, items: [] };
+                    rows.push(last);
+                }
+                last.items.push(m);
+                last.w += w + 4;
+            });
+            return rows;
+        }
+
+        function drawExportCanvas(items, banners, opt) {
+            var cols = items.length <= 3 ? 1 : (items.length <= 8 ? 2 : 3);
+            var PAD = 22, GAP = 14, CARD_W = cols === 1 ? 420 : 331, HEAD = 48, FOOT = 34, ROW = 25;
+            var W = PAD * 2 + CARD_W * cols + GAP * (cols - 1);
+            var now = Date.now();
+            var canvas = document.createElement('canvas');
+            var ctx = canvas.getContext('2d');
+
+            // 배너가 잘리지 않도록 가장 세로로 긴 배너에 높이를 맞춤
+            var ratio = 3;
+            banners.forEach(function(b) { if (b) ratio = Math.min(ratio, b.naturalWidth / b.naturalHeight); });
+            if (!banners.some(Boolean)) ratio = 2.5;
+            var bannerH = Math.round(CARD_W / Math.max(ratio, 1.6));
+
+            var layouts = items.map(function(item) { return layoutExportRows(ctx, item, CARD_W - 28); });
+            var lineH = [];
+            layouts.forEach(function(rows, i) {
+                var r = Math.floor(i / cols);
+                lineH[r] = Math.max(lineH[r] || 0, bannerH + 86 + rows.length * ROW + 10);
+            });
+            var H = PAD * 2 + HEAD + FOOT + GAP * (lineH.length - 1) + lineH.reduce(function(a, b) { return a + b; }, 0);
+
+            // 아이폰 캔버스 한도(약 1,670만 픽셀)를 넘지 않게 배율 조절
+            var scale = Math.min(2, Math.sqrt(16000000 / (W * H)));
+            canvas.width = Math.floor(W * scale);
+            canvas.height = Math.floor(H * scale);
+            ctx.scale(scale, scale);
+            ctx.textBaseline = 'middle';
+            ctx.imageSmoothingQuality = 'high';
+            ctx.fillStyle = '#f4f9ff';
+            ctx.fillRect(0, 0, W, H);
+
+            var d = new Date(now + KST_OFFSET_MS).toISOString().slice(0, 10).replace(/-/g, '.');
+            drawText(ctx, '내 미래시 일정', PAD, PAD + 15, 24, 800, '#082f49');
+            drawText(ctx, d + ' 기준', W - PAD, PAD + 20, 12, 600, '#64748b', 'right');
+
+            var y = PAD + HEAD;
+            items.forEach(function(item, i) {
+                var col = i % cols, line = Math.floor(i / cols);
+                if (i && col === 0) y += lineH[line - 1] + GAP;
+                var x = PAD + col * (CARD_W + GAP), h = lineH[line], left = x + 14, inner = CARD_W - 28;
+
+                ctx.save();
+                roundRectPath(ctx, x, y, CARD_W, h, 16);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.clip();
+                ctx.fillStyle = '#e8f5ff';
+                ctx.fillRect(x, y, CARD_W, bannerH);
+                var b = banners[i];
+                if (b) {
+                    var s = Math.min(CARD_W / b.naturalWidth, bannerH / b.naturalHeight);
+                    var bw = b.naturalWidth * s, bh = b.naturalHeight * s;
+                    ctx.drawImage(b, x + (CARD_W - bw) / 2, y + (bannerH - bh) / 2, bw, bh);
+                } else {
+                    drawFitText(ctx, item.title, x + CARD_W / 2, y + bannerH / 2, inner, 16, 800, '#0284c7', 'center');
+                }
+                ctx.restore();
+                roundRectPath(ctx, x, y, CARD_W, h, 16);
+                ctx.strokeStyle = '#d3eaff';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                var isEvent = item.type === 'event', ty = y + bannerH + 22;
+                drawPill(ctx, isEvent ? '이벤트' : '스카우트', left, ty, {
+                    size: 11, weight: 700, pad: 7, h: 19, r: 6,
+                    bg: isEvent ? '#f0f9ff' : '#eef2ff', border: isEvent ? '#bae6fd' : '#c7d2fe', color: isEvent ? '#0369a1' : '#4338ca'
+                });
+                if (opt.dday) {
+                    var dd = getDDay(item, now);
+                    drawPill(ctx, dd.text, x + CARD_W - 14, ty, {
+                        size: 12, weight: 800, pad: 10, h: 20, r: 10, right: true, color: '#ffffff',
+                        bg: dd.status === 'active' ? '#059669' : (dd.status === 'future' ? '#0284c7' : '#94a3b8')
+                    });
+                }
+                drawFitText(ctx, item.title, left, ty + 27, inner, 16, 800, '#1e293b');
+                drawText(ctx, formatDateRangeShort(item.krDate, item.endDate), left, ty + 47, 13, 600, '#64748b');
+
+                layouts[i].forEach(function(row, ri) {
+                    var ry = ty + 74 + ri * ROW, nx = left + row.indent;
+                    if (row.rarity && row.first) {
+                        drawText(ctx, '★' + row.rarity, left, ry, 12, 800, { 5: '#b45309', 4: '#0369a1' }[row.rarity] || '#64748b');
+                    }
+                    row.items.forEach(function(m) {
+                        var on = opt.mark && exportMarks[m.id];
+                        nx += drawPill(ctx, m.name, nx, ry, {
+                            size: 14, weight: on ? 700 : 600, pad: 6, h: 20, r: 5, bg: on ? '#fff08a' : '', color: on ? '#1e293b' : '#334155'
+                        }) + 4;
+                    });
+                });
+            });
+
+            var fy = H - PAD - 6;
+            var anyMark = opt.mark && items.some(function(item) {
+                return exportMembers(item).some(function(m) { return exportMarks[m.id]; });
+            });
+            if (anyMark) {
+                roundRectPath(ctx, PAD, fy - 5, 18, 10, 3);
+                ctx.fillStyle = '#fff08a';
+                ctx.fill();
+                drawText(ctx, '내 카드', PAD + 24, fy, 12, 600, '#64748b');
+            }
+            drawText(ctx, '앙스타 미래시 D-Day · 한섭 기준', W - PAD, fy, 12, 600, '#64748b', 'right');
+            return canvas;
+        }
+
+        function makeExportImage() {
+            var items = exportSchedules().filter(function(item) { return exportPicked[item.id]; });
+            if (!items.length) return;
+            var job = ++exportJob;
+            var opt = { mark: $('exportUseMark').checked, dday: $('exportUseDday').checked };
+
+            exportBlob = null;
+            $('exportImg').classList.add('hidden');
+            $('exportShareBtn').classList.add('hidden');
+            $('exportSaveBtn').disabled = true;
+            $('exportStatus').classList.remove('hidden');
+            $('exportStatus').textContent = '이미지를 만들고 있어요…';
+            showExportStep('preview');
+
+            // 캔버스는 웹폰트를 기다려 주지 않으므로 필요한 글자를 먼저 불러옴
+            var text = '내 미래시 일정 기준 카드 이벤트 스카우트 진행 중 오늘 종료 앙스타 한섭 D-Day★0123456789./~()' +
+                items.map(function(item) { return item.title + item.allChar; }).join('');
+            var fonts = document.fonts
+                ? Promise.race([
+                    document.fonts.load('700 16px "Pretendard Variable"', text).catch(function() {}),
+                    new Promise(function(r) { setTimeout(r, 6000); })
+                  ])
+                : Promise.resolve();
+
+            Promise.all([fonts, Promise.all(items.map(function(item) { return loadExportBanner(item.banner); }))])
+                .then(function(res) {
+                    if (job !== exportJob) return;
+                    var banners = res[1];
+                    var failed = items.filter(function(item, i) { return item.banner && !banners[i]; }).length;
+                    return new Promise(function(resolve, reject) {
+                        drawExportCanvas(items, banners, opt).toBlob(function(blob) {
+                            if (blob) resolve(blob); else reject(new Error('blob'));
+                        }, 'image/png');
+                    }).then(function(blob) {
+                        if (job !== exportJob) return;
+                        exportBlob = blob;
+                        if (exportUrl) URL.revokeObjectURL(exportUrl);
+                        exportUrl = URL.createObjectURL(blob);
+                        $('exportImg').src = exportUrl;
+                        $('exportImg').classList.remove('hidden');
+                        $('exportSaveBtn').disabled = false;
+                        $('exportStatus').textContent = failed ? '배너 ' + failed + '개를 불러오지 못해 제목으로 대신했어요.' : '';
+                        $('exportStatus').classList.toggle('hidden', !failed);
+                        var canShare = false;
+                        try { canShare = !!(navigator.canShare && navigator.canShare({ files: [exportFile()] })); } catch (e) {}
+                        $('exportShareBtn').classList.toggle('hidden', !canShare);
+                    });
+                })
+                .catch(function(err) {
+                    console.error(err);
+                    if (job === exportJob) $('exportStatus').textContent = '이미지를 만들지 못했어요. 일정 수를 줄여 다시 시도해 주세요.';
+                });
+        }
+
+        function exportFileName() {
+            return 'enstar_' + new Date(Date.now() + KST_OFFSET_MS).toISOString().slice(0, 10) + '.png';
+        }
+
+        function exportFile() {
+            return new File([exportBlob], exportFileName(), { type: 'image/png' });
+        }
+
+        function saveExportImage() {
+            if (!exportBlob) return;
+            var a = document.createElement('a');
+            a.href = exportUrl;
+            a.download = exportFileName();
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function shareExportImage() {
+            if (!exportBlob) return;
+            navigator.share({ files: [exportFile()] }).catch(function() {});   // 사용자가 취소한 경우 무시
+        }
+
+        // =====================================================================
         //  이벤트 (위임 방식: onclick 문자열·따옴표 이스케이프 불필요)
         // =====================================================================
         var ACTIONS = {
@@ -1282,12 +1712,31 @@
             'card-fav': toggleUnitCardFav,
             'open': openDetailModal,
             'bloom': function(v) { setModalBloomMode(v === 'after'); },
-            'close-modal': closeDetailModal
+            'close-modal': closeDetailModal,
+            'ex-open': openExportModal,
+            'ex-close': closeExportModal,
+            'ex-quick': quickPickExport,
+            'ex-pick': function(v) {
+                if (exportPicked[v]) delete exportPicked[v]; else exportPicked[v] = true;
+                syncExportPick();
+            },
+            'ex-mark': function(v) {
+                if (exportMarks[v]) delete exportMarks[v]; else exportMarks[v] = true;
+                syncExportPick();
+            },
+            'ex-make': makeExportImage,
+            'ex-back': function() { exportJob++; showExportStep('pick'); },
+            'ex-save': saveExportImage,
+            'ex-share': shareExportImage
         };
 
         document.addEventListener('click', function(e) {
             if (e.target.id === 'detailModal') {   // 배경 클릭
                 closeDetailModal();
+                return;
+            }
+            if (e.target.id === 'exportModal') {
+                closeExportModal();
                 return;
             }
             var el = e.target.closest('[data-action]');
@@ -1297,6 +1746,7 @@
         });
 
         document.addEventListener('change', function(e) {
+            if (e.target.id === 'exportUseMark') { syncExportPick(); return; }
             var r = Number(e.target.dataset && e.target.dataset.rarity);
             if (!r) return;
             var idx = selectedRarities.indexOf(r);
@@ -1306,7 +1756,9 @@
         });
 
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && currentModalScheduleId) closeDetailModal();
+            if (e.key !== 'Escape') return;
+            if (currentModalScheduleId) closeDetailModal();
+            else if (!$('exportModal').classList.contains('hidden')) closeExportModal();
         });
 
         // =====================================================================
